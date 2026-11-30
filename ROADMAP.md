@@ -706,6 +706,7 @@ The detail is in [docs/forecasting-plan.md](docs/forecasting-plan.md): what each
 **Goal:** run Veracand like a small production system. There's real traffic by now, so the dashboards mean something.
 
 1. OpenTelemetry across web, api, ml workers, and ingest; metrics to Prometheus + Grafana (or Grafana Cloud's free tier).
+   - **Evaluate NestJS Observe** (`@nestjs/observe`, the official hosted monitoring service for Nest) before building the api's error view, job monitoring, and alerting by hand. It covers only the api, so it can add to the OpenTelemetry setup but not replace it. Check: whether it coexists with the hand-wired tracing in `apps/api/src/tracing.ts` without patching the same modules twice, what the free tier includes, and what request data leaves the machine. Record the decision in an ADR.
 2. Dashboards: API latency, queue depth, job failures, ingestion lag, data freshness, model serve time.
 3. **SLOs** with alerting: candle freshness, API p95 latency, alert delivery time.
 4. Load tests (k6) on candle reads, order placement, and backtest submission; fix the slowest queries using `EXPLAIN ANALYZE`.
