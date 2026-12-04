@@ -261,6 +261,127 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/backtests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The user's backtest runs, newest first, without their results */
+        get: operations["listBacktests"];
+        put?: never;
+        /** Queue a backtest of a stored strategy over one symbol */
+        post: operations["createBacktest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/backtests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A backtest run with its orders, trades, and equity curve */
+        get: operations["getBacktest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/strategies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The user's stored strategies, newest first */
+        get: operations["listStrategies"];
+        put?: never;
+        /** Validate a strategy document and store it under a name */
+        post: operations["createStrategy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/strategies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A stored strategy with its document */
+        get: operations["getStrategy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/symbols": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find symbols by ticker prefix or name */
+        get: operations["searchSymbols"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/symbols/{ticker}/candles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily candles, adjusted for splits (and dividends) on request */
+        get: operations["getDailyCandles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/symbols/{ticker}/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily returns from adjusted closes, with summary statistics */
+        get: operations["getDailyReturns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -471,57 +592,6 @@ export interface paths {
         };
         /** The latest data quality check of the stored daily bars */
         get: operations["getDataQuality"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/symbols": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Find symbols by ticker prefix or name */
-        get: operations["searchSymbols"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/symbols/{ticker}/candles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Daily candles, adjusted for splits (and dividends) on request */
-        get: operations["getDailyCandles"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/symbols/{ticker}/returns": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Daily returns from adjusted closes, with summary statistics */
-        get: operations["getDailyReturns"];
         put?: never;
         post?: never;
         delete?: never;
@@ -757,6 +827,435 @@ export interface components {
             /** Format: date-time */
             expiresAt: string;
         };
+        BacktestRunSummary_Output: {
+            /** Format: uuid */
+            id: string;
+            strategyId: string | null;
+            strategyName: string;
+            ticker: string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** @description An amount in cents, negative for a loss */
+            startingCash: string;
+            costs: components["schemas"]["BacktestCosts_Output"];
+            status: components["schemas"]["BacktestStatus_Output"];
+            error: string | null;
+            bars: number | null;
+            firstBar: string | null;
+            lastBar: string | null;
+            finalEquity: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            finishedAt: string | null;
+        };
+        BacktestCosts_Output: {
+            slippageBps: number;
+            /** @description A cash amount of zero or more with at most 2 decimal places */
+            commissionPerOrder: string;
+            /** @description A commission per share with at most 6 decimal places */
+            commissionPerShare: string;
+        };
+        /** @enum {string} */
+        BacktestStatus_Output: "queued" | "completed" | "failed";
+        BacktestRunList_Output: {
+            runs: components["schemas"]["BacktestRunSummary_Output"][];
+        };
+        CreateBacktestBody: {
+            /** Format: uuid */
+            strategyId: string;
+            ticker: string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** @description A cash amount of zero or more with at most 2 decimal places */
+            startingCash: string;
+            /** @default 0 */
+            slippageBps: number;
+            /**
+             * @description A cash amount of zero or more with at most 2 decimal places
+             * @default 0
+             */
+            commissionPerOrder: string;
+            /**
+             * @description A commission per share with at most 6 decimal places
+             * @default 0
+             */
+            commissionPerShare: string;
+        };
+        StrategyDefinition_Output: {
+            /** @constant */
+            version: 1;
+            entry: components["schemas"]["StrategyCondition_Output"];
+            exit: components["schemas"]["StrategyCondition_Output"] | null;
+            stopLoss: components["schemas"]["StopLoss_Output"] | null;
+            takeProfit: components["schemas"]["TakeProfit_Output"] | null;
+            sizing: components["schemas"]["PositionSizing_Output"];
+        };
+        StrategyCondition_Output: components["schemas"]["CompareCondition_Output"] | components["schemas"]["CrossCondition_Output"] | components["schemas"]["AllCondition_Output"] | components["schemas"]["AnyCondition_Output"];
+        CompareCondition_Output: {
+            /** @constant */
+            type: "compare";
+            left: components["schemas"]["StrategySeries_Output"];
+            /** @enum {string} */
+            operator: "gt" | "gte" | "lt" | "lte";
+            right: components["schemas"]["StrategySeries_Output"];
+        };
+        StrategySeries_Output: components["schemas"]["BarSeries_Output"] | components["schemas"]["ConstantSeries_Output"] | components["schemas"]["SmaSeries_Output"] | components["schemas"]["EmaSeries_Output"] | components["schemas"]["RsiSeries_Output"] | components["schemas"]["AtrSeries_Output"] | components["schemas"]["BollingerSeries_Output"];
+        BarSeries_Output: {
+            /** @constant */
+            type: "bar";
+            /** @enum {string} */
+            field: "open" | "high" | "low" | "close" | "volume";
+        };
+        ConstantSeries_Output: {
+            /** @constant */
+            type: "constant";
+            /** @description A decimal that is zero or more, up to 6 decimal places */
+            value: string;
+        };
+        SmaSeries_Output: {
+            /** @constant */
+            type: "sma";
+            period: number;
+            source: components["schemas"]["PriceField_Output"];
+        };
+        /** @enum {string} */
+        PriceField_Output: "open" | "high" | "low" | "close";
+        EmaSeries_Output: {
+            /** @constant */
+            type: "ema";
+            period: number;
+            source: components["schemas"]["PriceField_Output"];
+        };
+        RsiSeries_Output: {
+            /** @constant */
+            type: "rsi";
+            period: number;
+        };
+        AtrSeries_Output: {
+            /** @constant */
+            type: "atr";
+            period: number;
+        };
+        BollingerSeries_Output: {
+            /** @constant */
+            type: "bollinger";
+            period: number;
+            /** @description Standard deviations: above 0, below 10, at most 2 decimal places */
+            deviations: string;
+            /** @enum {string} */
+            band: "upper" | "middle" | "lower";
+        };
+        CrossCondition_Output: {
+            /** @constant */
+            type: "cross";
+            left: components["schemas"]["StrategySeries_Output"];
+            /** @enum {string} */
+            direction: "above" | "below";
+            right: components["schemas"]["StrategySeries_Output"];
+        };
+        AllCondition_Output: {
+            /** @constant */
+            type: "all";
+            conditions: components["schemas"]["StrategyCondition_Output"][];
+        };
+        AnyCondition_Output: {
+            /** @constant */
+            type: "any";
+            conditions: components["schemas"]["StrategyCondition_Output"][];
+        };
+        StopLoss_Output: {
+            /** @description A percentage above 0, up to 100, with at most 2 decimal places */
+            percent: string;
+        };
+        TakeProfit_Output: {
+            /** @description A percentage above 0 with at most 2 decimal places */
+            percent: string;
+        };
+        PositionSizing_Output: components["schemas"]["FixedNotionalSizing_Output"] | components["schemas"]["PercentOfEquitySizing_Output"];
+        FixedNotionalSizing_Output: {
+            /** @constant */
+            type: "fixed_notional";
+            /** @description A cash amount above zero with at most 2 decimal places */
+            amount: string;
+        };
+        PercentOfEquitySizing_Output: {
+            /** @constant */
+            type: "percent_of_equity";
+            /** @description A percentage above 0, up to 100, with at most 2 decimal places */
+            percent: string;
+        };
+        BacktestOrder_Output: {
+            id: number;
+            /** @description A session date, YYYY-MM-DD */
+            placedOn: string;
+            side: components["schemas"]["OrderSide_Output"];
+            reason: components["schemas"]["BacktestSignalReason_Output"];
+            /** @description A share count with 6 decimal places */
+            quantity: string;
+            status: components["schemas"]["BacktestOrderStatus_Output"];
+            rejection: components["schemas"]["BacktestRejection_Output"] | null;
+            filledOn: string | null;
+            fill: components["schemas"]["BacktestFill_Output"] | null;
+        };
+        /** @enum {string} */
+        OrderSide_Output: "buy" | "sell";
+        /** @enum {string} */
+        BacktestSignalReason_Output: "entry" | "exit" | "stop_loss" | "take_profit";
+        /** @enum {string} */
+        BacktestOrderStatus_Output: "open" | "filled" | "rejected" | "cancelled";
+        /** @enum {string} */
+        BacktestRejection_Output: "insufficient_cash" | "too_small" | "unsized" | "split";
+        BacktestFill_Output: {
+            rule: components["schemas"]["FillRule_Output"];
+            /** @description A price per share with 6 decimal places */
+            price: string;
+            /** @description An amount in cents, negative for a loss */
+            notional: string;
+            /** @description An amount in cents, negative for a loss */
+            commission: string;
+        };
+        /** @enum {string} */
+        FillRule_Output: "market_open" | "market_last" | "limit_open" | "limit_cross";
+        BacktestTrade_Output: {
+            /** @description A share count with 6 decimal places */
+            quantity: string;
+            /** @description A session date, YYYY-MM-DD */
+            entryDate: string;
+            /** @description A price per share with 6 decimal places */
+            entryPrice: string;
+            /** @description An amount in cents, negative for a loss */
+            cost: string;
+            /** @description An amount in cents, negative for a loss */
+            dividends: string;
+            exitDate: string | null;
+            exitPrice: string | null;
+            exitReason: components["schemas"]["BacktestSignalReason_Output"] | null;
+            pnl: string | null;
+        };
+        BacktestEquityPoint_Output: {
+            /** @description A session date, YYYY-MM-DD */
+            date: string;
+            /** @description An amount in cents, negative for a loss */
+            cash: string;
+            /** @description An amount in cents, negative for a loss */
+            positionValue: string;
+            /** @description An amount in cents, negative for a loss */
+            dividendsReceivable: string;
+            /** @description An amount in cents, negative for a loss */
+            equity: string;
+        };
+        BacktestRun_Output: {
+            /** Format: uuid */
+            id: string;
+            strategyId: string | null;
+            strategyName: string;
+            ticker: string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** @description An amount in cents, negative for a loss */
+            startingCash: string;
+            costs: components["schemas"]["BacktestCosts_Output"];
+            status: components["schemas"]["BacktestStatus_Output"];
+            error: string | null;
+            bars: number | null;
+            firstBar: string | null;
+            lastBar: string | null;
+            finalEquity: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            finishedAt: string | null;
+            definition: components["schemas"]["StrategyDefinition_Output"];
+            orders: components["schemas"]["BacktestOrder_Output"][];
+            trades: components["schemas"]["BacktestTrade_Output"][];
+            equityCurve: components["schemas"]["BacktestEquityPoint_Output"][];
+        };
+        Strategy_Output: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            definition: components["schemas"]["StrategyDefinition_Output"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        StrategyList_Output: {
+            strategies: components["schemas"]["Strategy_Output"][];
+        };
+        StrategyDefinition: {
+            /** @constant */
+            version: 1;
+            entry: components["schemas"]["StrategyCondition"];
+            exit: components["schemas"]["StrategyCondition"] | null;
+            stopLoss: components["schemas"]["StopLoss"] | null;
+            takeProfit: components["schemas"]["TakeProfit"] | null;
+            sizing: components["schemas"]["PositionSizing"];
+        };
+        StrategyCondition: components["schemas"]["CompareCondition"] | components["schemas"]["CrossCondition"] | components["schemas"]["AllCondition"] | components["schemas"]["AnyCondition"];
+        CompareCondition: {
+            /** @constant */
+            type: "compare";
+            left: components["schemas"]["StrategySeries"];
+            /** @enum {string} */
+            operator: "gt" | "gte" | "lt" | "lte";
+            right: components["schemas"]["StrategySeries"];
+        };
+        StrategySeries: components["schemas"]["BarSeries"] | components["schemas"]["ConstantSeries"] | components["schemas"]["SmaSeries"] | components["schemas"]["EmaSeries"] | components["schemas"]["RsiSeries"] | components["schemas"]["AtrSeries"] | components["schemas"]["BollingerSeries"];
+        BarSeries: {
+            /** @constant */
+            type: "bar";
+            /** @enum {string} */
+            field: "open" | "high" | "low" | "close" | "volume";
+        };
+        ConstantSeries: {
+            /** @constant */
+            type: "constant";
+            /** @description A decimal that is zero or more, up to 6 decimal places */
+            value: string;
+        };
+        SmaSeries: {
+            /** @constant */
+            type: "sma";
+            period: number;
+            source: components["schemas"]["PriceField"];
+        };
+        /** @enum {string} */
+        PriceField: "open" | "high" | "low" | "close";
+        EmaSeries: {
+            /** @constant */
+            type: "ema";
+            period: number;
+            source: components["schemas"]["PriceField"];
+        };
+        RsiSeries: {
+            /** @constant */
+            type: "rsi";
+            period: number;
+        };
+        AtrSeries: {
+            /** @constant */
+            type: "atr";
+            period: number;
+        };
+        BollingerSeries: {
+            /** @constant */
+            type: "bollinger";
+            period: number;
+            /** @description Standard deviations: above 0, below 10, at most 2 decimal places */
+            deviations: string;
+            /** @enum {string} */
+            band: "upper" | "middle" | "lower";
+        };
+        CrossCondition: {
+            /** @constant */
+            type: "cross";
+            left: components["schemas"]["StrategySeries"];
+            /** @enum {string} */
+            direction: "above" | "below";
+            right: components["schemas"]["StrategySeries"];
+        };
+        AllCondition: {
+            /** @constant */
+            type: "all";
+            conditions: components["schemas"]["StrategyCondition"][];
+        };
+        AnyCondition: {
+            /** @constant */
+            type: "any";
+            conditions: components["schemas"]["StrategyCondition"][];
+        };
+        StopLoss: {
+            /** @description A percentage above 0, up to 100, with at most 2 decimal places */
+            percent: string;
+        };
+        TakeProfit: {
+            /** @description A percentage above 0 with at most 2 decimal places */
+            percent: string;
+        };
+        PositionSizing: components["schemas"]["FixedNotionalSizing"] | components["schemas"]["PercentOfEquitySizing"];
+        FixedNotionalSizing: {
+            /** @constant */
+            type: "fixed_notional";
+            /** @description A cash amount above zero with at most 2 decimal places */
+            amount: string;
+        };
+        PercentOfEquitySizing: {
+            /** @constant */
+            type: "percent_of_equity";
+            /** @description A percentage above 0, up to 100, with at most 2 decimal places */
+            percent: string;
+        };
+        CreateStrategyBody: {
+            name: string;
+            definition: components["schemas"]["StrategyDefinition"];
+        };
+        SymbolSummary_Output: {
+            ticker: string;
+            name: string;
+            exchange: string;
+            latestClose: components["schemas"]["LatestClose_Output"] | null;
+        };
+        LatestClose_Output: {
+            /** Format: date */
+            date: string;
+            close: string;
+            previousClose: string | null;
+        };
+        SymbolList_Output: {
+            symbols: components["schemas"]["SymbolSummary_Output"][];
+        };
+        /** @enum {string} */
+        Adjustment_Output: "raw" | "split" | "all";
+        /** @enum {string} */
+        CandleInterval_Output: "1d" | "1w";
+        Candle_Output: {
+            /** Format: date */
+            time: string;
+            open: string;
+            high: string;
+            low: string;
+            close: string;
+            volume: string;
+        };
+        Split_Output: {
+            /** Format: date */
+            exDate: string;
+            from: string;
+            to: string;
+        };
+        CandleSeries_Output: {
+            ticker: string;
+            adjustment: components["schemas"]["Adjustment_Output"];
+            interval: components["schemas"]["CandleInterval_Output"];
+            candles: components["schemas"]["Candle_Output"][];
+            splits: components["schemas"]["Split_Output"][];
+        };
+        DailyReturn_Output: {
+            /** Format: date */
+            date: string;
+            return: string;
+        };
+        ReturnStats_Output: {
+            count: number;
+            mean: string;
+            stdDev: string | null;
+            skew: string | null;
+            best: components["schemas"]["DailyReturn_Output"];
+            worst: components["schemas"]["DailyReturn_Output"];
+            upShare: string;
+        };
+        ReturnSeries_Output: {
+            ticker: string;
+            adjustment: components["schemas"]["Adjustment_Output"];
+            returns: components["schemas"]["DailyReturn_Output"][];
+            stats: components["schemas"]["ReturnStats_Output"] | null;
+        };
         HealthStatus_Output: {
             /** @constant */
             status: "ok";
@@ -888,8 +1387,6 @@ export interface components {
             fill: components["schemas"]["OrderFill_Output"] | null;
         };
         /** @enum {string} */
-        OrderSide_Output: "buy" | "sell";
-        /** @enum {string} */
         OrderType_Output: "market" | "limit";
         /** @enum {string} */
         OrderStatus_Output: "open" | "filled" | "cancelled" | "rejected";
@@ -905,8 +1402,6 @@ export interface components {
             /** Format: date-time */
             filledAt: string;
         };
-        /** @enum {string} */
-        FillRule_Output: "market_open" | "market_last" | "limit_open" | "limit_cross";
         OrderList_Output: {
             orders: components["schemas"]["Order_Output"][];
         };
@@ -984,67 +1479,6 @@ export interface components {
             /** Format: date */
             expectedSession: string;
             current: boolean;
-        };
-        SymbolSummary_Output: {
-            ticker: string;
-            name: string;
-            exchange: string;
-            latestClose: components["schemas"]["LatestClose_Output"] | null;
-        };
-        LatestClose_Output: {
-            /** Format: date */
-            date: string;
-            close: string;
-            previousClose: string | null;
-        };
-        SymbolList_Output: {
-            symbols: components["schemas"]["SymbolSummary_Output"][];
-        };
-        /** @enum {string} */
-        Adjustment_Output: "raw" | "split" | "all";
-        /** @enum {string} */
-        CandleInterval_Output: "1d" | "1w";
-        Candle_Output: {
-            /** Format: date */
-            time: string;
-            open: string;
-            high: string;
-            low: string;
-            close: string;
-            volume: string;
-        };
-        Split_Output: {
-            /** Format: date */
-            exDate: string;
-            from: string;
-            to: string;
-        };
-        CandleSeries_Output: {
-            ticker: string;
-            adjustment: components["schemas"]["Adjustment_Output"];
-            interval: components["schemas"]["CandleInterval_Output"];
-            candles: components["schemas"]["Candle_Output"][];
-            splits: components["schemas"]["Split_Output"][];
-        };
-        DailyReturn_Output: {
-            /** Format: date */
-            date: string;
-            return: string;
-        };
-        ReturnStats_Output: {
-            count: number;
-            mean: string;
-            stdDev: string | null;
-            skew: string | null;
-            best: components["schemas"]["DailyReturn_Output"];
-            worst: components["schemas"]["DailyReturn_Output"];
-            upShare: string;
-        };
-        ReturnSeries_Output: {
-            ticker: string;
-            adjustment: components["schemas"]["Adjustment_Output"];
-            returns: components["schemas"]["DailyReturn_Output"][];
-            stats: components["schemas"]["ReturnStats_Output"] | null;
         };
         WatchlistSummary_Output: {
             /** Format: uuid */
@@ -1620,6 +2054,285 @@ export interface operations {
             };
         };
     };
+    listBacktests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BacktestRunList_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    createBacktest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBacktestBody"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BacktestRunSummary_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getBacktest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BacktestRun_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    listStrategies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategyList_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    createStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStrategyBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Strategy_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Strategy_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    searchSymbols: {
+        parameters: {
+            query?: {
+                query?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SymbolList_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getDailyCandles: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                adjustment?: components["schemas"]["Adjustment"];
+                interval?: components["schemas"]["CandleInterval"];
+            };
+            header?: never;
+            path: {
+                ticker: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandleSeries_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getDailyReturns: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                adjustment?: "split" | "all";
+            };
+            header?: never;
+            path: {
+                ticker: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReturnSeries_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
     getLiveness: {
         parameters: {
             query?: never;
@@ -2035,105 +2748,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DataQualityReport_Output"];
-                };
-            };
-            /** @description Any error, as an RFC 9457 problem detail */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem_Output"];
-                };
-            };
-        };
-    };
-    searchSymbols: {
-        parameters: {
-            query?: {
-                query?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SymbolList_Output"];
-                };
-            };
-            /** @description Any error, as an RFC 9457 problem detail */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem_Output"];
-                };
-            };
-        };
-    };
-    getDailyCandles: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                adjustment?: components["schemas"]["Adjustment"];
-                interval?: components["schemas"]["CandleInterval"];
-            };
-            header?: never;
-            path: {
-                ticker: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CandleSeries_Output"];
-                };
-            };
-            /** @description Any error, as an RFC 9457 problem detail */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem_Output"];
-                };
-            };
-        };
-    };
-    getDailyReturns: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                adjustment?: "split" | "all";
-            };
-            header?: never;
-            path: {
-                ticker: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReturnSeries_Output"];
                 };
             };
             /** @description Any error, as an RFC 9457 problem detail */

@@ -306,6 +306,24 @@
       "base": "breakout",
       "path": ["exit"],
       "value": { "type": "constant", "value": "1" }
+    },
+    {
+      "name": "a leak: a bar field that names tomorrow's close",
+      "base": "breakout",
+      "path": ["exit", "left", "field"],
+      "value": "next_close"
+    },
+    {
+      "name": "a leak: an average over bars that haven't happened",
+      "base": "sma crossover",
+      "path": ["entry", "left", "period"],
+      "value": -5
+    },
+    {
+      "name": "a leak: a series read one bar ahead",
+      "base": "rsi threshold",
+      "path": ["entry", "left", "lead"],
+      "value": 1
     }
   ]
 }

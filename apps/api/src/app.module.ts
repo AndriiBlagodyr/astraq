@@ -7,6 +7,7 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { AccountModule } from './account/account.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
+import { BacktestsModule } from './backtests/backtests.module';
 import { env } from './common/env';
 import { rateLimitKey } from './common/rate-limit-key';
 import { RedisModule } from './common/redis.module';
@@ -16,6 +17,7 @@ import { TracingShutdown } from './common/span';
 import { HealthModule } from './health/health.module';
 import { LedgerModule } from './ledger/ledger.module';
 import { PortfoliosModule } from './portfolios/portfolios.module';
+import { StrategiesModule } from './strategies/strategies.module';
 import { SymbolsModule } from './symbols/symbols.module';
 import { WatchlistsModule } from './watchlists/watchlists.module';
 
@@ -52,9 +54,11 @@ import { WatchlistsModule } from './watchlists/watchlists.module';
     AccountModule,
     AdminModule,
     AuthModule,
+    BacktestsModule,
     HealthModule,
     LedgerModule,
     PortfoliosModule,
+    StrategiesModule,
     SymbolsModule,
     WatchlistsModule,
   ],

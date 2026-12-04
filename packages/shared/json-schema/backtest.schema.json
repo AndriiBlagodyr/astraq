@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "job": {
+      "$ref": "#/$defs/BacktestJob"
+    },
+    "result": {
+      "$ref": "#/$defs/BacktestResult"
+    }
+  },
+  "required": [
+    "job",
+    "result"
+  ],
+  "additionalProperties": false,
+  "id": "BacktestContract",
+  "$defs": {
+    "BacktestJob": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "strategy": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "symbolId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9.-]{0,15}$"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "startingCash": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,2})?$",
+          "description": "A cash amount of zero or more with at most 2 decimal places"
+        },
+        "costs": {
+          "$ref": "#/$defs/BacktestCosts"
+        }
+      },
+      "required": [
+        "runId",
+        "strategy",
+        "symbolId",
+        "ticker",
+        "from",
+        "to",
+        "startingCash",
+        "costs"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestJob"
+    },
+    "BacktestCosts": {
+      "type": "object",
+      "properties": {
+        "slippageBps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "commissionPerOrder": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,2})?$",
+          "description": "A cash amount of zero or more with at most 2 decimal places"
+        },
+        "commissionPerShare": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,6})?$",
+          "description": "A commission per share with at most 6 decimal places"
+        }
+      },
+      "required": [
+        "slippageBps",
+        "commissionPerOrder",
+        "commissionPerShare"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestCosts"
+    },
+    "BacktestResult": {
+      "type": "object",
+      "properties": {
+        "bars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "firstBar": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "lastBar": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "finalEquity": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BacktestOrder"
+          }
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BacktestTrade"
+          }
+        },
+        "equityCurve": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BacktestEquityPoint"
+          }
+        }
+      },
+      "required": [
+        "bars",
+        "firstBar",
+        "lastBar",
+        "finalEquity",
+        "orders",
+        "trades",
+        "equityCurve"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestResult"
+    },
+    "BacktestOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "placedOn": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "side": {
+          "$ref": "#/$defs/OrderSide"
+        },
+        "reason": {
+          "$ref": "#/$defs/BacktestSignalReason"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$",
+          "description": "A share count with 6 decimal places"
+        },
+        "status": {
+          "$ref": "#/$defs/BacktestOrderStatus"
+        },
+        "rejection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BacktestRejection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filledOn": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "description": "A session date, YYYY-MM-DD"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BacktestFill"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "placedOn",
+        "side",
+        "reason",
+        "quantity",
+        "status",
+        "rejection",
+        "filledOn",
+        "fill"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestOrder"
+    },
+    "OrderSide": {
+      "type": "string",
+      "enum": [
+        "buy",
+        "sell"
+      ],
+      "id": "OrderSide"
+    },
+    "BacktestSignalReason": {
+      "type": "string",
+      "enum": [
+        "entry",
+        "exit",
+        "stop_loss",
+        "take_profit"
+      ],
+      "id": "BacktestSignalReason"
+    },
+    "BacktestOrderStatus": {
+      "type": "string",
+      "enum": [
+        "open",
+        "filled",
+        "rejected",
+        "cancelled"
+      ],
+      "id": "BacktestOrderStatus"
+    },
+    "BacktestRejection": {
+      "type": "string",
+      "enum": [
+        "insufficient_cash",
+        "too_small",
+        "unsized",
+        "split"
+      ],
+      "id": "BacktestRejection"
+    },
+    "BacktestFill": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/FillRule"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$",
+          "description": "A price per share with 6 decimal places"
+        },
+        "notional": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "commission": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        }
+      },
+      "required": [
+        "rule",
+        "price",
+        "notional",
+        "commission"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestFill"
+    },
+    "FillRule": {
+      "type": "string",
+      "enum": [
+        "market_open",
+        "market_last",
+        "limit_open",
+        "limit_cross"
+      ],
+      "id": "FillRule"
+    },
+    "BacktestTrade": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$",
+          "description": "A share count with 6 decimal places"
+        },
+        "entryDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "entryPrice": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$",
+          "description": "A price per share with 6 decimal places"
+        },
+        "cost": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "dividends": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "exitDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "description": "A session date, YYYY-MM-DD"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exitPrice": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]{6}$",
+              "description": "A price per share with 6 decimal places"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exitReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BacktestSignalReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pnl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+              "description": "An amount in cents, negative for a loss"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "quantity",
+        "entryDate",
+        "entryPrice",
+        "cost",
+        "dividends",
+        "exitDate",
+        "exitPrice",
+        "exitReason",
+        "pnl"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestTrade"
+    },
+    "BacktestEquityPoint": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "cash": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "positionValue": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "dividendsReceivable": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        },
+        "equity": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+          "description": "An amount in cents, negative for a loss"
+        }
+      },
+      "required": [
+        "date",
+        "cash",
+        "positionValue",
+        "dividendsReceivable",
+        "equity"
+      ],
+      "additionalProperties": false,
+      "id": "BacktestEquityPoint"
+    }
+  }
+}

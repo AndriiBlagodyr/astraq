@@ -704,6 +704,464 @@
         ]
       }
     },
+    "/api/backtests": {
+      "get": {
+        "operationId": "listBacktests",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestRunList_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The user's backtest runs, newest first, without their results",
+        "tags": [
+          "backtests"
+        ]
+      },
+      "post": {
+        "operationId": "createBacktest",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBacktestBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestRunSummary_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Queue a backtest of a stored strategy over one symbol",
+        "tags": [
+          "backtests"
+        ]
+      }
+    },
+    "/api/backtests/{id}": {
+      "get": {
+        "operationId": "getBacktest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestRun_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A backtest run with its orders, trades, and equity curve",
+        "tags": [
+          "backtests"
+        ]
+      }
+    },
+    "/api/strategies": {
+      "get": {
+        "operationId": "listStrategies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyList_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The user's stored strategies, newest first",
+        "tags": [
+          "strategies"
+        ]
+      },
+      "post": {
+        "operationId": "createStrategy",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStrategyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Strategy_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Validate a strategy document and store it under a name",
+        "tags": [
+          "strategies"
+        ]
+      }
+    },
+    "/api/strategies/{id}": {
+      "get": {
+        "operationId": "getStrategy",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Strategy_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A stored strategy with its document",
+        "tags": [
+          "strategies"
+        ]
+      }
+    },
+    "/api/symbols": {
+      "get": {
+        "operationId": "searchSymbols",
+        "parameters": [
+          {
+            "name": "query",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[^\\u0000-\\u001f\\u007f]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SymbolList_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find symbols by ticker prefix or name",
+        "tags": [
+          "symbols"
+        ]
+      }
+    },
+    "/api/symbols/{ticker}/candles": {
+      "get": {
+        "operationId": "getDailyCandles",
+        "parameters": [
+          {
+            "name": "ticker",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,15}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "adjustment",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "split",
+              "$ref": "#/components/schemas/Adjustment"
+            }
+          },
+          {
+            "name": "interval",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "1d",
+              "$ref": "#/components/schemas/CandleInterval"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandleSeries_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Daily candles, adjusted for splits (and dividends) on request",
+        "tags": [
+          "symbols"
+        ]
+      }
+    },
+    "/api/symbols/{ticker}/returns": {
+      "get": {
+        "operationId": "getDailyReturns",
+        "parameters": [
+          {
+            "name": "ticker",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,15}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "adjustment",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "type": "string",
+              "enum": [
+                "split",
+                "all"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnSeries_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any error, as an RFC 9457 problem detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem_Output"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Daily returns from adjusted closes, with summary statistics",
+        "tags": [
+          "symbols"
+        ]
+      }
+    },
     "/health/live": {
       "get": {
         "operationId": "getLiveness",
@@ -1346,204 +1804,6 @@
         "summary": "The latest data quality check of the stored daily bars",
         "tags": [
           "market"
-        ]
-      }
-    },
-    "/api/symbols": {
-      "get": {
-        "operationId": "searchSymbols",
-        "parameters": [
-          {
-            "name": "query",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "maxLength": 64,
-              "pattern": "^[^\\u0000-\\u001f\\u007f]*$",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SymbolList_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Any error, as an RFC 9457 problem detail",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem_Output"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Find symbols by ticker prefix or name",
-        "tags": [
-          "symbols"
-        ]
-      }
-    },
-    "/api/symbols/{ticker}/candles": {
-      "get": {
-        "operationId": "getDailyCandles",
-        "parameters": [
-          {
-            "name": "ticker",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,15}$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "from",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "adjustment",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "default": "split",
-              "$ref": "#/components/schemas/Adjustment"
-            }
-          },
-          {
-            "name": "interval",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "default": "1d",
-              "$ref": "#/components/schemas/CandleInterval"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CandleSeries_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Any error, as an RFC 9457 problem detail",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem_Output"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Daily candles, adjusted for splits (and dividends) on request",
-        "tags": [
-          "symbols"
-        ]
-      }
-    },
-    "/api/symbols/{ticker}/returns": {
-      "get": {
-        "operationId": "getDailyReturns",
-        "parameters": [
-          {
-            "name": "ticker",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,15}$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "from",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "adjustment",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "default": "all",
-              "type": "string",
-              "enum": [
-                "split",
-                "all"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReturnSeries_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Any error, as an RFC 9457 problem detail",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem_Output"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Daily returns from adjusted closes, with summary statistics",
-        "tags": [
-          "symbols"
         ]
       }
     },
@@ -2590,6 +2850,1947 @@
           "expiresAt"
         ]
       },
+      "BacktestRunSummary_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "strategyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strategyName": {
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "startingCash": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "costs": {
+            "$ref": "#/components/schemas/BacktestCosts_Output"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BacktestStatus_Output"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bars": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "firstBar": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastBar": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finalEquity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+                "description": "An amount in cents, negative for a loss"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "strategyId",
+          "strategyName",
+          "ticker",
+          "from",
+          "to",
+          "startingCash",
+          "costs",
+          "status",
+          "error",
+          "bars",
+          "firstBar",
+          "lastBar",
+          "finalEquity",
+          "createdAt",
+          "finishedAt"
+        ],
+        "additionalProperties": false
+      },
+      "BacktestCosts_Output": {
+        "type": "object",
+        "properties": {
+          "slippageBps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "commissionPerOrder": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,2})?$",
+            "description": "A cash amount of zero or more with at most 2 decimal places"
+          },
+          "commissionPerShare": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,6})?$",
+            "description": "A commission per share with at most 6 decimal places"
+          }
+        },
+        "required": [
+          "slippageBps",
+          "commissionPerOrder",
+          "commissionPerShare"
+        ],
+        "additionalProperties": false
+      },
+      "BacktestStatus_Output": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "completed",
+          "failed"
+        ]
+      },
+      "BacktestRunList_Output": {
+        "type": "object",
+        "properties": {
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BacktestRunSummary_Output"
+            }
+          }
+        },
+        "required": [
+          "runs"
+        ],
+        "additionalProperties": false
+      },
+      "CreateBacktestBody": {
+        "type": "object",
+        "properties": {
+          "strategyId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,15}$"
+          },
+          "from": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "startingCash": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,2})?$",
+            "description": "A cash amount of zero or more with at most 2 decimal places"
+          },
+          "slippageBps": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "commissionPerOrder": {
+            "default": "0",
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,2})?$",
+            "description": "A cash amount of zero or more with at most 2 decimal places"
+          },
+          "commissionPerShare": {
+            "default": "0",
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,6})?$",
+            "description": "A commission per share with at most 6 decimal places"
+          }
+        },
+        "required": [
+          "strategyId",
+          "ticker",
+          "from",
+          "to",
+          "startingCash"
+        ]
+      },
+      "StrategyDefinition_Output": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "entry": {
+            "$ref": "#/components/schemas/StrategyCondition_Output"
+          },
+          "exit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StrategyCondition_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stopLoss": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StopLoss_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "takeProfit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TakeProfit_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sizing": {
+            "$ref": "#/components/schemas/PositionSizing_Output"
+          }
+        },
+        "required": [
+          "version",
+          "entry",
+          "exit",
+          "stopLoss",
+          "takeProfit",
+          "sizing"
+        ],
+        "additionalProperties": false
+      },
+      "StrategyCondition_Output": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CompareCondition_Output"
+          },
+          {
+            "$ref": "#/components/schemas/CrossCondition_Output"
+          },
+          {
+            "$ref": "#/components/schemas/AllCondition_Output"
+          },
+          {
+            "$ref": "#/components/schemas/AnyCondition_Output"
+          }
+        ]
+      },
+      "CompareCondition_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "compare"
+          },
+          "left": {
+            "$ref": "#/components/schemas/StrategySeries_Output"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "gt",
+              "gte",
+              "lt",
+              "lte"
+            ]
+          },
+          "right": {
+            "$ref": "#/components/schemas/StrategySeries_Output"
+          }
+        },
+        "required": [
+          "type",
+          "left",
+          "operator",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "StrategySeries_Output": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BarSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/ConstantSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/SmaSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/EmaSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/RsiSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/AtrSeries_Output"
+          },
+          {
+            "$ref": "#/components/schemas/BollingerSeries_Output"
+          }
+        ]
+      },
+      "BarSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "bar"
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "open",
+              "high",
+              "low",
+              "close",
+              "volume"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "field"
+        ],
+        "additionalProperties": false
+      },
+      "ConstantSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "constant"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,9})(?:\\.[0-9]{1,6})?$",
+            "description": "A decimal that is zero or more, up to 6 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "SmaSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "sma"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "source": {
+            "$ref": "#/components/schemas/PriceField_Output"
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "PriceField_Output": {
+        "type": "string",
+        "enum": [
+          "open",
+          "high",
+          "low",
+          "close"
+        ]
+      },
+      "EmaSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ema"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "source": {
+            "$ref": "#/components/schemas/PriceField_Output"
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "RsiSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "rsi"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "type",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "AtrSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "atr"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "type",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "BollingerSeries_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "bollinger"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "deviations": {
+            "type": "string",
+            "pattern": "^(?:[1-9](?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "Standard deviations: above 0, below 10, at most 2 decimal places"
+          },
+          "band": {
+            "type": "string",
+            "enum": [
+              "upper",
+              "middle",
+              "lower"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "deviations",
+          "band"
+        ],
+        "additionalProperties": false
+      },
+      "CrossCondition_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "cross"
+          },
+          "left": {
+            "$ref": "#/components/schemas/StrategySeries_Output"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "above",
+              "below"
+            ]
+          },
+          "right": {
+            "$ref": "#/components/schemas/StrategySeries_Output"
+          }
+        },
+        "required": [
+          "type",
+          "left",
+          "direction",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "AllCondition_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "all"
+          },
+          "conditions": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrategyCondition_Output"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "conditions"
+        ],
+        "additionalProperties": false
+      },
+      "AnyCondition_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "any"
+          },
+          "conditions": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrategyCondition_Output"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "conditions"
+        ],
+        "additionalProperties": false
+      },
+      "StopLoss_Output": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:100(?:\\.0{1,2})?|[1-9][0-9]?(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0, up to 100, with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "TakeProfit_Output": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,3}(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0 with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "PositionSizing_Output": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FixedNotionalSizing_Output"
+          },
+          {
+            "$ref": "#/components/schemas/PercentOfEquitySizing_Output"
+          }
+        ]
+      },
+      "FixedNotionalSizing_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "fixed_notional"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,12}(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A cash amount above zero with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "PercentOfEquitySizing_Output": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "percent_of_equity"
+          },
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:100(?:\\.0{1,2})?|[1-9][0-9]?(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0, up to 100, with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "BacktestOrder_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "placedOn": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "A session date, YYYY-MM-DD"
+          },
+          "side": {
+            "$ref": "#/components/schemas/OrderSide_Output"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/BacktestSignalReason_Output"
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{6}$",
+            "description": "A share count with 6 decimal places"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BacktestOrderStatus_Output"
+          },
+          "rejection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BacktestRejection_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "filledOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "A session date, YYYY-MM-DD"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fill": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BacktestFill_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "placedOn",
+          "side",
+          "reason",
+          "quantity",
+          "status",
+          "rejection",
+          "filledOn",
+          "fill"
+        ],
+        "additionalProperties": false
+      },
+      "OrderSide_Output": {
+        "type": "string",
+        "enum": [
+          "buy",
+          "sell"
+        ]
+      },
+      "BacktestSignalReason_Output": {
+        "type": "string",
+        "enum": [
+          "entry",
+          "exit",
+          "stop_loss",
+          "take_profit"
+        ]
+      },
+      "BacktestOrderStatus_Output": {
+        "type": "string",
+        "enum": [
+          "open",
+          "filled",
+          "rejected",
+          "cancelled"
+        ]
+      },
+      "BacktestRejection_Output": {
+        "type": "string",
+        "enum": [
+          "insufficient_cash",
+          "too_small",
+          "unsized",
+          "split"
+        ]
+      },
+      "BacktestFill_Output": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/FillRule_Output"
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{6}$",
+            "description": "A price per share with 6 decimal places"
+          },
+          "notional": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "commission": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          }
+        },
+        "required": [
+          "rule",
+          "price",
+          "notional",
+          "commission"
+        ],
+        "additionalProperties": false
+      },
+      "FillRule_Output": {
+        "type": "string",
+        "enum": [
+          "market_open",
+          "market_last",
+          "limit_open",
+          "limit_cross"
+        ]
+      },
+      "BacktestTrade_Output": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{6}$",
+            "description": "A share count with 6 decimal places"
+          },
+          "entryDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "A session date, YYYY-MM-DD"
+          },
+          "entryPrice": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{6}$",
+            "description": "A price per share with 6 decimal places"
+          },
+          "cost": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "dividends": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "exitDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "A session date, YYYY-MM-DD"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exitPrice": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]{6}$",
+                "description": "A price per share with 6 decimal places"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exitReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BacktestSignalReason_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pnl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+                "description": "An amount in cents, negative for a loss"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "quantity",
+          "entryDate",
+          "entryPrice",
+          "cost",
+          "dividends",
+          "exitDate",
+          "exitPrice",
+          "exitReason",
+          "pnl"
+        ],
+        "additionalProperties": false
+      },
+      "BacktestEquityPoint_Output": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "A session date, YYYY-MM-DD"
+          },
+          "cash": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "positionValue": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "dividendsReceivable": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "equity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          }
+        },
+        "required": [
+          "date",
+          "cash",
+          "positionValue",
+          "dividendsReceivable",
+          "equity"
+        ],
+        "additionalProperties": false
+      },
+      "BacktestRun_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "strategyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strategyName": {
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "startingCash": {
+            "type": "string",
+            "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+            "description": "An amount in cents, negative for a loss"
+          },
+          "costs": {
+            "$ref": "#/components/schemas/BacktestCosts_Output"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BacktestStatus_Output"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bars": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "firstBar": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastBar": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finalEquity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+                "description": "An amount in cents, negative for a loss"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "definition": {
+            "$ref": "#/components/schemas/StrategyDefinition_Output"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BacktestOrder_Output"
+            }
+          },
+          "trades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BacktestTrade_Output"
+            }
+          },
+          "equityCurve": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BacktestEquityPoint_Output"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "strategyId",
+          "strategyName",
+          "ticker",
+          "from",
+          "to",
+          "startingCash",
+          "costs",
+          "status",
+          "error",
+          "bars",
+          "firstBar",
+          "lastBar",
+          "finalEquity",
+          "createdAt",
+          "finishedAt",
+          "definition",
+          "orders",
+          "trades",
+          "equityCurve"
+        ],
+        "additionalProperties": false
+      },
+      "Strategy_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/StrategyDefinition_Output"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "definition",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "StrategyList_Output": {
+        "type": "object",
+        "properties": {
+          "strategies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Strategy_Output"
+            }
+          }
+        },
+        "required": [
+          "strategies"
+        ],
+        "additionalProperties": false
+      },
+      "StrategyDefinition": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "entry": {
+            "$ref": "#/components/schemas/StrategyCondition"
+          },
+          "exit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StrategyCondition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stopLoss": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StopLoss"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "takeProfit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TakeProfit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sizing": {
+            "$ref": "#/components/schemas/PositionSizing"
+          }
+        },
+        "required": [
+          "version",
+          "entry",
+          "exit",
+          "stopLoss",
+          "takeProfit",
+          "sizing"
+        ],
+        "additionalProperties": false
+      },
+      "StrategyCondition": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CompareCondition"
+          },
+          {
+            "$ref": "#/components/schemas/CrossCondition"
+          },
+          {
+            "$ref": "#/components/schemas/AllCondition"
+          },
+          {
+            "$ref": "#/components/schemas/AnyCondition"
+          }
+        ]
+      },
+      "CompareCondition": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "compare"
+          },
+          "left": {
+            "$ref": "#/components/schemas/StrategySeries"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "gt",
+              "gte",
+              "lt",
+              "lte"
+            ]
+          },
+          "right": {
+            "$ref": "#/components/schemas/StrategySeries"
+          }
+        },
+        "required": [
+          "type",
+          "left",
+          "operator",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "StrategySeries": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BarSeries"
+          },
+          {
+            "$ref": "#/components/schemas/ConstantSeries"
+          },
+          {
+            "$ref": "#/components/schemas/SmaSeries"
+          },
+          {
+            "$ref": "#/components/schemas/EmaSeries"
+          },
+          {
+            "$ref": "#/components/schemas/RsiSeries"
+          },
+          {
+            "$ref": "#/components/schemas/AtrSeries"
+          },
+          {
+            "$ref": "#/components/schemas/BollingerSeries"
+          }
+        ]
+      },
+      "BarSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "bar"
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "open",
+              "high",
+              "low",
+              "close",
+              "volume"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "field"
+        ],
+        "additionalProperties": false
+      },
+      "ConstantSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "constant"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,9})(?:\\.[0-9]{1,6})?$",
+            "description": "A decimal that is zero or more, up to 6 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "SmaSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "sma"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "source": {
+            "$ref": "#/components/schemas/PriceField"
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "PriceField": {
+        "type": "string",
+        "enum": [
+          "open",
+          "high",
+          "low",
+          "close"
+        ]
+      },
+      "EmaSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ema"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "source": {
+            "$ref": "#/components/schemas/PriceField"
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "RsiSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "rsi"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "type",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "AtrSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "atr"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "type",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "BollingerSeries": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "bollinger"
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 400
+          },
+          "deviations": {
+            "type": "string",
+            "pattern": "^(?:[1-9](?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "Standard deviations: above 0, below 10, at most 2 decimal places"
+          },
+          "band": {
+            "type": "string",
+            "enum": [
+              "upper",
+              "middle",
+              "lower"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "period",
+          "deviations",
+          "band"
+        ],
+        "additionalProperties": false
+      },
+      "CrossCondition": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "cross"
+          },
+          "left": {
+            "$ref": "#/components/schemas/StrategySeries"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "above",
+              "below"
+            ]
+          },
+          "right": {
+            "$ref": "#/components/schemas/StrategySeries"
+          }
+        },
+        "required": [
+          "type",
+          "left",
+          "direction",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "AllCondition": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "all"
+          },
+          "conditions": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrategyCondition"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "conditions"
+        ],
+        "additionalProperties": false
+      },
+      "AnyCondition": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "any"
+          },
+          "conditions": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrategyCondition"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "conditions"
+        ],
+        "additionalProperties": false
+      },
+      "StopLoss": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:100(?:\\.0{1,2})?|[1-9][0-9]?(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0, up to 100, with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "TakeProfit": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,3}(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0 with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "PositionSizing": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FixedNotionalSizing"
+          },
+          {
+            "$ref": "#/components/schemas/PercentOfEquitySizing"
+          }
+        ]
+      },
+      "FixedNotionalSizing": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "fixed_notional"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,12}(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A cash amount above zero with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "PercentOfEquitySizing": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "percent_of_equity"
+          },
+          "percent": {
+            "type": "string",
+            "pattern": "^(?:100(?:\\.0{1,2})?|[1-9][0-9]?(?:\\.[0-9]{1,2})?|0\\.(?:[1-9][0-9]?|0[1-9]))$",
+            "description": "A percentage above 0, up to 100, with at most 2 decimal places"
+          }
+        },
+        "required": [
+          "type",
+          "percent"
+        ],
+        "additionalProperties": false
+      },
+      "CreateStrategyBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/StrategyDefinition"
+          }
+        },
+        "required": [
+          "name",
+          "definition"
+        ]
+      },
+      "SymbolSummary_Output": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "latestClose": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatestClose_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ticker",
+          "name",
+          "exchange",
+          "latestClose"
+        ],
+        "additionalProperties": false
+      },
+      "LatestClose_Output": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "close": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "previousClose": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "close",
+          "previousClose"
+        ],
+        "additionalProperties": false
+      },
+      "SymbolList_Output": {
+        "type": "object",
+        "properties": {
+          "symbols": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolSummary_Output"
+            }
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "additionalProperties": false
+      },
+      "Adjustment_Output": {
+        "type": "string",
+        "enum": [
+          "raw",
+          "split",
+          "all"
+        ]
+      },
+      "CandleInterval_Output": {
+        "type": "string",
+        "enum": [
+          "1d",
+          "1w"
+        ]
+      },
+      "Candle_Output": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "open": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "high": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "low": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "close": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "volume": {
+            "type": "string",
+            "pattern": "^\\d+$"
+          }
+        },
+        "required": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume"
+        ],
+        "additionalProperties": false
+      },
+      "Split_Output": {
+        "type": "object",
+        "properties": {
+          "exDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          }
+        },
+        "required": [
+          "exDate",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "CandleSeries_Output": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "adjustment": {
+            "$ref": "#/components/schemas/Adjustment_Output"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/CandleInterval_Output"
+          },
+          "candles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Candle_Output"
+            }
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Split_Output"
+            }
+          }
+        },
+        "required": [
+          "ticker",
+          "adjustment",
+          "interval",
+          "candles",
+          "splits"
+        ],
+        "additionalProperties": false
+      },
+      "DailyReturn_Output": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "return": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          }
+        },
+        "required": [
+          "date",
+          "return"
+        ],
+        "additionalProperties": false
+      },
+      "ReturnStats_Output": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mean": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "stdDev": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skew": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "best": {
+            "$ref": "#/components/schemas/DailyReturn_Output"
+          },
+          "worst": {
+            "$ref": "#/components/schemas/DailyReturn_Output"
+          },
+          "upShare": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?$"
+          }
+        },
+        "required": [
+          "count",
+          "mean",
+          "stdDev",
+          "skew",
+          "best",
+          "worst",
+          "upShare"
+        ],
+        "additionalProperties": false
+      },
+      "ReturnSeries_Output": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "adjustment": {
+            "$ref": "#/components/schemas/Adjustment_Output"
+          },
+          "returns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyReturn_Output"
+            }
+          },
+          "stats": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReturnStats_Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ticker",
+          "adjustment",
+          "returns",
+          "stats"
+        ],
+        "additionalProperties": false
+      },
       "HealthStatus_Output": {
         "type": "object",
         "properties": {
@@ -3326,13 +5527,6 @@
         ],
         "additionalProperties": false
       },
-      "OrderSide_Output": {
-        "type": "string",
-        "enum": [
-          "buy",
-          "sell"
-        ]
-      },
       "OrderType_Output": {
         "type": "string",
         "enum": [
@@ -3397,15 +5591,6 @@
           "filledAt"
         ],
         "additionalProperties": false
-      },
-      "FillRule_Output": {
-        "type": "string",
-        "enum": [
-          "market_open",
-          "market_last",
-          "limit_open",
-          "limit_cross"
-        ]
       },
       "OrderList_Output": {
         "type": "object",
@@ -3815,304 +6000,6 @@
           "run",
           "expectedSession",
           "current"
-        ],
-        "additionalProperties": false
-      },
-      "SymbolSummary_Output": {
-        "type": "object",
-        "properties": {
-          "ticker": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "exchange": {
-            "type": "string"
-          },
-          "latestClose": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/LatestClose_Output"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "ticker",
-          "name",
-          "exchange",
-          "latestClose"
-        ],
-        "additionalProperties": false
-      },
-      "LatestClose_Output": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-          },
-          "close": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "previousClose": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^\\d+(\\.\\d+)?$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "date",
-          "close",
-          "previousClose"
-        ],
-        "additionalProperties": false
-      },
-      "SymbolList_Output": {
-        "type": "object",
-        "properties": {
-          "symbols": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SymbolSummary_Output"
-            }
-          }
-        },
-        "required": [
-          "symbols"
-        ],
-        "additionalProperties": false
-      },
-      "Adjustment_Output": {
-        "type": "string",
-        "enum": [
-          "raw",
-          "split",
-          "all"
-        ]
-      },
-      "CandleInterval_Output": {
-        "type": "string",
-        "enum": [
-          "1d",
-          "1w"
-        ]
-      },
-      "Candle_Output": {
-        "type": "object",
-        "properties": {
-          "time": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-          },
-          "open": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "high": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "low": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "close": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "volume": {
-            "type": "string",
-            "pattern": "^\\d+$"
-          }
-        },
-        "required": [
-          "time",
-          "open",
-          "high",
-          "low",
-          "close",
-          "volume"
-        ],
-        "additionalProperties": false
-      },
-      "Split_Output": {
-        "type": "object",
-        "properties": {
-          "exDate": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-          },
-          "from": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          },
-          "to": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          }
-        },
-        "required": [
-          "exDate",
-          "from",
-          "to"
-        ],
-        "additionalProperties": false
-      },
-      "CandleSeries_Output": {
-        "type": "object",
-        "properties": {
-          "ticker": {
-            "type": "string"
-          },
-          "adjustment": {
-            "$ref": "#/components/schemas/Adjustment_Output"
-          },
-          "interval": {
-            "$ref": "#/components/schemas/CandleInterval_Output"
-          },
-          "candles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Candle_Output"
-            }
-          },
-          "splits": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Split_Output"
-            }
-          }
-        },
-        "required": [
-          "ticker",
-          "adjustment",
-          "interval",
-          "candles",
-          "splits"
-        ],
-        "additionalProperties": false
-      },
-      "DailyReturn_Output": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-          },
-          "return": {
-            "type": "string",
-            "pattern": "^-?\\d+(\\.\\d+)?$"
-          }
-        },
-        "required": [
-          "date",
-          "return"
-        ],
-        "additionalProperties": false
-      },
-      "ReturnStats_Output": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer",
-            "exclusiveMinimum": 0,
-            "maximum": 9007199254740991
-          },
-          "mean": {
-            "type": "string",
-            "pattern": "^-?\\d+(\\.\\d+)?$"
-          },
-          "stdDev": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^-?\\d+(\\.\\d+)?$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "skew": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^-?\\d+(\\.\\d+)?$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "best": {
-            "$ref": "#/components/schemas/DailyReturn_Output"
-          },
-          "worst": {
-            "$ref": "#/components/schemas/DailyReturn_Output"
-          },
-          "upShare": {
-            "type": "string",
-            "pattern": "^\\d+(\\.\\d+)?$"
-          }
-        },
-        "required": [
-          "count",
-          "mean",
-          "stdDev",
-          "skew",
-          "best",
-          "worst",
-          "upShare"
-        ],
-        "additionalProperties": false
-      },
-      "ReturnSeries_Output": {
-        "type": "object",
-        "properties": {
-          "ticker": {
-            "type": "string"
-          },
-          "adjustment": {
-            "$ref": "#/components/schemas/Adjustment_Output"
-          },
-          "returns": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DailyReturn_Output"
-            }
-          },
-          "stats": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ReturnStats_Output"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "ticker",
-          "adjustment",
-          "returns",
-          "stats"
         ],
         "additionalProperties": false
       },

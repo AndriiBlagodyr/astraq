@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BacktestResultsModule } from '../../backtests/backtests.module';
 import { MarketDataCoreModule } from '../market-data-core.module';
 import { MarketDataProcessor } from './market-data.processor';
 import { MarketDataQueue } from './market-data.queue';
@@ -30,9 +31,12 @@ export class JobsModule {}
  * The consuming side: the worker process's root module (`worker.main.ts`).
  * A process of its own, not part of the api server: a long backfill then
  * can't slow a request, and the two restart independently.
+ *
+ * It works two queues: market data's, and the one a finished backtest's
+ * result arrives on (`BacktestResultsModule`).
  */
 @Module({
-  imports: [JobsModule],
+  imports: [JobsModule, BacktestResultsModule],
   providers: [
     MarketDataProcessor,
     {

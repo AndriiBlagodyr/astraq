@@ -1,6 +1,7 @@
 export * from "./account";
 export * from "./admin";
 export * from "./auth";
+export * from "./backtests";
 export * from "./health";
 export * from "./market-data";
 export * from "./portfolios";

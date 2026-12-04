@@ -33,6 +33,7 @@ model Symbol {
   watchlistItems   WatchlistItem[]
   ledgerEntries    LedgerEntry[]
   orders           Order[]
+  backtestRuns     BacktestRun[]
 
   @@map("symbols")
 }
@@ -145,6 +146,8 @@ model User {
   auditLogs  AuditLog[]
   watchlists Watchlist[]
   portfolios Portfolio[]
+  strategies   Strategy[]
+  backtestRuns BacktestRun[]
   /// Present when an admin made this account for a company to review the app.
   reviewAccess        ReviewAccess?  @relation("ReviewAccessUser")
   reviewAccessCreated ReviewAccess[] @relation("ReviewAccessCreator")
@@ -546,4 +549,138 @@ model Fill {
   ledgerTransaction LedgerTransaction @relation(fields: [ledgerTransactionId], references: [id], onDelete: Cascade)
 
   @@map("fills")
+}
+
+/// A trading rule its owner saved: a name and the strategy document
+/// (ADR 0012), stored as it was validated. Every read and write is scoped
+/// by `user_id` in the repository.
+model Strategy {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  /// Trimmed, one line; unique per user.
+  name       String   @db.VarChar(64)
+  /// The document, `version` included. Validated by the api before it is
+  /// stored and again by whatever runs it.
+  definition Json
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs BacktestRun[]
+
+  @@unique([userId, name])
+  @@map("strategies")
+}
+
+enum BacktestStatus {
+  /// Waiting for the Python worker, or running in it.
+  QUEUED    @map("queued")
+  COMPLETED @map("completed")
+  /// The worker gave up on it; `error` says why.
+  FAILED    @map("failed")
+
+  @@map("backtest_status")
+}
+
+/// What made a backtest's strategy act.
+enum BacktestSignalReason {
+  ENTRY       @map("entry")
+  EXIT        @map("exit")
+  STOP_LOSS   @map("stop_loss")
+  TAKE_PROFIT @map("take_profit")
+
+  @@map("backtest_signal_reason")
+}
+
+/// One backtest (ROADMAP Phase 5 item 4): what was asked for, and, once the
+/// Python worker has returned it through the job, what came of it. The api
+/// writes every column; the worker only reads market data.
+model BacktestRun {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  userId             String         @map("user_id") @db.Uuid
+  /// Null once the strategy is deleted; the run keeps what it ran.
+  strategyId         String?        @map("strategy_id") @db.Uuid
+  /// The strategy's name and document when the run was asked for. A later
+  /// edit of the strategy doesn't change what this result means (ADR 0012).
+  strategyName       String         @map("strategy_name") @db.VarChar(64)
+  definition         Json
+  symbolId           Int            @map("symbol_id")
+  /// First and last session dates asked for, both included.
+  fromDate           DateTime       @map("from_date") @db.Date
+  toDate             DateTime       @map("to_date") @db.Date
+  startingCash       Decimal        @map("starting_cash") @db.Decimal(18, 2)
+  /// The fill model's cost settings (ADR 0008), as on a paper portfolio.
+  slippageBps        Int            @map("slippage_bps")
+  commissionPerOrder Decimal        @map("commission_per_order") @db.Decimal(18, 2)
+  commissionPerShare Decimal        @map("commission_per_share") @db.Decimal(18, 6)
+  status             BacktestStatus @default(QUEUED)
+  /// Set when the run failed, and only then.
+  error              String?
+  /// The four below are set when the run completed: how many sessions it
+  /// saw, the first and the last, and the equity at the last close.
+  bars               Int?
+  firstBar           DateTime?      @map("first_bar") @db.Date
+  lastBar            DateTime?      @map("last_bar") @db.Date
+  finalEquity        Decimal?       @map("final_equity") @db.Decimal(20, 2)
+  /// Every order of the run with what became of it, as the worker returned
+  /// them (`BacktestOrderSchema`): read whole, never queried.
+  orders             Json           @default("[]")
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// When the result, or the failure, was stored.
+  finishedAt         DateTime?      @map("finished_at") @db.Timestamptz(6)
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  strategy     Strategy?             @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  symbol       Symbol                @relation(fields: [symbolId], references: [id], onDelete: Cascade)
+  trades       BacktestTrade[]
+  equityPoints BacktestEquityPoint[]
+
+  // A user's runs, newest first.
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("backtest_runs")
+}
+
+/// A round trip of a backtest: one entry, and its exit once there is one.
+model BacktestTrade {
+  runId      String                @map("run_id") @db.Uuid
+  /// The trade's place in the run, from 1.
+  seq        Int
+  /// Shares bought. A split while held changes how many are sold.
+  quantity   Decimal               @db.Decimal(24, 6)
+  entryDate  DateTime              @map("entry_date") @db.Date
+  /// Per share, raw, in the shares of the entry's day.
+  entryPrice Decimal               @map("entry_price") @db.Decimal(18, 6)
+  /// What the entry took from cash: notional plus commission.
+  cost       Decimal               @db.Decimal(20, 2)
+  /// Dividends the shares earned while held.
+  dividends  Decimal               @db.Decimal(20, 2)
+  /// The four below are null while the trade is open at the run's end.
+  exitDate   DateTime?             @map("exit_date") @db.Date
+  exitPrice  Decimal?              @map("exit_price") @db.Decimal(18, 6)
+  exitReason BacktestSignalReason? @map("exit_reason")
+  /// Proceeds less commission, plus dividends, less cost.
+  pnl        Decimal?              @db.Decimal(20, 2)
+
+  run BacktestRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, seq])
+  @@map("backtest_trades")
+}
+
+/// A backtest's portfolio at one session's close.
+model BacktestEquityPoint {
+  runId               String   @map("run_id") @db.Uuid
+  date                DateTime @db.Date
+  cash                Decimal  @db.Decimal(20, 2)
+  /// Shares held at the raw close.
+  positionValue       Decimal  @map("position_value") @db.Decimal(20, 2)
+  /// Dividends that have gone ex and aren't paid yet.
+  dividendsReceivable Decimal  @map("dividends_receivable") @db.Decimal(20, 2)
+  /// `cash + position_value + dividends_receivable`.
+  equity              Decimal  @db.Decimal(20, 2)
+
+  run BacktestRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, date])
+  @@map("backtest_equity_points")
 }
