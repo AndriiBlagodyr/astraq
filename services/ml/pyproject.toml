@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "FastAPI ML prediction service for Veracand"
 requires-python = ">=3.12"
 dependencies = [
+  "bullmq>=3.7.0",
   "fastapi>=0.115.0",
+  "psycopg[binary]>=3.3.9",
   "pydantic>=2.9",
   "pydantic-settings>=2.6.0",
   "uvicorn[standard]>=0.30.0",
@@ -49,9 +51,17 @@ explicit_package_bases = true
 module = ["app.*"]
 strict = true
 
+# The BullMQ port ships no type information; `app/worker.py` is its one user.
+[[tool.mypy.overrides]]
+module = ["bullmq", "bullmq.*"]
+ignore_missing_imports = true
+
 # The contract models (ADR 0012): `uv run datamodel-codegen`, or `pnpm
 # contract:ml` at the root, rewrites app/contracts/ from the JSON Schema that
 # `pnpm contract` emits from packages/shared. CI fails when it leaves a diff.
+# This section is the strategy document; `pnpm contract:ml` and CI run the
+# command a second time for the backtest job's shapes, with `--input`,
+# `--output`, and `--class-name` for backtest.schema.json and the rest from here.
 [tool.datamodel-codegen]
 input = "../../packages/shared/json-schema/strategy.schema.json"
 input-file-type = "jsonschema"

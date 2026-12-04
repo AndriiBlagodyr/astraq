@@ -9,13 +9,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { StrategyDefinitionSchema } from "../dist/index.mjs";
+import {
+  BacktestContractSchema,
+  StrategyDefinitionSchema,
+} from "../dist/index.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** File name under `json-schema/` to the schema it holds. */
 const schemas = {
   "strategy.schema.json": StrategyDefinitionSchema,
+  // The backtest job's payload and result (ROADMAP Phase 5 item 4).
+  "backtest.schema.json": BacktestContractSchema,
 };
 
 for (const [file, schema] of Object.entries(schemas)) {

@@ -137,6 +137,9 @@ jobs:
       - name: Contract models match the JSON Schema
         run: |
           uv run --frozen datamodel-codegen
+          uv run --frozen datamodel-codegen \
+            --input ../../packages/shared/json-schema/backtest.schema.json \
+            --output app/contracts/backtest.py --class-name BacktestContract
           git diff --exit-code -- app/contracts
 
       - run: uv run --frozen ruff check .

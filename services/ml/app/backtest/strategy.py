@@ -187,7 +187,9 @@ class Position:
     """What the portfolio holds, as the strategy sees it."""
 
     quantity: Decimal
-    # Per share, as filled: with slippage, without commission.
+    # Per share, as filled (with slippage, without commission), in the
+    # adjusted prices the strategy reads: comparable with any later close
+    # across a split or a dividend (ADR 0013).
     entry_price: Decimal
     entry_date: date
 
@@ -203,17 +205,22 @@ class Strategy:
         self._target = None if target is None else 1 + Decimal(target.percent) / HUNDRED
 
     def on_bar(self, bar: Bar, position: Position | None) -> SignalEvent | None:
-        """The decision at `bar`'s close. `position` is None while flat."""
+        """The decision at `bar`'s close. `position` is None while flat.
+
+        `bar` is the adjusted bar, and the only price data the strategy is
+        ever given: one bar per call, never the series."""
         # Both rules see every bar, whichever one is being listened to.
         enter = self._entry.update(bar)
         leave = self._exit is not None and self._exit.update(bar)
 
         if position is None:
-            return SignalEvent(bar, "buy", "entry") if enter else None
+            return SignalEvent(bar.date, "buy", "entry") if enter else None
         # The stop and the target are measured from the entry fill, at the
         # close: an exit like any other, not an order resting in the market.
+        # Both prices are adjusted, so the measure is the return with
+        # dividends, and a split is not a 90% loss.
         if self._stop is not None and bar.close <= position.entry_price * self._stop:
-            return SignalEvent(bar, "sell", "stop_loss")
+            return SignalEvent(bar.date, "sell", "stop_loss")
         if self._target is not None and bar.close >= position.entry_price * self._target:
-            return SignalEvent(bar, "sell", "take_profit")
-        return SignalEvent(bar, "sell", "exit") if leave else None
+            return SignalEvent(bar.date, "sell", "take_profit")
+        return SignalEvent(bar.date, "sell", "exit") if leave else None

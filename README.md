@@ -196,6 +196,24 @@ pnpm --filter @astraq/api archive replay <capture id>   # re-read it and compare
 
 The queue is also at `/admin/queue` in the web app (running, retrying, scheduled, and given-up-on jobs, with a button to put the last ones back) for the users named in the api's `ADMIN_EMAILS`. Set it in `apps/api/.env.local`, to the email you registered with.
 
+Backtests need a third process, the Python worker, beside the api and the api's worker (which stores the results):
+
+```bash
+pnpm worker:ml     # works the backtest-runs queue until stopped (needs uv, Redis, Postgres)
+```
+
+There is no page for them yet. With an access token from `POST /api/auth/login`:
+
+```bash
+curl -X POST localhost:4000/api/strategies -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name": "SMA 20/50", "definition": { ... }}'   # a strategy document: packages/shared/fixtures/strategies.json has valid ones
+curl -X POST localhost:4000/api/backtests -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"strategyId": "<id>", "ticker": "AAPL", "from": "2019-01-02", "to": "2024-12-31", "startingCash": "10000"}'
+curl localhost:4000/api/backtests/<run id> -H "Authorization: Bearer $TOKEN"   # queued, then completed or failed
+```
+
+A run stays `queued` while either worker is down and finishes when both are back. How the engine keeps a backtest honest is in [ADR 0013](docs/decisions/0013-bias-guards-in-the-backtest-engine.md).
+
 The latest closes and the symbol search are cached in Redis under `cache:*`. Rows written around the api (psql, a seed script) don't invalidate it; `redis-cli --scan --pattern 'cache:*' | xargs redis-cli del` empties it.
 
 #### Changing an endpoint
