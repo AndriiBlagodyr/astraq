@@ -53,9 +53,19 @@ def test_a_job_returns_a_result_the_contract_accepts() -> None:
         "positionValue": "0.00",
         "dividendsReceivable": "0.00",
         "equity": "25000.00",
+        # In since the open: 24,999 / (99.85 * 1.0005 + 0.005) shares at the close of 106.
+        "benchmarkEquity": "26524.16",
     }
     filled = [order for order in result["orders"] if order["status"] == "filled"]
     assert len(filled) == 9 and filled[0]["fill"]["rule"] == "market_open"
+
+    # Measured beside buy-and-hold, each from its own curve.
+    measured, benchmark = result["metrics"]["strategy"], result["metrics"]["benchmark"]
+    for metrics, key in ((measured, "equity"), (benchmark, "benchmarkEquity")):
+        final = Decimal(result["equityCurve"][-1][key])
+        assert abs(Decimal(metrics["totalReturn"]) - (final / 25000 - 1)) < Decimal("0.000001")
+    assert measured["closedTrades"] == 4 and measured["cagr"] is None
+    assert (benchmark["exposure"], benchmark["winRate"]) == ("1.000000", None)
 
 
 def test_a_job_no_retry_can_fix_says_so() -> None:
@@ -72,6 +82,8 @@ def test_a_job_no_retry_can_fix_says_so() -> None:
         run_job(_payload(strategy={"version": 2}), _stored)
     with pytest.raises(JobError, match="Invalid backtest job"):
         run_job(_payload(startingCash=25000), _stored)
+    with pytest.raises(JobError, match="starting cash above zero"):
+        run_job(_payload(startingCash="0"), _stored)
     with pytest.raises(JobError, match="ends .* before it starts"):
         run_job(_payload(to="2023-12-29"), _stored)
     with pytest.raises(JobError, match="TEST: Split"):

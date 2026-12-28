@@ -12,11 +12,25 @@ describe('BacktestResultsProcessor', () => {
     fail,
   } as unknown as BacktestsRepository);
 
+  const metrics = {
+    totalReturn: '0.000000',
+    cagr: null,
+    volatility: null,
+    sharpe: null,
+    sortino: null,
+    maxDrawdown: '0.000000',
+    maxDrawdownDays: 0,
+    closedTrades: 0,
+    winRate: null,
+    exposure: '0.000000',
+    turnover: '0.000000',
+  };
   const result = {
     bars: 1,
     firstBar: '2020-03-03',
     lastBar: '2020-03-03',
     finalEquity: '10000.00',
+    metrics: { strategy: metrics, benchmark: metrics },
     orders: [],
     trades: [],
     equityCurve: [
@@ -26,6 +40,7 @@ describe('BacktestResultsProcessor', () => {
         positionValue: '0.00',
         dividendsReceivable: '0.00',
         equity: '10000.00',
+        benchmarkEquity: '10000.00',
       },
     ],
   };

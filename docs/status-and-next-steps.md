@@ -1,12 +1,12 @@
 # Veracand: where we stand and what is left
 
-As of 2026-12-04, on branch `phase-5-bias-guards-job-flow` (Phase 5 items 3 and 4, not yet merged).
+As of 2026-12-26, on branch `phase-5-metrics` (Phase 5 item 5, not yet merged).
 
 [ROADMAP.md](../ROADMAP.md) is the source of truth for what runs and what each phase contains. This document is the short version of one question: **what has to be closed, and what has to be built, to finish what is started.**
 
 ## Where we stand
 
-**Phase 5 (Strategy DSL and backtesting), items 1 to 4 of 7 done.** The next item to build is Phase 5 item 5, metrics.
+**Phase 5 (Strategy DSL and backtesting), items 1 to 5 of 7 done.** The next item to build is Phase 5 item 6, the pages.
 
 | Phase | State | Open |
 |---|---|---|
@@ -15,7 +15,7 @@ As of 2026-12-04, on branch `phase-5-bias-guards-job-flow` (Phase 5 items 3 and 
 | 2 — Accounts, watchlists | code-complete | two checks on the deployed app |
 | 3 — Paper trading | items 1 to 7 of 8 | backups (item 8), two checks on the deployed app |
 | 4 — Market data pipeline | code-complete | two weeks of the deployed worker, the Alpaca replay, product check |
-| 5 — Strategy DSL and backtesting | items 1 to 4 of 7 | items 5 to 7, the parity test, product check |
+| 5 — Strategy DSL and backtesting | items 1 to 5 of 7 | items 6 and 7, the parity test, product check |
 | Side track — Review access | items 1 and 2 of 4 | items 3 and 4, browser click-through |
 | 6 to 10 | not started | — |
 
@@ -66,15 +66,7 @@ Each was checked through the served HTML or the api, not clicked.
 
 ## To implement: what is not built yet
 
-In roadmap order. The first three finish Phase 5.
-
-### Phase 5, item 5 — Metrics
-
-CAGR, volatility, Sharpe, Sortino, max drawdown and its duration, win rate, exposure, turnover, each beside a buy-and-hold benchmark over the same range.
-
-- Computed in `services/ml` from the equity curve and the trades the engine already returns.
-- Added to the job's result (`BacktestResultSchema`), stored on `backtest_runs`, served by `GET /api/backtests/{id}`.
-- The benchmark is a second equity curve: buy at the first open, hold to the last close, with the same costs and the same dividends.
+In roadmap order. The first two finish Phase 5.
 
 ### Phase 5, item 6 — Pages
 
@@ -118,7 +110,7 @@ The goals are the roadmap's own; the notes are what earlier phases have already 
 ## Suggested order
 
 1. **Deploy.** It closes more than any feature would, and every product check needs it.
-2. **Phase 5 items 5 and 6** (metrics, then pages). Until item 6 a backtest can only be run with `curl`.
+2. **Phase 5 item 6** (the pages). Until then a backtest can only be run with `curl`.
 3. **The Alpaca checks**, whenever keys are at hand: an afternoon, and Phase 4 exits.
 4. **Phase 5 item 7 and the parity test**, then the two-week product check.
 5. **Review access items 3 and 4**, before the first company is sent a link.

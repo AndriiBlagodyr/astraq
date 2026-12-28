@@ -6,7 +6,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import {
-  BacktestEquityPointSchema,
+  BacktestComparisonSchema,
   BacktestJobSchema,
   BacktestOrderSchema,
   type BacktestRun,
@@ -14,6 +14,7 @@ import {
   type BacktestRunSummary,
   BacktestTradeSchema,
   type CreateBacktestBody,
+  StoredBacktestEquityPointSchema,
 } from '@astraq/shared';
 import { z } from 'zod';
 import { errorMessage } from '../common/error-message';
@@ -45,6 +46,7 @@ const toSummary = (row: BacktestRunRow): BacktestRunSummary => ({
   firstBar: row.firstBar,
   lastBar: row.lastBar,
   finalEquity: row.finalEquity,
+  metrics: BacktestComparisonSchema.nullable().parse(row.metrics),
   createdAt: row.createdAt.toISOString(),
   finishedAt: row.finishedAt?.toISOString() ?? null,
 });
@@ -52,7 +54,7 @@ const toSummary = (row: BacktestRunRow): BacktestRunSummary => ({
 const ResultRowsSchema = z.object({
   orders: z.array(BacktestOrderSchema),
   trades: z.array(BacktestTradeSchema),
-  equityCurve: z.array(BacktestEquityPointSchema),
+  equityCurve: z.array(StoredBacktestEquityPointSchema),
 });
 
 /**
