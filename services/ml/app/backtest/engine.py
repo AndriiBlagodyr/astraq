@@ -181,7 +181,8 @@ class Portfolio:
 
     cash: Decimal
     costs: FillCosts
-    sizing: PositionSizing
+    # How big an entry is; None for buy-and-hold, which sizes its one order itself.
+    sizing: PositionSizing | None
     quantity: Decimal = ZERO
     # Dividends gone ex and not yet paid, and when each is due.
     receivable: Decimal = NO_CASH
@@ -270,8 +271,8 @@ class Portfolio:
     def _entry_size(self) -> Decimal:
         """Shares for an entry, the way a paper order asked for in dollars is
         sized: at the latest raw close with slippage, rounded down."""
-        if self.last_close is None:
-            raise RuntimeError("A signal before any bar closed")
+        if self.last_close is None or self.sizing is None:
+            raise RuntimeError("A signal before any bar closed, or without a sizing rule")
         spec = self.sizing.root
         if isinstance(spec, FixedNotionalSizing):
             amount = Decimal(spec.amount)
@@ -327,6 +328,28 @@ def _in_order(actions: Sequence[CorporateAction]) -> Iterator[CorporateAction]:
     return iter(sorted(actions, key=lambda a: (a.ex_date, isinstance(a, Dividend))))
 
 
+def sessions(
+    bars: Iterable[Bar], actions: Sequence[CorporateAction]
+) -> Iterator[tuple[Bar, list[CorporateAction]]]:
+    """Each bar with the actions that take effect before it trades.
+
+    An action is read when a bar reaches its ex-date and not before. One on
+    or before the first bar's date is already in that bar's prices and is
+    skipped.
+    """
+    upcoming = _in_order(actions)
+    next_action = next(upcoming, None)
+    first = True
+    for bar in _checked(bars):
+        due: list[CorporateAction] = []
+        while next_action is not None and next_action.ex_date <= bar.date:
+            if not first:
+                due.append(next_action)
+            next_action = next(upcoming, None)
+        first = False
+        yield bar, due
+
+
 @exact
 def run_backtest(
     definition: StrategyDefinition,
@@ -339,13 +362,10 @@ def run_backtest(
 
     `bars` is consumed one at a time and nothing downstream keeps a
     reference to the iterable: the strategy can't see a bar before the loop
-    hands it over. An action is read when a bar reaches its ex-date and not
-    before, so nothing a later one says can reach an earlier decision. The
-    same strategy, bars, actions, and config give the same result to the
-    last digit; there is no clock and no randomness in here.
-
-    An action on or before the first bar's date is already in that bar's
-    prices and is skipped.
+    hands it over. Actions arrive the same way (`sessions`), so nothing a
+    later one says can reach an earlier decision. The same strategy, bars,
+    actions, and config give the same result to the last digit; there is no
+    clock and no randomness in here.
     """
     if config.starting_cash < 0 or places(config.starting_cash) > CASH_PLACES:
         raise ValueError("starting_cash must be zero or more, in cents")
@@ -354,18 +374,12 @@ def run_backtest(
     broker = Broker(config.costs)
     portfolio = Portfolio(cash=config.starting_cash, costs=config.costs, sizing=definition.sizing)
     adjuster = Adjuster()
-    upcoming = _in_order(actions)
-    next_action = next(upcoming, None)
     queue: deque[Event] = deque()
-    first = True
 
-    for bar in _checked(bars):
-        while next_action is not None and next_action.ex_date <= bar.date:
-            if not first:
-                adjuster.apply(next_action)
-                queue.append(CorporateActionEvent(bar.date, next_action))
-            next_action = next(upcoming, None)
-        first = False
+    for bar, due in sessions(bars, actions):
+        for action in due:
+            adjuster.apply(action)
+            queue.append(CorporateActionEvent(bar.date, action))
         queue.append(SessionEvent(bar, adjuster.price_factor))
         queue.append(BarEvent(bar, adjuster.view(bar)))
         while queue:

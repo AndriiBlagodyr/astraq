@@ -49,6 +49,12 @@ const quantityString = z
   .regex(/^[0-9]+\.[0-9]{6}$/)
   .describe("A share count with 6 decimal places");
 
+/** A ratio in a result, always 6 decimal places: 0.250000 is 25%. */
+const ratioString = z
+  .string()
+  .regex(/^-?[0-9]+\.[0-9]{6}$/)
+  .describe("A ratio with 6 decimal places: 0.250000 is 25%");
+
 /** The fill model's cost settings (ADR 0008), as a paper portfolio has them. */
 export const BacktestCostsSchema = z
   .strictObject({
@@ -179,9 +185,57 @@ export const BacktestEquityPointSchema = z
     dividendsReceivable: amountString,
     /** `cash + positionValue + dividendsReceivable`. */
     equity: amountString,
+    /** What buy-and-hold is worth at the same close. */
+    benchmarkEquity: amountString,
   })
   .meta({ id: "BacktestEquityPoint" });
 export type BacktestEquityPoint = z.infer<typeof BacktestEquityPointSchema>;
+
+/**
+ * One curve measured (`services/ml/app/backtest/metrics.py` has the
+ * definitions). A year is 252 sessions, the risk-free rate is zero, and
+ * null means undefined, not zero.
+ */
+export const BacktestMetricsSchema = z
+  .strictObject({
+    /** Final equity over the starting cash, less one. */
+    totalReturn: ratioString,
+    /** Yearly growth rate; null for a run shorter than about a year. */
+    cagr: ratioString.nullable(),
+    /** Standard deviation of daily returns, annualised; null for one session. */
+    volatility: ratioString.nullable(),
+    /** Null when the equity never moved. */
+    sharpe: ratioString.nullable(),
+    /** Null when no session lost. */
+    sortino: ratioString.nullable(),
+    /** The deepest fall from a previous peak, zero or more: 0.25 is a quarter lost. */
+    maxDrawdown: ratioString,
+    /** Calendar days that fall lasted, peak to recovery, or to the last bar without one. */
+    maxDrawdownDays: z.int().min(0),
+    /** Trades with an exit: what `winRate` is a share of. */
+    closedTrades: z.int().min(0),
+    /** Share of them that made money after costs; null when none closed. */
+    winRate: ratioString.nullable(),
+    /** Share of the sessions that closed with shares held. */
+    exposure: ratioString,
+    /** Half of what was bought and sold over the average equity, per year. */
+    turnover: ratioString.nullable(),
+  })
+  .meta({ id: "BacktestMetrics" });
+export type BacktestMetrics = z.infer<typeof BacktestMetricsSchema>;
+
+/**
+ * The strategy measured beside its benchmark: all the starting cash in the
+ * symbol from the first open to the last close, with the same costs and
+ * dividends. One object, so neither is ever served without the other.
+ */
+export const BacktestComparisonSchema = z
+  .strictObject({
+    strategy: BacktestMetricsSchema,
+    benchmark: BacktestMetricsSchema,
+  })
+  .meta({ id: "BacktestComparison" });
+export type BacktestComparison = z.infer<typeof BacktestComparisonSchema>;
 
 /**
  * What a `backtest-run` job returns. `firstBar` and `lastBar` say what the
@@ -195,6 +249,7 @@ export const BacktestResultSchema = z
     firstBar: dateString,
     lastBar: dateString,
     finalEquity: amountString,
+    metrics: BacktestComparisonSchema,
     orders: z.array(BacktestOrderSchema),
     trades: z.array(BacktestTradeSchema),
     /** One point per session, oldest first. */
@@ -305,12 +360,19 @@ export const BacktestRunSummarySchema = z
     firstBar: z.iso.date().nullable(),
     lastBar: z.iso.date().nullable(),
     finalEquity: amountString.nullable(),
+    /** Null until the run has completed, and for one stored before metrics existed. */
+    metrics: BacktestComparisonSchema.nullable(),
     createdAt: z.iso.datetime(),
     /** When its result, or its failure, was stored. */
     finishedAt: z.iso.datetime().nullable(),
   })
   .meta({ id: "BacktestRunSummary" });
 export type BacktestRunSummary = z.infer<typeof BacktestRunSummarySchema>;
+
+/** An equity point as stored: a run from before metrics existed has no benchmark. */
+export const StoredBacktestEquityPointSchema = BacktestEquityPointSchema.extend({
+  benchmarkEquity: amountString.nullable(),
+}).meta({ id: "StoredBacktestEquityPoint" });
 
 /**
  * Body of `GET /api/backtests/{id}`: the run, the document it ran (as it
@@ -321,7 +383,7 @@ export const BacktestRunSchema = BacktestRunSummarySchema.extend({
   definition: StrategyDefinitionSchema,
   orders: z.array(BacktestOrderSchema),
   trades: z.array(BacktestTradeSchema),
-  equityCurve: z.array(BacktestEquityPointSchema),
+  equityCurve: z.array(StoredBacktestEquityPointSchema),
 }).meta({ id: "BacktestRun" });
 export type BacktestRun = z.infer<typeof BacktestRunSchema>;
 

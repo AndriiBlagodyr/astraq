@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type {
+  BacktestComparison,
   BacktestOrder,
   BacktestResult,
   BacktestStatus,
@@ -41,6 +42,8 @@ export interface BacktestRunRow {
   firstBar: string | null;
   lastBar: string | null;
   finalEquity: string | null;
+  /** As stored: the worker's metrics, validated before they were written. */
+  metrics: unknown;
   createdAt: Date;
   finishedAt: Date | null;
 }
@@ -63,6 +66,7 @@ export interface BacktestEquityPointRow {
   positionValue: string;
   dividendsReceivable: string;
   equity: string;
+  benchmarkEquity: string | null;
 }
 
 /** A run with everything stored for it. */
@@ -91,6 +95,7 @@ const columns = {
   firstBar: true,
   lastBar: true,
   finalEquity: true,
+  metrics: true,
   createdAt: true,
   finishedAt: true,
   symbol: { select: { ticker: true } },
@@ -115,6 +120,7 @@ const toRow = (run: StoredRun): BacktestRunRow => ({
   firstBar: run.firstBar === null ? null : toIsoDate(run.firstBar),
   lastBar: run.lastBar === null ? null : toIsoDate(run.lastBar),
   finalEquity: run.finalEquity?.toFixed(2) ?? null,
+  metrics: run.metrics,
   createdAt: run.createdAt,
   finishedAt: run.finishedAt,
 });
@@ -199,6 +205,7 @@ export class BacktestsRepository {
         positionValue: point.positionValue.toFixed(2),
         dividendsReceivable: point.dividendsReceivable.toFixed(2),
         equity: point.equity.toFixed(2),
+        benchmarkEquity: point.benchmarkEquity?.toFixed(2) ?? null,
       })),
     };
   }
@@ -219,6 +226,7 @@ export class BacktestsRepository {
           firstBar: utcMidnight(result.firstBar),
           lastBar: utcMidnight(result.lastBar),
           finalEquity: result.finalEquity,
+          metrics: result.metrics satisfies BacktestComparison as Prisma.InputJsonValue,
           orders: result.orders satisfies BacktestOrder[] as Prisma.InputJsonValue,
           finishedAt: new Date(),
         },
@@ -248,6 +256,7 @@ export class BacktestsRepository {
           positionValue: point.positionValue,
           dividendsReceivable: point.dividendsReceivable,
           equity: point.equity,
+          benchmarkEquity: point.benchmarkEquity,
         })),
       });
       return true;

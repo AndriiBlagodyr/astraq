@@ -25,6 +25,8 @@ from functools import wraps
 PRICE_PLACES = 6
 QUANTITY_PLACES = 6
 CASH_PLACES = 2
+# A metric in a result (a return, a Sharpe ratio): not money, but no float either.
+RATIO_PLACES = 6
 
 # 50 digits hold every product the fill model makes without rounding: a
 # quantity (18 digits) times a price (16) is 34. The api's decimal is exact
@@ -43,6 +45,7 @@ __all__ = [
     "HUNDRED",
     "PRICE_PLACES",
     "QUANTITY_PLACES",
+    "RATIO_PLACES",
     "ROUND_CEILING",
     "ROUND_FLOOR",
     "ROUND_HALF_UP",

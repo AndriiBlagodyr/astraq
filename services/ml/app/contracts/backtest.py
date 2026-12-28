@@ -29,6 +29,101 @@ class BacktestCosts(BaseModel):
     ]
 
 
+class Cagr(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class Volatility(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class Sharpe(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class Sortino(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class WinRate(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class Turnover(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+
+
+class BacktestMetrics(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    totalReturn: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+    cagr: Cagr | None
+    volatility: Volatility | None
+    sharpe: Sharpe | None
+    sortino: Sortino | None
+    maxDrawdown: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+    maxDrawdownDays: Annotated[int, Field(ge=0, le=9007199254740991)]
+    closedTrades: Annotated[int, Field(ge=0, le=9007199254740991)]
+    winRate: WinRate | None
+    exposure: Annotated[
+        str,
+        Field(
+            description="A ratio with 6 decimal places: 0.250000 is 25%",
+            pattern="^-?[0-9]+\\.[0-9]{6}$",
+        ),
+    ]
+    turnover: Turnover | None
+
+
 class FilledOn(RootModel[str]):
     root: Annotated[
         str, Field(description="A session date, YYYY-MM-DD", pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
@@ -140,6 +235,12 @@ class BacktestEquityPoint(BaseModel):
             description="An amount in cents, negative for a loss", pattern="^-?[0-9]+\\.[0-9]{2}$"
         ),
     ]
+    benchmarkEquity: Annotated[
+        str,
+        Field(
+            description="An amount in cents, negative for a loss", pattern="^-?[0-9]+\\.[0-9]{2}$"
+        ),
+    ]
 
 
 class BacktestJob(BaseModel):
@@ -171,6 +272,14 @@ class BacktestJob(BaseModel):
         ),
     ]
     costs: BacktestCosts
+
+
+class BacktestComparison(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    strategy: BacktestMetrics
+    benchmark: BacktestMetrics
 
 
 class BacktestFill(BaseModel):
@@ -232,6 +341,7 @@ class BacktestResult(BaseModel):
             description="An amount in cents, negative for a loss", pattern="^-?[0-9]+\\.[0-9]{2}$"
         ),
     ]
+    metrics: BacktestComparison
     orders: list[BacktestOrder]
     trades: list[BacktestTrade]
     equityCurve: list[BacktestEquityPoint]

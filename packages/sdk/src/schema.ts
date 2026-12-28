@@ -846,6 +846,7 @@ export interface components {
             firstBar: string | null;
             lastBar: string | null;
             finalEquity: string | null;
+            metrics: components["schemas"]["BacktestComparison_Output"] | null;
             /** Format: date-time */
             createdAt: string;
             finishedAt: string | null;
@@ -859,6 +860,26 @@ export interface components {
         };
         /** @enum {string} */
         BacktestStatus_Output: "queued" | "completed" | "failed";
+        BacktestComparison_Output: {
+            strategy: components["schemas"]["BacktestMetrics_Output"];
+            benchmark: components["schemas"]["BacktestMetrics_Output"];
+        };
+        BacktestMetrics_Output: {
+            /** @description A ratio with 6 decimal places: 0.250000 is 25% */
+            totalReturn: string;
+            cagr: string | null;
+            volatility: string | null;
+            sharpe: string | null;
+            sortino: string | null;
+            /** @description A ratio with 6 decimal places: 0.250000 is 25% */
+            maxDrawdown: string;
+            maxDrawdownDays: number;
+            closedTrades: number;
+            winRate: string | null;
+            /** @description A ratio with 6 decimal places: 0.250000 is 25% */
+            exposure: string;
+            turnover: string | null;
+        };
         BacktestRunList_Output: {
             runs: components["schemas"]["BacktestRunSummary_Output"][];
         };
@@ -1036,7 +1057,7 @@ export interface components {
             exitReason: components["schemas"]["BacktestSignalReason_Output"] | null;
             pnl: string | null;
         };
-        BacktestEquityPoint_Output: {
+        StoredBacktestEquityPoint_Output: {
             /** @description A session date, YYYY-MM-DD */
             date: string;
             /** @description An amount in cents, negative for a loss */
@@ -1047,6 +1068,7 @@ export interface components {
             dividendsReceivable: string;
             /** @description An amount in cents, negative for a loss */
             equity: string;
+            benchmarkEquity: string | null;
         };
         BacktestRun_Output: {
             /** Format: uuid */
@@ -1067,13 +1089,14 @@ export interface components {
             firstBar: string | null;
             lastBar: string | null;
             finalEquity: string | null;
+            metrics: components["schemas"]["BacktestComparison_Output"] | null;
             /** Format: date-time */
             createdAt: string;
             finishedAt: string | null;
             definition: components["schemas"]["StrategyDefinition_Output"];
             orders: components["schemas"]["BacktestOrder_Output"][];
             trades: components["schemas"]["BacktestTrade_Output"][];
-            equityCurve: components["schemas"]["BacktestEquityPoint_Output"][];
+            equityCurve: components["schemas"]["StoredBacktestEquityPoint_Output"][];
         };
         Strategy_Output: {
             /** Format: uuid */

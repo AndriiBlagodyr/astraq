@@ -622,6 +622,10 @@ model BacktestRun {
   firstBar           DateTime?      @map("first_bar") @db.Date
   lastBar            DateTime?      @map("last_bar") @db.Date
   finalEquity        Decimal?       @map("final_equity") @db.Decimal(20, 2)
+  /// The strategy's metrics beside buy-and-hold's, as the worker returned
+  /// them (`BacktestComparisonSchema`). Null until the run completed, and
+  /// for a run stored before metrics existed.
+  metrics            Json?
   /// Every order of the run with what became of it, as the worker returned
   /// them (`BacktestOrderSchema`): read whole, never queried.
   orders             Json           @default("[]")
@@ -678,6 +682,9 @@ model BacktestEquityPoint {
   dividendsReceivable Decimal  @map("dividends_receivable") @db.Decimal(20, 2)
   /// `cash + position_value + dividends_receivable`.
   equity              Decimal  @db.Decimal(20, 2)
+  /// What buy-and-hold is worth at the same close. Null for a run stored
+  /// before metrics existed.
+  benchmarkEquity     Decimal? @map("benchmark_equity") @db.Decimal(20, 2)
 
   run BacktestRun @relation(fields: [runId], references: [id], onDelete: Cascade)
 

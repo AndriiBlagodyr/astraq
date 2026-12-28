@@ -72,6 +72,7 @@ describe('StrategiesController and BacktestsController', () => {
     firstBar: null,
     lastBar: null,
     finalEquity: null,
+    metrics: null,
     createdAt: at,
     finishedAt: null,
   };
@@ -217,6 +218,7 @@ describe('StrategiesController and BacktestsController', () => {
       ticker: 'AAPL',
       costs: { slippageBps: 5, commissionPerOrder: '1', commissionPerShare: '0' },
       finalEquity: null,
+      metrics: null,
     });
   });
 
@@ -286,6 +288,24 @@ describe('StrategiesController and BacktestsController', () => {
       positionValue: '760.00',
       dividendsReceivable: '0.00',
       equity: '10009.00',
+      benchmarkEquity: '10133.33',
+    };
+    const strategyMetrics = {
+      totalReturn: '0.000900',
+      cagr: null,
+      volatility: null,
+      sharpe: null,
+      sortino: null,
+      maxDrawdown: '0.000000',
+      maxDrawdownDays: 0,
+      closedTrades: 0,
+      winRate: null,
+      exposure: '1.000000',
+      turnover: '9.441502',
+    };
+    const metrics = {
+      strategy: strategyMetrics,
+      benchmark: { ...strategyMetrics, totalReturn: '0.013333' },
     };
     backtests.findOne.mockResolvedValueOnce({
       ...runRow,
@@ -294,6 +314,7 @@ describe('StrategiesController and BacktestsController', () => {
       firstBar: '2020-03-03',
       lastBar: '2020-03-03',
       finalEquity: '10009.00',
+      metrics,
       finishedAt: at,
       definition,
       orders: [order],
@@ -310,11 +331,28 @@ describe('StrategiesController and BacktestsController', () => {
     expect(res.body).toMatchObject({
       status: 'completed',
       finalEquity: '10009.00',
+      metrics,
       definition,
       orders: [order],
       trades: [trade],
       equityCurve: [point],
     });
+
+    // Stored before metrics existed: served without them, not a 500.
+    backtests.findOne.mockResolvedValueOnce({
+      ...runRow,
+      status: 'completed',
+      definition,
+      orders: [],
+      trades: [],
+      equityCurve: [{ ...point, benchmarkEquity: null }],
+    });
+    const old = await request(app.getHttpServer())
+      .get(`/backtests/${RUN}`)
+      .set('Authorization', bearer)
+      .expect(200);
+    expect(old.body.metrics).toBeNull();
+    expect(old.body.equityCurve[0].benchmarkEquity).toBeNull();
 
     backtests.findOne.mockResolvedValueOnce(null);
     await request(app.getHttpServer())
