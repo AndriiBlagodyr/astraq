@@ -1,12 +1,12 @@
 # Veracand: where we stand and what is left
 
-As of 2026-12-26, on branch `phase-5-metrics` (Phase 5 item 5, not yet merged).
+As of 2026-12-28, on branch `phase-5-strategy-pages` (Phase 5 item 6, not yet merged).
 
 [ROADMAP.md](../ROADMAP.md) is the source of truth for what runs and what each phase contains. This document is the short version of one question: **what has to be closed, and what has to be built, to finish what is started.**
 
 ## Where we stand
 
-**Phase 5 (Strategy DSL and backtesting), items 1 to 5 of 7 done.** The next item to build is Phase 5 item 6, the pages.
+**Phase 5 (Strategy DSL and backtesting), items 1 to 6 of 7 done.** The next item to build is Phase 5 item 7, paper-trading a strategy.
 
 | Phase | State | Open |
 |---|---|---|
@@ -15,7 +15,7 @@ As of 2026-12-26, on branch `phase-5-metrics` (Phase 5 item 5, not yet merged).
 | 2 — Accounts, watchlists | code-complete | two checks on the deployed app |
 | 3 — Paper trading | items 1 to 7 of 8 | backups (item 8), two checks on the deployed app |
 | 4 — Market data pipeline | code-complete | two weeks of the deployed worker, the Alpaca replay, product check |
-| 5 — Strategy DSL and backtesting | items 1 to 5 of 7 | items 6 and 7, the parity test, product check |
+| 5 — Strategy DSL and backtesting | items 1 to 6 of 7 | item 7, the parity test, product check |
 | Side track — Review access | items 1 and 2 of 4 | items 3 and 4, browser click-through |
 | 6 to 10 | not started | — |
 
@@ -60,23 +60,12 @@ Each was checked through the served HTML or the api, not clicked.
 
 ### 4. Left open by this branch
 
-- [ ] Run a backtest with the real worker process. The flow was run end to end here with the api server, the Python worker, and the results consumer started alone. `pnpm --filter @astraq/api worker` itself was not started, because it also refreshes market data from the provider.
-- [ ] The api's integration tests (`test:integration`) were not run here: the local database holds loaded bars and those tests write to it. CI runs them against empty containers.
+- [ ] The raw archive's integration test was not run here (it needs MongoDB); the other ten files were, against an empty database. CI runs all of them.
 - [ ] `docs/deploy.md` needs the Python worker as a service.
 
 ## To implement: what is not built yet
 
-In roadmap order. The first two finish Phase 5.
-
-### Phase 5, item 6 — Pages
-
-The first time any of Phase 5 is visible in the web app.
-
-- A strategy builder form with templates (SMA crossover, RSI threshold, breakout). One control per DSL node.
-- The run list and a result page: equity curve against the benchmark, a drawdown pane, trade markers on the candle chart.
-- `/strategies` and `/backtests` come back as routes.
-- The api needs what a form needs and doesn't have yet: update and delete for a strategy.
-- The form should say, beside a constant compared with a price, that the level is in the shares of the run's first bar ([ADR 0013](decisions/0013-bias-guards-in-the-backtest-engine.md)).
+In roadmap order. The first finishes Phase 5.
 
 ### Phase 5, item 7 — Paper-trade a strategy
 
@@ -110,7 +99,6 @@ The goals are the roadmap's own; the notes are what earlier phases have already 
 ## Suggested order
 
 1. **Deploy.** It closes more than any feature would, and every product check needs it.
-2. **Phase 5 item 6** (the pages). Until then a backtest can only be run with `curl`.
-3. **The Alpaca checks**, whenever keys are at hand: an afternoon, and Phase 4 exits.
-4. **Phase 5 item 7 and the parity test**, then the two-week product check.
-5. **Review access items 3 and 4**, before the first company is sent a link.
+2. **The Alpaca checks**, whenever keys are at hand: an afternoon, and Phase 4 exits.
+3. **Phase 5 item 7 and the parity test**, then the two-week product check.
+4. **Review access items 3 and 4**, before the first company is sent a link.

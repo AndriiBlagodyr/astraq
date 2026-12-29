@@ -59,7 +59,9 @@ export function chartOptions(palette: ChartPalette): DeepPartial<ChartOptions> {
       horzLines: { color: palette.grid },
     },
     rightPriceScale: { borderColor: palette.border },
-    timeScale: { borderColor: palette.border },
+    // The library's narrowest bar is half a pixel, which crops ten years of
+    // sessions to the last seven when the whole range is fitted.
+    timeScale: { borderColor: palette.border, minBarSpacing: 0.1 },
   };
 }
 

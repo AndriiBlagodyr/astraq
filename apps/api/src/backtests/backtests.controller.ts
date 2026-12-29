@@ -5,6 +5,7 @@ import {
   HttpCode,
   Param,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -17,6 +18,7 @@ import {
 import { ApiProblemResponses } from '../common/problem';
 import {
   BacktestIdParamDto,
+  BacktestListQueryDto,
   BacktestRunDto,
   BacktestRunListDto,
   BacktestRunSummaryDto,
@@ -35,11 +37,15 @@ export class BacktestsController {
   @Get()
   @ApiOperation({
     operationId: 'listBacktests',
-    summary: "The user's backtest runs, newest first, without their results",
+    summary:
+      "The user's newest 100 backtest runs, without their results; of one strategy with `strategyId`",
   })
   @ZodResponse({ status: 200, type: BacktestRunListDto })
-  list(@Req() req: AuthenticatedRequest) {
-    return this.backtests.list(req.user.sub);
+  list(
+    @Req() req: AuthenticatedRequest,
+    @Query() { strategyId }: BacktestListQueryDto,
+  ) {
+    return this.backtests.list(req.user.sub, strategyId);
   }
 
   @Post()

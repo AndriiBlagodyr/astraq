@@ -1,5 +1,6 @@
 import {
   BacktestIdParamSchema,
+  BacktestListQuerySchema,
   BacktestRunListSchema,
   BacktestRunSchema,
   BacktestRunSummarySchema,
@@ -8,6 +9,9 @@ import {
 import { createZodDto } from 'nestjs-zod';
 
 export class BacktestIdParamDto extends createZodDto(BacktestIdParamSchema) {}
+export class BacktestListQueryDto extends createZodDto(
+  BacktestListQuerySchema,
+) {}
 export class CreateBacktestBodyDto extends createZodDto(
   CreateBacktestBodySchema,
 ) {}

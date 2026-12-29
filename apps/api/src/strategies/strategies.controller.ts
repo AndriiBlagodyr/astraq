@@ -1,10 +1,12 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Param,
   Post,
+  Put,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -20,6 +22,7 @@ import {
   StrategyDto,
   StrategyIdParamDto,
   StrategyListDto,
+  UpdateStrategyBodyDto,
 } from './strategies.dto';
 import { StrategiesService } from './strategies.service';
 
@@ -60,5 +63,29 @@ export class StrategiesController {
   @ZodResponse({ status: 200, type: StrategyDto })
   get(@Req() req: AuthenticatedRequest, @Param() { id }: StrategyIdParamDto) {
     return this.strategies.get(req.user.sub, id);
+  }
+
+  @Put(':id')
+  @ApiOperation({
+    operationId: 'updateStrategy',
+    summary: 'Replace a strategy’s name and document; runs keep the one they ran',
+  })
+  @ZodResponse({ status: 200, type: StrategyDto })
+  update(
+    @Req() req: AuthenticatedRequest,
+    @Param() { id }: StrategyIdParamDto,
+    @Body() body: UpdateStrategyBodyDto,
+  ) {
+    return this.strategies.update(req.user.sub, id, body.name, body.definition);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiOperation({
+    operationId: 'deleteStrategy',
+    summary: 'Delete a strategy; its backtest runs stay',
+  })
+  delete(@Req() req: AuthenticatedRequest, @Param() { id }: StrategyIdParamDto) {
+    return this.strategies.delete(req.user.sub, id);
   }
 }

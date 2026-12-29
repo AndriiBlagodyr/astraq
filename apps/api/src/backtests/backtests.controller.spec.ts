@@ -13,6 +13,7 @@ import { PrismaService } from '../database/prisma.service';
 import {
   StrategiesRepository,
   StrategyNameTakenError,
+  StrategyNotFoundError,
 } from '../strategies/strategies.repository';
 import { SymbolsRepository } from '../symbols/symbols.repository';
 import { BacktestQueue } from './backtest.queue';
@@ -24,7 +25,13 @@ import { BacktestsRepository } from './backtests.repository';
 // the Python worker are covered where they run for real.
 describe('StrategiesController and BacktestsController', () => {
   let app: INestApplication;
-  const strategies = { findAll: vi.fn(), findOne: vi.fn(), create: vi.fn() };
+  const strategies = {
+    findAll: vi.fn(),
+    findOne: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    delete: vi.fn(),
+  };
   const backtests = {
     create: vi.fn(),
     findAll: vi.fn(),
@@ -182,6 +189,64 @@ describe('StrategiesController and BacktestsController', () => {
       .get(`/strategies/${STRATEGY}`)
       .set('Authorization', bearer)
       .expect(404);
+  });
+
+  it('replaces a strategy, and maps a taken name and a missing row', async () => {
+    const put = (change: object = {}) =>
+      request(app.getHttpServer())
+        .put(`/strategies/${STRATEGY}`)
+        .set('Authorization', bearer)
+        .send({ name: ' Faster ', definition, ...change });
+
+    strategies.update.mockResolvedValueOnce({ ...strategyRow, name: 'Faster' });
+    const res = await put().expect(200);
+    expect(strategies.update).toHaveBeenCalledWith(
+      USER,
+      STRATEGY,
+      'Faster',
+      definition,
+    );
+    expect(res.body.name).toBe('Faster');
+
+    strategies.update.mockClear();
+    await put({ definition: { version: 1 } }).expect(400);
+    expect(strategies.update).not.toHaveBeenCalled();
+
+    strategies.update.mockRejectedValueOnce(new StrategyNameTakenError('Faster'));
+    await put().expect(409);
+    strategies.update.mockRejectedValueOnce(new StrategyNotFoundError(STRATEGY));
+    await put().expect(404);
+  });
+
+  it('deletes a strategy, and 404s one that is not the user’s', async () => {
+    const remove = () =>
+      request(app.getHttpServer())
+        .delete(`/strategies/${STRATEGY}`)
+        .set('Authorization', bearer);
+
+    await request(app.getHttpServer())
+      .delete(`/strategies/${STRATEGY}`)
+      .expect(401);
+    strategies.delete.mockResolvedValueOnce(undefined);
+    await remove().expect(204);
+    expect(strategies.delete).toHaveBeenCalledWith(USER, STRATEGY);
+
+    strategies.delete.mockRejectedValueOnce(new StrategyNotFoundError(STRATEGY));
+    await remove().expect(404);
+  });
+
+  it('lists the runs of one strategy', async () => {
+    backtests.findAll.mockResolvedValueOnce([runRow]);
+    await request(app.getHttpServer())
+      .get(`/backtests?strategyId=${STRATEGY}`)
+      .set('Authorization', bearer)
+      .expect(200);
+    expect(backtests.findAll).toHaveBeenCalledWith(USER, STRATEGY);
+
+    await request(app.getHttpServer())
+      .get('/backtests?strategyId=nope')
+      .set('Authorization', bearer)
+      .expect(400);
   });
 
   it('stores a queued run and enqueues the job the worker reads', async () => {

@@ -247,6 +247,9 @@ export function CandleChart({
         const t = Math.min((now - start) / duration, 1);
         shown = Math.max(1, Math.ceil(easeOut(t) * candles.length));
         draw();
+        // The time scale is anchored to the last real bar, which just moved:
+        // without this the view ends up shifted off the range.
+        chart.timeScale().fitContent();
         frame = t < 1 ? requestAnimationFrame(step) : undefined;
       };
       frame = requestAnimationFrame(step);

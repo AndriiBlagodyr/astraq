@@ -8,6 +8,9 @@ export const appNavigation = [
   { href: "/stocks", label: "Stocks", key: "s" },
   // Opens the one portfolio directly; the list shows once there are several.
   { href: "/portfolios", label: "Portfolio", key: "p" },
+  // `s` is Stocks, so Strategies is `r`, for rules.
+  { href: "/strategies", label: "Strategies", key: "r" },
+  { href: "/backtests", label: "Backtests", key: "b" },
   // Points at the one analysis view until Phase 6 adds the /analysis index.
   { href: "/analysis/returns", label: "Analysis", key: "a" },
   // Bottom of the sidebar: the account, then the system.
