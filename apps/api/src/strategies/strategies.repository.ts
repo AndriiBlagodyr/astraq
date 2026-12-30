@@ -1,15 +1,23 @@
 import { Injectable } from '@nestjs/common';
 import type { StrategyDefinition } from '@astraq/shared';
-import { ConflictError } from '../common/domain-errors';
+import { ConflictError, NotFoundError } from '../common/domain-errors';
 import { isUniqueViolation } from '../common/prisma-errors';
 import { PrismaService } from '../database/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 
-/** Thrown when a create would reuse one of the user's strategy names: a 409. */
+/** Thrown when a write would reuse one of the user's strategy names: a 409. */
 export class StrategyNameTakenError extends ConflictError {
   constructor(readonly strategyName: string) {
     super(`A strategy named "${strategyName}" already exists`);
     this.name = 'StrategyNameTakenError';
+  }
+}
+
+/** Thrown when the strategy doesn't exist or belongs to someone else: a 404. */
+export class StrategyNotFoundError extends NotFoundError {
+  constructor(id: string) {
+    super(`Strategy ${id} not found`);
+    this.name = 'StrategyNotFoundError';
   }
 }
 
@@ -75,5 +83,37 @@ export class StrategiesRepository {
       if (isUniqueViolation(error)) throw new StrategyNameTakenError(name);
       throw error;
     }
+  }
+
+  /** Replaces the name and the document, which the caller has validated. */
+  async update(
+    userId: string,
+    id: string,
+    name: string,
+    definition: StrategyDefinition,
+  ): Promise<StrategyRow> {
+    try {
+      const [row] = await this.prisma.strategy.updateManyAndReturn({
+        where: { id, userId },
+        data: {
+          name,
+          definition: definition as unknown as Prisma.InputJsonValue,
+        },
+        select: columns,
+      });
+      if (!row) throw new StrategyNotFoundError(id);
+      return row;
+    } catch (error) {
+      if (isUniqueViolation(error)) throw new StrategyNameTakenError(name);
+      throw error;
+    }
+  }
+
+  /** The runs' `strategy_id` becomes null (the foreign key does it). */
+  async delete(userId: string, id: string): Promise<void> {
+    const { count } = await this.prisma.strategy.deleteMany({
+      where: { id, userId },
+    });
+    if (count === 0) throw new StrategyNotFoundError(id);
   }
 }

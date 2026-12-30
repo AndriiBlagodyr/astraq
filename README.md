@@ -202,7 +202,7 @@ Backtests need a third process, the Python worker, beside the api and the api's 
 pnpm worker:ml     # works the backtest-runs queue until stopped (needs uv, Redis, Postgres)
 ```
 
-There is no page for them yet. With an access token from `POST /api/auth/login`:
+Then build a strategy at `/strategies` in the web app and run it from its page; the result opens at `/backtests/<id>`. The same through the api, with an access token from `POST /api/auth/login`:
 
 ```bash
 curl -X POST localhost:4000/api/strategies -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \

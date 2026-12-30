@@ -160,10 +160,14 @@ export class BacktestsRepository {
     return toRow(created);
   }
 
-  /** The user's runs, newest first, without their result rows. */
-  async findAll(userId: string): Promise<BacktestRunRow[]> {
+  /**
+   * The user's newest runs, without their result rows; of one strategy when
+   * `strategyId` is given.
+   */
+  async findAll(userId: string, strategyId?: string): Promise<BacktestRunRow[]> {
     const runs = await this.prisma.backtestRun.findMany({
-      where: { userId },
+      // Prisma reads an undefined filter as no filter.
+      where: { userId, strategyId },
       select: columns,
       orderBy: { createdAt: 'desc' },
       take: 100,

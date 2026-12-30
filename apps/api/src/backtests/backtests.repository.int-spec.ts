@@ -1,5 +1,10 @@
 import type { BacktestMetrics, BacktestResult } from '@astraq/shared';
 import { PrismaService } from '../database/prisma.service';
+import {
+  StrategiesRepository,
+  StrategyNameTakenError,
+  StrategyNotFoundError,
+} from '../strategies/strategies.repository';
 import { BacktestsRepository, type NewBacktestRun } from './backtests.repository';
 
 // Runs against a real database (`pnpm --filter @astraq/api test:integration`).
@@ -119,5 +124,36 @@ describe('BacktestsRepository (database)', () => {
     await repo.fail(id, 'No bars stored');
     const failed = await repo.findOne(userId, id);
     expect(failed).toMatchObject({ status: 'failed', metrics: null, equityCurve: [] });
+  });
+
+  it('updates and deletes a strategy, and keeps its runs as they ran', async () => {
+    const strategies = new StrategiesRepository(prisma);
+    const definition = {} as NewBacktestRun['definition'];
+    const other = '019a0000-0000-7000-8000-00000000dead';
+    const { id } = await strategies.create(userId, 'Mine', definition);
+    const mine = await repo.create(userId, {
+      ...run,
+      strategyId: id,
+      strategyName: 'Mine',
+    });
+    expect((await repo.findAll(userId, id)).map((row) => row.id)).toEqual([mine.id]);
+
+    await expect(
+      strategies.update(userId, id, 'Stored', definition),
+    ).rejects.toThrow(StrategyNameTakenError);
+    await expect(
+      strategies.update(other, id, 'Theirs', definition),
+    ).rejects.toThrow(StrategyNotFoundError);
+    await expect(
+      strategies.update(userId, id, 'Renamed', definition),
+    ).resolves.toMatchObject({ id, name: 'Renamed' });
+
+    await expect(strategies.delete(other, id)).rejects.toThrow(StrategyNotFoundError);
+    await strategies.delete(userId, id);
+    await expect(strategies.findOne(userId, id)).resolves.toBeNull();
+    await expect(repo.findOne(userId, mine.id)).resolves.toMatchObject({
+      strategyId: null,
+      strategyName: 'Mine',
+    });
   });
 });

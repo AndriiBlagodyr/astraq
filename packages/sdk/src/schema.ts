@@ -268,7 +268,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The user's backtest runs, newest first, without their results */
+        /** The user's newest 100 backtest runs, without their results; of one strategy with `strategyId` */
         get: operations["listBacktests"];
         put?: never;
         /** Queue a backtest of a stored strategy over one symbol */
@@ -323,9 +323,11 @@ export interface paths {
         };
         /** A stored strategy with its document */
         get: operations["getStrategy"];
-        put?: never;
+        /** Replace a strategy’s name and document; runs keep the one they ran */
+        put: operations["updateStrategy"];
         post?: never;
-        delete?: never;
+        /** Delete a strategy; its backtest runs stay */
+        delete: operations["deleteStrategy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1218,6 +1220,7 @@ export interface components {
             name: string;
             definition: components["schemas"]["StrategyDefinition"];
         };
+        UpdateStrategyBody: components["schemas"]["CreateStrategyBody"];
         SymbolSummary_Output: {
             ticker: string;
             name: string;
@@ -2079,7 +2082,9 @@ export interface operations {
     };
     listBacktests: {
         parameters: {
-            query?: never;
+            query?: {
+                strategyId?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2245,6 +2250,68 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Strategy_Output"];
                 };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    updateStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStrategyBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Strategy_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    deleteStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Any error, as an RFC 9457 problem detail */
             default: {

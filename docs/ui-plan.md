@@ -32,7 +32,7 @@ A sidebar on desktop, plus a top bar.
 
 - A group header appears only once it has an item. Until Phase 3 the sidebar is Today, Watchlists, Stocks, Analysis, and Status. Since 2026-11-17 Portfolio sits after Stocks (done); the list is still flat, without group headers. Analysis points at the returns distribution until Phase 6 adds the `/analysis` index.
 - **Top bar:** symbol search (Phase 1, done: a GET form to `/stocks`), which became the ⌘K / Ctrl+K command palette in Phase 2 (done: pages, symbols, actions, recent items; the search box is now the palette's trigger, `PaletteTrigger`, and `CommandPaletteProvider` in the app layout owns the palette, the shortcut overlay, and the key listener). After it come the theme menu (theme, mode, density) and the user menu (Settings, Sign out; Phase 2). Done: `ThemeMenu` (a quick light/dark button plus a menu of mode, theme, and density radio groups) sits in both shells, and `UserMenu` (an initials avatar; Settings, Keyboard shortcuts, Sign out) in the app shell, which loads the account for it.
-- **Keyboard:** `/` opens the palette with focus in its search, `g` + a letter jumps to a page (t Today, w Watchlists, s Stocks, p Portfolio, a Analysis, e Settings, u Status), `?` lists the shortcuts (Phase 2, motion plan). Done: the list and the matcher are `lib/shortcuts.ts`; plain keys are ignored inside fields, dialogs, and menus.
+- **Keyboard:** `/` opens the palette with focus in its search, `g` + a letter jumps to a page (t Today, w Watchlists, s Stocks, p Portfolio, r Strategies, b Backtests, a Analysis, e Settings, u Status), `?` lists the shortcuts (Phase 2, motion plan). Done: the list and the matcher are `lib/shortcuts.ts`; plain keys are ignored inside fields, dialogs, and menus.
 - **Phone (Phase 6 mobile pass):** a bottom tab bar with Today, Watchlists, Portfolio, and Search. The rest live in a "More" sheet (`Drawer`).
 
 ### Public shell
@@ -169,6 +169,8 @@ A `Drawer`, not a page. It opens from the stock page, holdings rows, and the com
 - **Detail (`/strategies/[id]`):** the rules in plain language, version history (editing creates a new version), "Run backtest", "Trade on paper" (pick a portfolio), and recent runs and paper orders.
 - **Phase 8:** ML signals appear as rule inputs, next to indicators.
 
+- **Done (2026-12-28):** the list, the builder with templates and the JSON view, and the detail page with "Run backtest" and recent runs. Different: an edit replaces the document, with no version history (each run keeps what it ran). Not yet: "Trade on paper" (Phase 5 item 7).
+
 ### Backtests — `/backtests` (Phase 5)
 
 **For:** honest results, always next to buy-and-hold.
@@ -180,6 +182,7 @@ A `Drawer`, not a page. It opens from the stock page, holdings rows, and the com
   - A trades table. Clicking a trade shows it on the candle chart.
   - Run settings (fill model, commissions, slippage, data range) are always visible, so a result can't be read out of context.
   - Re-run with changed parameters creates a new run; it doesn't overwrite.
+- **Done (2026-12-28):** the list and the result page, with every item above but two: the list has no filters, and the curve appears when the run is over instead of drawing while it runs. The stock page's Backtests tab isn't built.
 - **Phase 6:** hovering a trade highlights it on the chart (linked views).
 
 ### Analysis — `/analysis/*` (Phase 2, Phase 6)

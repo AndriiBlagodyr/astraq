@@ -74,8 +74,9 @@ export class BacktestsService {
     private readonly queue: BacktestQueue,
   ) {}
 
-  async list(userId: string): Promise<BacktestRunList> {
-    const rows = await this.backtests.findAll(userId);
+  /** The newest runs, of one strategy when `strategyId` is given. */
+  async list(userId: string, strategyId?: string): Promise<BacktestRunList> {
+    const rows = await this.backtests.findAll(userId, strategyId);
     return { runs: rows.map(toSummary) };
   }
 

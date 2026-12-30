@@ -283,6 +283,14 @@ export const CreateStrategyBodySchema = z
   })
   .meta({ id: "CreateStrategyBody" });
 
+/**
+ * Body of `PUT /api/strategies/{id}`: the whole strategy, name and document.
+ * Runs already made keep the document they ran.
+ */
+export const UpdateStrategyBodySchema = CreateStrategyBodySchema.meta({
+  id: "UpdateStrategyBody",
+});
+
 /** A stored strategy: a name and the document (ADR 0012). */
 export const StrategySchema = z
   .object({
@@ -302,6 +310,12 @@ export const StrategyListSchema = z
 export type StrategyList = z.infer<typeof StrategyListSchema>;
 
 // --- Backtest runs over HTTP --------------------------------------------------
+
+/** Query of `GET /api/backtests`. */
+export const BacktestListQuerySchema = z.object({
+  /** Only the runs of this strategy. */
+  strategyId: z.uuid().optional(),
+});
 
 /** Path of `/api/backtests/{id}`. */
 export const BacktestIdParamSchema = z.object({ id: z.uuid() });

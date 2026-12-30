@@ -73,4 +73,24 @@ export class StrategiesService {
   ): Promise<Strategy> {
     return toStrategy(await this.strategies.create(userId, name, definition));
   }
+
+  /**
+   * Replaces the name and the document. A run copied the document it was
+   * asked to run, so its result still means what it did.
+   */
+  async update(
+    userId: string,
+    id: string,
+    name: string,
+    definition: StrategyDefinition,
+  ): Promise<Strategy> {
+    return toStrategy(
+      await this.strategies.update(userId, id, name, definition),
+    );
+  }
+
+  /** Deletes a strategy. Its runs stay, with the name and document they had. */
+  delete(userId: string, id: string): Promise<void> {
+    return this.strategies.delete(userId, id);
+  }
 }
