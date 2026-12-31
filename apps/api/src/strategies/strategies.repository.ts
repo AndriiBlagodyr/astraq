@@ -21,6 +21,14 @@ export class StrategyNotFoundError extends NotFoundError {
   }
 }
 
+/** Thrown when a delete would orphan a strategy that is trading: a 409. */
+export class StrategyTradingError extends ConflictError {
+  constructor(readonly strategyName: string) {
+    super(`"${strategyName}" is trading on paper. Stop it there first.`);
+    this.name = 'StrategyTradingError';
+  }
+}
+
 export interface StrategyRow {
   id: string;
   name: string;
@@ -109,11 +117,17 @@ export class StrategiesRepository {
     }
   }
 
-  /** The runs' `strategy_id` becomes null (the foreign key does it). */
+  /**
+   * The runs' `strategy_id` becomes null (the foreign key does it). Refused
+   * while the strategy trades on paper: orders would keep coming from a
+   * strategy its owner believes is gone.
+   */
   async delete(userId: string, id: string): Promise<void> {
     const { count } = await this.prisma.strategy.deleteMany({
-      where: { id, userId },
+      where: { id, userId, paperRuns: { none: { stoppedAt: null } } },
     });
-    if (count === 0) throw new StrategyNotFoundError(id);
+    if (count > 0) return;
+    const row = await this.findOne(userId, id);
+    throw row ? new StrategyTradingError(row.name) : new StrategyNotFoundError(id);
   }
 }

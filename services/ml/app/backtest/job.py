@@ -56,7 +56,7 @@ class JobError(Exception):
     away, which a retry may find back."""
 
 
-def _date(value: str) -> date:
+def parse_date(value: str) -> date:
     try:
         return date.fromisoformat(value)
     except ValueError as error:
@@ -185,7 +185,7 @@ def run_job(payload: object, load: Loader) -> dict[str, Any]:
     except ValidationError as error:
         raise JobError(f"Invalid backtest job: {error}") from error
 
-    start, end = _date(job.from_), _date(job.to)
+    start, end = parse_date(job.from_), parse_date(job.to)
     if end < start:
         raise JobError(f"The run ends ({end}) before it starts ({start})")
 

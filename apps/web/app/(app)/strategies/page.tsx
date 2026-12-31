@@ -15,6 +15,7 @@ import {
 } from "@astraq/ui";
 import { LISTED_RUNS, metricRows, runStatus } from "@/lib/backtest-view";
 import { listBacktests, listStrategies } from "@/lib/backtests";
+import { listPaperRuns } from "@/lib/paper-runs";
 import { describeCondition } from "@/lib/strategy-rules";
 
 export const metadata = {
@@ -22,13 +23,15 @@ export const metadata = {
 };
 
 const totalReturn = metricRows[0]!;
+const dash = <span className="text-muted">—</span>;
 
 // The strategy index (docs/ui-plan.md § Strategies): each rule in a line,
-// with its latest backtest against buy-and-hold.
+// with its latest backtest against buy-and-hold and where it trades on paper.
 export default async function StrategiesPage() {
-  const [strategies, runs] = await Promise.all([
+  const [strategies, runs, paperRuns] = await Promise.all([
     listStrategies(),
     listBacktests(),
+    listPaperRuns(),
   ]);
 
   return (
@@ -40,7 +43,8 @@ export default async function StrategiesPage() {
           </h1>
           <p className="m-0 max-w-2xl leading-7 text-secondary">
             Rules that say when to buy and when to sell one symbol. Write one,
-            then test it on stored history against buying and holding.
+            test it on stored history against buying and holding, then let it
+            trade a paper portfolio.
           </p>
         </div>
         {strategies.length > 0 ? (
@@ -67,6 +71,7 @@ export default async function StrategiesPage() {
           <Table>
             <TableCaption className="sr-only">
               Your strategies, newest first, with the latest backtest of each
+              and the paper portfolios it trades in
             </TableCaption>
             <Thead>
               <Tr>
@@ -74,6 +79,7 @@ export default async function StrategiesPage() {
                 <Th>Buys when</Th>
                 <Th>Latest backtest</Th>
                 <Th align="end">Total return</Th>
+                <Th>On paper</Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -81,6 +87,10 @@ export default async function StrategiesPage() {
                 // Runs come newest first.
                 const latest = runs.find(
                   (run) => run.strategyId === strategy.id
+                );
+                const trading = paperRuns.filter(
+                  (run) =>
+                    run.strategyId === strategy.id && run.stoppedAt === null
                 );
                 return (
                   <Tr key={strategy.id}>
@@ -124,8 +134,21 @@ export default async function StrategiesPage() {
                           </span>
                         </>
                       ) : (
-                        <span className="text-muted">—</span>
+                        dash
                       )}
+                    </Td>
+                    <Td>
+                      {trading.length > 0
+                        ? trading.map((run) => (
+                            <Link
+                              key={run.id}
+                              href={`/portfolios/${run.portfolioId}` as Route}
+                              className="block underline-offset-4 hover:underline"
+                            >
+                              {run.ticker} in {run.portfolioName}
+                            </Link>
+                          ))
+                        : dash}
                     </Td>
                   </Tr>
                 );

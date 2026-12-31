@@ -4,7 +4,9 @@ import type { Route } from "next";
 import { revalidatePath } from "next/cache";
 import {
   CreateBacktestBodySchema,
+  CreatePaperRunBodySchema,
   CreateStrategyBodySchema,
+  PaperRunIdParamSchema,
   StrategyIdParamSchema,
 } from "@astraq/shared";
 import {
@@ -115,4 +117,57 @@ export async function startBacktest(
   revalidatePath(detailPath(strategyId));
   if (!data) return failure(response, "Couldn't start the backtest");
   return { ok: true, value: { id: data.id } };
+}
+
+/** Every page that shows what trades on paper. */
+function revalidatePaperRuns(portfolioId: string) {
+  revalidatePath("/");
+  // The index and each strategy's own page.
+  revalidatePath(indexPath, "layout");
+  revalidatePath(`/portfolios/${portfolioId}`);
+}
+
+/** Starts a strategy trading a symbol in a paper portfolio. */
+export async function startPaperRun(
+  strategyId: string,
+  settings: { portfolioId: string; ticker: string }
+): Promise<ActionResult<{ ticker: string; startedOn: string }>> {
+  const body = CreatePaperRunBodySchema.safeParse({
+    strategyId,
+    portfolioId: settings.portfolioId,
+    ticker: settings.ticker.trim().toUpperCase(),
+  });
+  if (!body.success) {
+    const field = body.error.issues[0]?.path[0];
+    return failed(
+      field === "portfolioId"
+        ? "Portfolio: pick one"
+        : (runFieldIssue(field) ?? firstIssue(body.error))
+    );
+  }
+
+  const client = await userApi();
+  const { data, response } = await client.POST("/api/paper-runs", {
+    body: body.data,
+  });
+  if (!data) return failure(response, "Couldn't start the strategy");
+  revalidatePaperRuns(data.portfolioId);
+  return {
+    ok: true,
+    value: { ticker: data.ticker, startedOn: data.startedOn },
+  };
+}
+
+/** Stops one trading. Its shares and any waiting order stay. */
+export async function stopPaperRun(id: string): Promise<ActionResult> {
+  const path = PaperRunIdParamSchema.safeParse({ id });
+  if (!path.success) return failed(firstIssue(path.error));
+
+  const client = await userApi();
+  const { data, response } = await client.POST("/api/paper-runs/{id}/stop", {
+    params: { path: path.data },
+  });
+  if (!data) return failure(response, "Couldn't stop the strategy");
+  revalidatePaperRuns(data.portfolioId);
+  return done;
 }

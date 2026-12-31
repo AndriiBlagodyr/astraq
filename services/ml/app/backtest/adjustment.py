@@ -48,12 +48,17 @@ def split_ratio(split: Split) -> Decimal:
 
 class Adjuster:
     """Holds the factors as of the last action applied. Feed it each action
-    before the first bar it changes, and every bar in order."""
+    before the first bar it changes, and every bar in order.
 
-    def __init__(self) -> None:
+    The first bar is as printed, unless `anchor` is given: an adjuster that
+    was run over the same bars up to a later one, which is then the bar
+    whose prices read as printed (a paper run's first session, `signals.py`).
+    """
+
+    def __init__(self, anchor: Adjuster | None = None) -> None:
         # Raw price × this = the strategy's price.
-        self.price_factor = ONE
-        self._volume_factor = ONE
+        self.price_factor: Decimal = ONE if anchor is None else ONE / anchor.price_factor
+        self._volume_factor: Decimal = ONE if anchor is None else ONE / anchor._volume_factor
         # The last raw close, in the shares that trade now.
         self._previous_close: Decimal | None = None
 

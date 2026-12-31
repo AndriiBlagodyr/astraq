@@ -34,6 +34,7 @@ model Symbol {
   ledgerEntries    LedgerEntry[]
   orders           Order[]
   backtestRuns     BacktestRun[]
+  paperRuns        PaperRun[]
 
   @@map("symbols")
 }
@@ -148,6 +149,7 @@ model User {
   portfolios Portfolio[]
   strategies   Strategy[]
   backtestRuns BacktestRun[]
+  paperRuns    PaperRun[]
   /// Present when an admin made this account for a company to review the app.
   reviewAccess        ReviewAccess?  @relation("ReviewAccessUser")
   reviewAccessCreated ReviewAccess[] @relation("ReviewAccessCreator")
@@ -344,6 +346,7 @@ model Portfolio {
   user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   ledgerTransactions LedgerTransaction[]
   orders             Order[]
+  paperRuns          PaperRun[]
 
   @@unique([userId, name])
   @@map("portfolios")
@@ -508,6 +511,8 @@ model Order {
   /// A symbol with orders is deactivated, never deleted.
   symbol    Symbol    @relation(fields: [symbolId], references: [id], onDelete: Restrict)
   fill      Fill?
+  /// Set on an order a strategy placed.
+  decision  PaperDecision?
 
   @@unique([portfolioId, idempotencyKey])
   // A portfolio's orders newest first, and its open ones for settlement.
@@ -565,8 +570,9 @@ model Strategy {
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  runs BacktestRun[]
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs      BacktestRun[]
+  paperRuns PaperRun[]
 
   @@unique([userId, name])
   @@map("strategies")
@@ -690,4 +696,71 @@ model BacktestEquityPoint {
 
   @@id([runId, date])
   @@map("backtest_equity_points")
+}
+
+/// A strategy trading one symbol in one paper portfolio (ROADMAP Phase 5
+/// item 7, ADR 0016). After each close it is asked what it wants, and what
+/// it wants becomes an order. One portfolio trades a symbol for one run at
+/// a time (a partial unique index in the migration).
+model PaperRun {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  /// Null once the strategy is deleted, which needs its runs stopped first.
+  strategyId   String?   @map("strategy_id") @db.Uuid
+  /// The strategy's name and document when the run was started. A later edit
+  /// doesn't change what is trading.
+  strategyName String    @map("strategy_name") @db.VarChar(64)
+  definition   Json
+  portfolioId  String    @map("portfolio_id") @db.Uuid
+  symbolId     Int       @map("symbol_id")
+  /// The first session whose close it decides on. Fixed: a price level in
+  /// the rules is in the shares that traded on this day (ADR 0013).
+  startedOn    DateTime  @map("started_on") @db.Date
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Null while it is trading.
+  stoppedAt    DateTime? @map("stopped_at") @db.Timestamptz(6)
+
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  strategy  Strategy?       @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  portfolio Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  symbol    Symbol          @relation(fields: [symbolId], references: [id], onDelete: Restrict)
+  decisions PaperDecision[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("paper_runs")
+}
+
+enum PaperDecisionOutcome {
+  /// No rule asked for anything.
+  HOLD    @map("hold")
+  ORDERED @map("ordered")
+  /// The portfolio's guards refused the order.
+  REFUSED @map("refused")
+  /// The answer came after the next session had opened.
+  MISSED  @map("missed")
+  /// The strategy couldn't be asked.
+  FAILED  @map("failed")
+
+  @@map("paper_decision_outcome")
+}
+
+/// What a paper run did about one session's close: at most one row per
+/// session, whatever is retried.
+model PaperDecision {
+  runId     String                @map("run_id") @db.Uuid
+  session   DateTime              @db.Date
+  outcome   PaperDecisionOutcome
+  /// The rule that asked for a trade; null when none did.
+  reason    BacktestSignalReason?
+  /// Why a wanted trade has no order.
+  detail    String?
+  /// Set when `ordered`, and only then.
+  orderId   String?               @unique @map("order_id") @db.Uuid
+  decidedAt DateTime              @default(now()) @map("decided_at") @db.Timestamptz(6)
+
+  run   PaperRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  order Order?   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@id([runId, session])
+  @@map("paper_decisions")
 }

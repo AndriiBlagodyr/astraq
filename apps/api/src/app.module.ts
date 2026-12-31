@@ -16,6 +16,7 @@ import { assignRequestId } from './common/request-id';
 import { TracingShutdown } from './common/span';
 import { HealthModule } from './health/health.module';
 import { LedgerModule } from './ledger/ledger.module';
+import { PaperRunsModule } from './paper-runs/paper-runs.module';
 import { PortfoliosModule } from './portfolios/portfolios.module';
 import { StrategiesModule } from './strategies/strategies.module';
 import { SymbolsModule } from './symbols/symbols.module';
@@ -57,6 +58,7 @@ import { WatchlistsModule } from './watchlists/watchlists.module';
     BacktestsModule,
     HealthModule,
     LedgerModule,
+    PaperRunsModule,
     PortfoliosModule,
     StrategiesModule,
     SymbolsModule,

@@ -19,7 +19,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** File name under `json-schema/` to the schema it holds. */
 const schemas = {
   "strategy.schema.json": StrategyDefinitionSchema,
-  // The backtest job's payload and result (ROADMAP Phase 5 item 4).
+  // The backtest and signal jobs: payloads and results (ROADMAP Phase 5
+  // items 4 and 7).
   "backtest.schema.json": BacktestContractSchema,
 };
 

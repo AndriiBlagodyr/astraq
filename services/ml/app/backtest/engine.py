@@ -199,7 +199,7 @@ class Portfolio:
     def position(self) -> Position | None:
         if self.quantity == 0 or self.entry_signal_price is None:
             return None
-        return Position(self.quantity, self.entry_signal_price, self.trades[-1].entry_date)
+        return Position(self.entry_signal_price)
 
     def on_action(self, action: CorporateAction) -> None:
         """A split or a dividend going ex, before that day's session trades.

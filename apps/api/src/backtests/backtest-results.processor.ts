@@ -1,14 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { BacktestResultSchema } from '@astraq/shared';
+import type { JobOutcome } from '../common/outcome-worker';
 import { BacktestsRepository } from './backtests.repository';
-
-/** What the `backtest-run` child of a `backtest-persist` job left behind. */
-export interface RunOutcome {
-  /** The return values of the children that completed: one, or none. */
-  values: unknown[];
-  /** The reasons of the children that failed for good. */
-  failures: string[];
-}
 
 /** What a `backtest-persist` job did, kept on it in Redis. */
 export type PersistResult = {
@@ -32,7 +25,7 @@ export type PersistResult = {
 export class BacktestResultsProcessor {
   constructor(private readonly backtests: BacktestsRepository) {}
 
-  async persist(runId: string, outcome: RunOutcome): Promise<PersistResult> {
+  async persist(runId: string, outcome: JobOutcome): Promise<PersistResult> {
     const done = (stored: boolean, as: 'completed' | 'failed'): PersistResult => ({
       runId,
       outcome: stored ? as : 'already_stored',

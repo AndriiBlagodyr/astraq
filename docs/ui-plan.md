@@ -94,7 +94,7 @@ Each page lists what it's for and what it does in each phase. Every data page ha
 | 2 | Watchlist summary: each watchlist's symbols with sparklines and day change. Recently viewed stocks. Done: a card per watchlist (`WatchlistSummaryCard`, read-only, in the user's order) replaces the table of loaded symbols, which stays with the search as the view for an account without a watchlist; "Recently viewed" lists the last eight stock pages opened in this browser (localStorage, `lib/recent-stocks.ts`). |
 | 3 | Portfolio card: equity, day PnL, cash, open orders. Market status: open or closed, and the next session from the exchange calendar. Done (2026-11-20): a card per paper portfolio above the watchlists (`PortfolioSummaryCard`: equity with the total return, day PnL with its day, cash, and the open order count linking to the Orders tab), and under the intro a badge and a sentence from `GET /api/market/status` (`MarketStatusLine`): "Market closed. Opens Friday, Nov 27 at 9:30 AM ET, closing early at 1:00 PM ET." Times are New York's. Where the exchange calendar isn't loaded it says that weekday hours are assumed. The status is as of the page's load. |
 | 4 | Data freshness: "Updated after Tuesday's close", or a warning that links to Status. |
-| 5 | Strategies trading on paper, with their latest signals. Recent backtest runs, each next to its buy-and-hold benchmark. |
+| 5 | Strategies trading on paper, with their latest signals (done 2026-12-30: `PaperRunsTable`, shown while something trades). Recent backtest runs, each next to its buy-and-hold benchmark. |
 | 6 | Biggest moves across your watchlists, news for watched symbols, and the latest journal notes. Panels can be reordered (drag or keyboard). |
 | 9 | Triggered alerts and live prices with the tick flash. |
 
@@ -169,7 +169,8 @@ A `Drawer`, not a page. It opens from the stock page, holdings rows, and the com
 - **Detail (`/strategies/[id]`):** the rules in plain language, version history (editing creates a new version), "Run backtest", "Trade on paper" (pick a portfolio), and recent runs and paper orders.
 - **Phase 8:** ML signals appear as rule inputs, next to indicators.
 
-- **Done (2026-12-28):** the list, the builder with templates and the JSON view, and the detail page with "Run backtest" and recent runs. Different: an edit replaces the document, with no version history (each run keeps what it ran). Not yet: "Trade on paper" (Phase 5 item 7).
+- **Done (2026-12-28):** the list, the builder with templates and the JSON view, and the detail page with "Run backtest" and recent runs. Different: an edit replaces the document, with no version history (each run keeps what it ran). 
+- **Done (2026-12-30):** "Trade it on paper" on the detail page (a symbol and a portfolio), its runs with the latest decision, the earlier ones, and Stop; the list's "On paper" column; and the same table on the portfolio's Holdings tab. The rules a run trades are the ones it started with, and the row says when they were edited since.
 
 ### Backtests — `/backtests` (Phase 5)
 

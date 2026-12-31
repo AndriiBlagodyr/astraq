@@ -3,15 +3,18 @@ import { connection } from "next/server";
 import { Button, Card, EmptyState, Input, buttonVariants } from "@astraq/ui";
 import { MarketStatusLine } from "@/app/components/MarketStatusLine";
 import { NoSymbolsLoaded } from "@/app/components/NoSymbolsLoaded";
+import { PaperRunsTable } from "@/app/components/PaperRunsTable";
 import { PortfolioSummaryCard } from "@/app/components/PortfolioSummaryCard";
 import { RecentStocks } from "@/app/components/RecentStocks";
 import { SymbolTable } from "@/app/components/SymbolTable";
 import { WatchlistSummaryCard } from "@/app/components/WatchlistSummaryCard";
 import { getMarketStatus, searchSymbols } from "@/lib/market-data";
+import { listPaperRuns } from "@/lib/paper-runs";
 import { listPortfolios, portfolioOverviews } from "@/lib/portfolios";
 import { getWatchlist, listWatchlists } from "@/lib/watchlists";
 
-// Today (docs/ui-plan.md § Today). Phase 3: whether the market is open and
+// Today (docs/ui-plan.md § Today). Phase 5: the strategies trading on paper
+// with their latest signals. Phase 3: whether the market is open and
 // the session that opens next, and a card per paper portfolio (equity, day
 // PnL, cash, open orders). Phase 2: each of the user's watchlists with last
 // closes, day changes, and sparklines, then the stocks opened last. Until
@@ -36,7 +39,7 @@ export default async function TodayPage() {
   // Neither index carries its rows, so each list and each portfolio is read
   // on its own; they go out together. One deleted in between reads as null
   // and is left out.
-  const [market, watchlists, portfolios] = await Promise.all([
+  const [market, watchlists, portfolios, paperRuns] = await Promise.all([
     getMarketStatus(),
     listWatchlists().then(async (summaries) =>
       (
@@ -44,7 +47,9 @@ export default async function TodayPage() {
       ).filter((watchlist) => watchlist !== null)
     ),
     listPortfolios().then(portfolioOverviews),
+    listPaperRuns(),
   ]);
+  const trading = paperRuns.filter((run) => run.stoppedAt === null);
   const symbols = watchlists.length === 0 ? await searchSymbols() : [];
 
   return (
@@ -80,6 +85,19 @@ export default async function TodayPage() {
       {portfolios.map((overview) => (
         <PortfolioSummaryCard key={overview.portfolio.id} overview={overview} />
       ))}
+
+      {trading.length > 0 ? (
+        <Card className="grid gap-4 p-7">
+          <h2 className="m-0 text-xl font-semibold text-foreground">
+            Strategies on paper
+          </h2>
+          <PaperRunsTable
+            runs={trading}
+            caption="Strategies trading on paper, with their latest signals"
+            show="both"
+          />
+        </Card>
+      ) : null}
 
       {watchlists.map((watchlist) => (
         <WatchlistSummaryCard key={watchlist.id} watchlist={watchlist} />

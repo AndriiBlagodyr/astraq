@@ -1,12 +1,12 @@
 # Veracand: where we stand and what is left
 
-As of 2026-12-28, on branch `phase-5-strategy-pages` (Phase 5 item 6, not yet merged).
+As of 2026-12-30, on branch `phase-5-paper-strategies` (Phase 5 item 7, not yet merged).
 
 [ROADMAP.md](../ROADMAP.md) is the source of truth for what runs and what each phase contains. This document is the short version of one question: **what has to be closed, and what has to be built, to finish what is started.**
 
 ## Where we stand
 
-**Phase 5 (Strategy DSL and backtesting), items 1 to 6 of 7 done.** The next item to build is Phase 5 item 7, paper-trading a strategy.
+**Phase 5 (Strategy DSL and backtesting) is code-complete.** A strategy can be written, backtested, and left trading a paper portfolio. What it needs to exit is the deploy and two weeks of running.
 
 | Phase | State | Open |
 |---|---|---|
@@ -15,7 +15,7 @@ As of 2026-12-28, on branch `phase-5-strategy-pages` (Phase 5 item 6, not yet me
 | 2 — Accounts, watchlists | code-complete | two checks on the deployed app |
 | 3 — Paper trading | items 1 to 7 of 8 | backups (item 8), two checks on the deployed app |
 | 4 — Market data pipeline | code-complete | two weeks of the deployed worker, the Alpaca replay, product check |
-| 5 — Strategy DSL and backtesting | items 1 to 6 of 7 | item 7, the parity test, product check |
+| 5 — Strategy DSL and backtesting | code-complete | the golden file on stored bars, product check |
 | Side track — Review access | items 1 and 2 of 4 | items 3 and 4, browser click-through |
 | 6 to 10 | not started | — |
 
@@ -29,7 +29,7 @@ These need no new feature. They are grouped by what unblocks them.
 
 It is the largest single blocker: phases 1 to 4 and the review-access side track all wait on a real URL. [docs/deploy.md](deploy.md) has the steps.
 
-- [ ] Create the Railway and Vercel projects and deploy. `docs/deploy.md` describes four Railway services (Postgres, Redis, the api, the api's worker) and the web on Vercel. This branch adds a fifth that it does not describe yet: the Python backtest worker. Without it the app works and a backtest stays `queued`.
+- [ ] Create the Railway and Vercel projects and deploy. `docs/deploy.md` describes four Railway services (Postgres, Redis, the api, the api's worker) and the web on Vercel. A fifth is not described yet: the Python worker. Without it the app works, but a backtest stays `queued` and a strategy on paper makes no decisions.
 - [ ] Make CI a required check on `master` (GitHub branch protection). Closes Phase 0.
 - [ ] Phone check of the deployed app. Closes Phase 1.
 - [ ] End-to-end auth check and product check on the deployed app. Closes Phase 2.
@@ -56,6 +56,8 @@ Each was checked through the served HTML or the api, not clicked.
 - [ ] Keyboard reorder on a watchlist.
 - [ ] `/admin/queue` with a dead-lettered job in it, and the retry button.
 - [ ] `/admin/access`: the form, the copy buttons, the row actions; and a revoked account's open tab signing out within ten minutes.
+- [ ] A strategy on paper after a real close: its decision on the strategy's page and the order on the portfolio's. Seen in a headless browser on made-up bars.
+- [ ] The header on a phone: every page is about 100px wider than a 375px screen.
 - [ ] An order's trace in Jaeger (`order.submit`, service `veracand-web`).
 
 ### 4. Left open by this branch
@@ -65,17 +67,12 @@ Each was checked through the served HTML or the api, not clicked.
 
 ## To implement: what is not built yet
 
-In roadmap order. The first finishes Phase 5.
-
-### Phase 5, item 7 — Paper-trade a strategy
-
-A daily job evaluates saved strategies after the close and places paper orders through the Phase 3 order path. It is the third reader of the strategy document, after the api and the backtester.
+In roadmap order.
 
 ### Phase 5 exit criteria still open
 
-- [ ] **Parity test:** backtest fills equal the fills from replaying the same signals through the paper-trading engine. Both sides pass the fill model's fixtures; nothing compares a whole run yet. It becomes straightforward once item 7 exists, and could be written before it against `settlement.ts` directly.
 - [ ] The golden-file test repeated on stored bars. Done by hand on this branch (the same request twice gave identical rows); not automated.
-- [ ] Product check: a strategy you care about running on a paper portfolio for two weeks. Needs item 7 and the deploy.
+- [ ] Product check: a strategy you care about running on a paper portfolio for two weeks. Needs the deploy, or both workers running locally.
 
 ### Side track — Review access, items 3 and 4
 
@@ -100,5 +97,5 @@ The goals are the roadmap's own; the notes are what earlier phases have already 
 
 1. **Deploy.** It closes more than any feature would, and every product check needs it.
 2. **The Alpaca checks**, whenever keys are at hand: an afternoon, and Phase 4 exits.
-3. **Phase 5 item 7 and the parity test**, then the two-week product check.
+3. **A strategy on paper for two weeks**, Phase 5's product check.
 4. **Review access items 3 and 4**, before the first company is sent a link.

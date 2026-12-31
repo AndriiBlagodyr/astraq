@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MarketController } from './market.controller';
 import { MarketDataCoreModule } from './market-data-core.module';
-import { OnDemandCandlesService } from './on-demand-candles.service';
 
 /**
  * The api server's slice of market data: on-demand candle loading for the
@@ -18,7 +17,6 @@ import { OnDemandCandlesService } from './on-demand-candles.service';
 @Module({
   imports: [MarketDataCoreModule],
   controllers: [MarketController],
-  providers: [OnDemandCandlesService],
-  exports: [OnDemandCandlesService, MarketDataCoreModule],
+  exports: [MarketDataCoreModule],
 })
 export class MarketDataModule {}

@@ -4,22 +4,10 @@ import { useState, useTransition, type FormEvent } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
-import {
-  Autocomplete,
-  AutocompleteContent,
-  AutocompleteEmpty,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteList,
-  Button,
-  DateRangePicker,
-  FormField,
-  Input,
-} from "@astraq/ui";
+import { Button, DateRangePicker, FormField, Input } from "@astraq/ui";
 import { startBacktest } from "@/app/(app)/strategies/actions";
 import type { RunSettings } from "@/lib/backtest-view";
-import type { SymbolSummary } from "@/lib/market-data";
-import { useSymbolSuggestions } from "@/lib/use-symbol-suggestions";
+import { SymbolField } from "./SymbolField";
 
 /**
  * Runs a stored strategy over one symbol's history and opens the run. The
@@ -40,9 +28,6 @@ export function RunBacktestForm({
   const [settings, setSettings] = useState(initial);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const { latest: suggestions, failed: searchFailed } = useSymbolSuggestions(
-    settings.ticker
-  );
   const change = (part: Partial<RunSettings>) =>
     setSettings((current) => ({ ...current, ...part }));
 
@@ -74,44 +59,11 @@ export function RunBacktestForm({
   return (
     <form onSubmit={run} className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <FormField label="Symbol" description="One with stored daily bars.">
-          <Autocomplete
-            items={suggestions}
-            value={settings.ticker}
-            onValueChange={(ticker) => change({ ticker })}
-            itemToStringValue={(symbol: SymbolSummary) => symbol.ticker}
-            // The server already filtered, by name too.
-            mode="none"
-          >
-            <AutocompleteInput
-              placeholder="NVDA, Apple…"
-              autoComplete="off"
-              spellCheck={false}
-              required
-            />
-            <AutocompleteContent>
-              <AutocompleteEmpty>
-                {!settings.ticker.trim()
-                  ? "Type a ticker or company name."
-                  : searchFailed
-                    ? "Symbol search isn’t answering. An exact ticker still works."
-                    : "No loaded symbol matches."}
-              </AutocompleteEmpty>
-              <AutocompleteList>
-                {(symbol: SymbolSummary) => (
-                  <AutocompleteItem key={symbol.ticker} value={symbol}>
-                    <span className="font-semibold text-foreground">
-                      {symbol.ticker}
-                    </span>
-                    <span className="ml-2 truncate text-muted">
-                      {symbol.name}
-                    </span>
-                  </AutocompleteItem>
-                )}
-              </AutocompleteList>
-            </AutocompleteContent>
-          </Autocomplete>
-        </FormField>
+        <SymbolField
+          value={settings.ticker}
+          onChange={(ticker) => change({ ticker })}
+          description="One with stored daily bars."
+        />
         <DateRangePicker
           label="Dates"
           description="Indicators warm up inside the range."

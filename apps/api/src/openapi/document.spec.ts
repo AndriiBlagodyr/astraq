@@ -68,6 +68,8 @@ describe('buildOpenApiDocument', () => {
       '/api/symbols/{ticker}/returns',
       '/health/live',
       '/health/ready',
+      '/api/paper-runs',
+      '/api/paper-runs/{id}/stop',
       '/api/portfolios',
       '/api/portfolios/{id}',
       '/api/portfolios/{id}/activity',
@@ -76,13 +78,13 @@ describe('buildOpenApiDocument', () => {
       '/api/portfolios/{id}/orders',
       '/api/portfolios/{id}/orders/preview',
       '/api/portfolios/{id}/orders/{orderId}/cancel',
-      '/api/market/status',
-      '/api/market/data-quality',
       '/api/watchlists',
       '/api/watchlists/{id}',
       '/api/watchlists/{id}/items',
       '/api/watchlists/{id}/items/order',
       '/api/watchlists/{id}/items/{ticker}',
+      '/api/market/status',
+      '/api/market/data-quality',
     ]);
   });
 });

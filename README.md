@@ -214,6 +214,8 @@ curl localhost:4000/api/backtests/<run id> -H "Authorization: Bearer $TOKEN"   #
 
 A completed run has its `metrics` (CAGR, Sharpe, drawdown, and the rest) for the strategy and for buy-and-hold over the same bars, and both equity curves.
 
+To let a strategy trade a paper portfolio, start it from its page ("Trade it on paper"). It decides after each close, with both workers running and a market data provider set ([ADR 0016](docs/decisions/0016-paper-trading-a-strategy.md)).
+
 A run stays `queued` while either worker is down and finishes when both are back. How the engine keeps a backtest honest is in [ADR 0013](docs/decisions/0013-bias-guards-in-the-backtest-engine.md).
 
 The latest closes and the symbol search are cached in Redis under `cache:*`. Rows written around the api (psql, a seed script) don't invalidate it; `redis-cli --scan --pattern 'cache:*' | xargs redis-cli del` empties it.

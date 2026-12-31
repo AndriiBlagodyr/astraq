@@ -326,7 +326,7 @@ export interface paths {
         /** Replace a strategy’s name and document; runs keep the one they ran */
         put: operations["updateStrategy"];
         post?: never;
-        /** Delete a strategy; its backtest runs stay */
+        /** Delete a strategy; its runs stay. 409 while it is trading on paper */
         delete: operations["deleteStrategy"];
         options?: never;
         head?: never;
@@ -412,6 +412,41 @@ export interface paths {
         get: operations["getReadiness"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/paper-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Strategies trading on paper, and those stopped, each with its newest 10 decisions; of one strategy or portfolio when given */
+        get: operations["listPaperRuns"];
+        put?: never;
+        /** Trade a stored strategy on one symbol in a paper portfolio, from the next close on */
+        post: operations["startPaperRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/paper-runs/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop a strategy trading; its shares and any waiting order stay in the portfolio */
+        post: operations["stopPaperRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -568,40 +603,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/market/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Whether the US equity market is open, and the next session */
-        get: operations["getMarketStatus"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/market/data-quality": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** The latest data quality check of the stored daily bars */
-        get: operations["getDataQuality"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/watchlists": {
         parameters: {
             query?: never;
@@ -685,6 +686,40 @@ export interface paths {
         post?: never;
         /** Remove a symbol from a watchlist */
         delete: operations["removeWatchlistItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/market/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the US equity market is open, and the next session */
+        get: operations["getMarketStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/market/data-quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The latest data quality check of the stored daily bars */
+        get: operations["getDataQuality"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1288,6 +1323,77 @@ export interface components {
             /** @description The git commit the running build came from, or null outside a deploy. */
             version: string | null;
         };
+        PaperRun_Output: {
+            /** Format: uuid */
+            id: string;
+            strategyId: string | null;
+            strategyName: string;
+            strategyEdited: boolean;
+            /** Format: uuid */
+            portfolioId: string;
+            portfolioName: string;
+            ticker: string;
+            /** Format: date */
+            startedOn: string;
+            /** Format: date-time */
+            createdAt: string;
+            stoppedAt: string | null;
+            decisions: components["schemas"]["PaperDecision_Output"][];
+        };
+        PaperDecision_Output: {
+            /** Format: date */
+            session: string;
+            outcome: components["schemas"]["PaperDecisionOutcome_Output"];
+            reason: components["schemas"]["BacktestSignalReason_Output"] | null;
+            detail: string | null;
+            order: components["schemas"]["Order_Output"] | null;
+            /** Format: date-time */
+            decidedAt: string;
+        };
+        /** @enum {string} */
+        PaperDecisionOutcome_Output: "hold" | "ordered" | "refused" | "missed" | "failed";
+        Order_Output: {
+            /** Format: uuid */
+            id: string;
+            ticker: string;
+            side: components["schemas"]["OrderSide_Output"];
+            type: components["schemas"]["OrderType_Output"];
+            quantity: string;
+            amount: string | null;
+            limitPrice: string | null;
+            status: components["schemas"]["OrderStatus_Output"];
+            closeReason: components["schemas"]["OrderCloseReason_Output"] | null;
+            /** Format: date-time */
+            placedAt: string;
+            closedAt: string | null;
+            fill: components["schemas"]["OrderFill_Output"] | null;
+        };
+        /** @enum {string} */
+        OrderType_Output: "market" | "limit";
+        /** @enum {string} */
+        OrderStatus_Output: "open" | "filled" | "cancelled" | "rejected";
+        /** @enum {string} */
+        OrderCloseReason_Output: "user" | "split" | "insufficient_cash" | "insufficient_shares" | "too_small";
+        OrderFill_Output: {
+            rule: components["schemas"]["FillRule_Output"];
+            price: string;
+            notional: string;
+            commission: string;
+            /** Format: date */
+            sessionDate: string;
+            /** Format: date-time */
+            filledAt: string;
+        };
+        PaperRunList_Output: {
+            runs: components["schemas"]["PaperRun_Output"][];
+        };
+        CreatePaperRunBody: {
+            /** Format: uuid */
+            strategyId: string;
+            /** Format: uuid */
+            portfolioId: string;
+            ticker: string;
+        };
         PortfolioSummary_Output: {
             /** Format: uuid */
             id: string;
@@ -1396,38 +1502,6 @@ export interface components {
             type: "deposit" | "withdrawal";
             amount: string;
         };
-        Order_Output: {
-            /** Format: uuid */
-            id: string;
-            ticker: string;
-            side: components["schemas"]["OrderSide_Output"];
-            type: components["schemas"]["OrderType_Output"];
-            quantity: string;
-            amount: string | null;
-            limitPrice: string | null;
-            status: components["schemas"]["OrderStatus_Output"];
-            closeReason: components["schemas"]["OrderCloseReason_Output"] | null;
-            /** Format: date-time */
-            placedAt: string;
-            closedAt: string | null;
-            fill: components["schemas"]["OrderFill_Output"] | null;
-        };
-        /** @enum {string} */
-        OrderType_Output: "market" | "limit";
-        /** @enum {string} */
-        OrderStatus_Output: "open" | "filled" | "cancelled" | "rejected";
-        /** @enum {string} */
-        OrderCloseReason_Output: "user" | "split" | "insufficient_cash" | "insufficient_shares" | "too_small";
-        OrderFill_Output: {
-            rule: components["schemas"]["FillRule_Output"];
-            price: string;
-            notional: string;
-            commission: string;
-            /** Format: date */
-            sessionDate: string;
-            /** Format: date-time */
-            filledAt: string;
-        };
         OrderList_Output: {
             orders: components["schemas"]["Order_Output"][];
         };
@@ -1460,51 +1534,6 @@ export interface components {
                 code: components["schemas"]["OrderRefusalCode_Output"];
                 message: string;
             } | null;
-        };
-        MarketSession_Output: {
-            /** Format: date */
-            date: string;
-            /** Format: date-time */
-            opensAt: string;
-            /** Format: date-time */
-            closesAt: string;
-        };
-        MarketStatus_Output: {
-            /** Format: date-time */
-            asOf: string;
-            open: boolean;
-            session: components["schemas"]["MarketSession_Output"] | null;
-            nextSession: components["schemas"]["MarketSession_Output"];
-            /** @enum {string} */
-            calendar: "exchange" | "weekdays";
-        };
-        DataQualityRun_Output: {
-            /** Format: date */
-            session: string;
-            /** Format: date-time */
-            checkedAt: string;
-            symbols: number;
-            checks: components["schemas"]["DataQualityCheck_Output"][];
-        };
-        DataQualityCheck_Output: {
-            check: components["schemas"]["DataQualityCheckName_Output"];
-            /** @enum {string} */
-            status: "passed" | "failed" | "skipped";
-            count: number;
-            issues: components["schemas"]["DataQualityIssue_Output"][];
-        };
-        /** @enum {string} */
-        DataQualityCheckName_Output: "missing_sessions" | "duplicate_bars" | "ohlc_sanity" | "stale_symbols";
-        DataQualityIssue_Output: {
-            ticker: string;
-            session: string | null;
-            detail: string;
-        };
-        DataQualityReport_Output: {
-            run: components["schemas"]["DataQualityRun_Output"] | null;
-            /** Format: date */
-            expectedSession: string;
-            current: boolean;
         };
         WatchlistSummary_Output: {
             /** Format: uuid */
@@ -1560,6 +1589,51 @@ export interface components {
         };
         ReorderWatchlistBody: {
             tickers: string[];
+        };
+        MarketSession_Output: {
+            /** Format: date */
+            date: string;
+            /** Format: date-time */
+            opensAt: string;
+            /** Format: date-time */
+            closesAt: string;
+        };
+        MarketStatus_Output: {
+            /** Format: date-time */
+            asOf: string;
+            open: boolean;
+            session: components["schemas"]["MarketSession_Output"] | null;
+            nextSession: components["schemas"]["MarketSession_Output"];
+            /** @enum {string} */
+            calendar: "exchange" | "weekdays";
+        };
+        DataQualityRun_Output: {
+            /** Format: date */
+            session: string;
+            /** Format: date-time */
+            checkedAt: string;
+            symbols: number;
+            checks: components["schemas"]["DataQualityCheck_Output"][];
+        };
+        DataQualityCheck_Output: {
+            check: components["schemas"]["DataQualityCheckName_Output"];
+            /** @enum {string} */
+            status: "passed" | "failed" | "skipped";
+            count: number;
+            issues: components["schemas"]["DataQualityIssue_Output"][];
+        };
+        /** @enum {string} */
+        DataQualityCheckName_Output: "missing_sessions" | "duplicate_bars" | "ohlc_sanity" | "stale_symbols";
+        DataQualityIssue_Output: {
+            ticker: string;
+            session: string | null;
+            detail: string;
+        };
+        DataQualityReport_Output: {
+            run: components["schemas"]["DataQualityRun_Output"] | null;
+            /** Format: date */
+            expectedSession: string;
+            current: boolean;
         };
         /** @enum {string} */
         Adjustment: "raw" | "split" | "all";
@@ -2479,6 +2553,99 @@ export interface operations {
             };
         };
     };
+    listPaperRuns: {
+        parameters: {
+            query?: {
+                strategyId?: string;
+                portfolioId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperRunList_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    startPaperRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePaperRunBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperRun_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    stopPaperRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperRun_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
     listPortfolios: {
         parameters: {
             query?: never;
@@ -2795,62 +2962,6 @@ export interface operations {
             };
         };
     };
-    getMarketStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MarketStatus_Output"];
-                };
-            };
-            /** @description Any error, as an RFC 9457 problem detail */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem_Output"];
-                };
-            };
-        };
-    };
-    getDataQuality: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DataQualityReport_Output"];
-                };
-            };
-            /** @description Any error, as an RFC 9457 problem detail */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem_Output"];
-                };
-            };
-        };
-    };
     listWatchlists: {
         parameters: {
             query?: never;
@@ -3088,6 +3199,62 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getMarketStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketStatus_Output"];
+                };
+            };
+            /** @description Any error, as an RFC 9457 problem detail */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem_Output"];
+                };
+            };
+        };
+    };
+    getDataQuality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataQualityReport_Output"];
+                };
             };
             /** @description Any error, as an RFC 9457 problem detail */
             default: {

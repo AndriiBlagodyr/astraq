@@ -7,11 +7,19 @@
     },
     "result": {
       "$ref": "#/$defs/BacktestResult"
+    },
+    "signalJob": {
+      "$ref": "#/$defs/SignalJob"
+    },
+    "signalResult": {
+      "$ref": "#/$defs/SignalResult"
     }
   },
   "required": [
     "job",
-    "result"
+    "result",
+    "signalJob",
+    "signalResult"
   ],
   "additionalProperties": false,
   "id": "BacktestContract",
@@ -576,6 +584,132 @@
       ],
       "additionalProperties": false,
       "id": "BacktestEquityPoint"
+    },
+    "SignalJob": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "strategy": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "symbolId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9.-]{0,15}$"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "startedOn": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "session": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignalPosition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "runId",
+        "strategy",
+        "symbolId",
+        "ticker",
+        "from",
+        "startedOn",
+        "session",
+        "position"
+      ],
+      "additionalProperties": false,
+      "id": "SignalJob"
+    },
+    "SignalPosition": {
+      "type": "object",
+      "properties": {
+        "entryPrice": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$",
+          "description": "A price per share with 6 decimal places"
+        },
+        "entryDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "entryPrice",
+        "entryDate"
+      ],
+      "additionalProperties": false,
+      "id": "SignalPosition"
+    },
+    "SignalResult": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "A session date, YYYY-MM-DD"
+        },
+        "signal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrategySignal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "session",
+        "signal"
+      ],
+      "additionalProperties": false,
+      "id": "SignalResult"
+    },
+    "StrategySignal": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "$ref": "#/$defs/OrderSide"
+        },
+        "reason": {
+          "$ref": "#/$defs/BacktestSignalReason"
+        }
+      },
+      "required": [
+        "side",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "id": "StrategySignal"
     }
   }
 }

@@ -89,7 +89,10 @@ export class StrategiesService {
     );
   }
 
-  /** Deletes a strategy. Its runs stay, with the name and document they had. */
+  /**
+   * Deletes a strategy. Its runs stay, with the name and document they had.
+   * 409 while it trades on paper.
+   */
   delete(userId: string, id: string): Promise<void> {
     return this.strategies.delete(userId, id);
   }

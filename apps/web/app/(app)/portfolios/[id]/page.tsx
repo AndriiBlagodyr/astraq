@@ -3,9 +3,11 @@ import { Card, EmptyState, Stat } from "@astraq/ui";
 import { CashTransferForm } from "@/app/components/CashTransferForm";
 import { EquityChart } from "@/app/components/EquityChart";
 import { HoldingsTable } from "@/app/components/HoldingsTable";
+import { PaperRunsTable } from "@/app/components/PaperRunsTable";
 import { PortfolioHeader } from "@/app/components/PortfolioHeader";
 import { formatMoney, formatSignedMoney, signedPercent } from "@/lib/format";
 import { cashDirection as direction, cashSign } from "@/lib/money";
+import { listPaperRuns } from "@/lib/paper-runs";
 import {
   dayPnl,
   getEquityCurve,
@@ -35,12 +37,14 @@ const sessionDay = new Intl.DateTimeFormat("en-US", {
 // where that comes from, how that has moved day by day, and each position
 // at its latest close, with paper cash in and out. Reading the portfolio
 // settles it, so the figures already include every fill, split, and
-// dividend that has become due. Orders and Activity are the other two tabs.
+// dividend that has become due. Strategies that trade here are listed with
+// what they decided. Orders and Activity are the other two tabs.
 export default async function PortfolioPage({ params }: PortfolioPageProps) {
   const portfolio = await loadPortfolio(params);
   // After the portfolio, not beside it: both reads settle it under the same
   // lock, and the curve must end on the equity shown above it.
   const curve = (await getEquityCurve(portfolio.id)) ?? [];
+  const paperRuns = await listPaperRuns({ portfolioId: portfolio.id });
   const drawn = pricedPoints(curve);
   const day = dayPnl(curve);
   const made = totalReturn(portfolio);
@@ -164,6 +168,19 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           />
         )}
       </Card>
+
+      {paperRuns.length > 0 ? (
+        <Card className="grid gap-4 p-5 sm:p-7">
+          <h2 className="m-0 font-display text-xl font-bold tracking-tight text-foreground">
+            Strategies
+          </h2>
+          <PaperRunsTable
+            runs={paperRuns}
+            caption={`Strategies trading in ${portfolio.name}`}
+            show="strategy"
+          />
+        </Card>
+      ) : null}
     </main>
   );
 }
