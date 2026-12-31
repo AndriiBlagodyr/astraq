@@ -78,7 +78,8 @@ export interface OrderScope {
   symbolId?: number;
 }
 
-const orderColumns = {
+/** What `toOrderRow` reads; for a query that reaches orders from another table. */
+export const orderColumns = {
   id: true,
   symbolId: true,
   side: true,
@@ -105,7 +106,7 @@ const orderColumns = {
 
 type StoredOrder = Prisma.OrderGetPayload<{ select: typeof orderColumns }>;
 
-function toRow({ symbol, fill, ...order }: StoredOrder): OrderRow {
+export function toOrderRow({ symbol, fill, ...order }: StoredOrder): OrderRow {
   return {
     ...order,
     ticker: symbol.ticker,
@@ -205,7 +206,7 @@ export class OrdersRepository {
       select: orderColumns,
       orderBy: [{ placedAt: 'desc' }, { id: 'desc' }],
     });
-    return orders.map(toRow);
+    return orders.map(toOrderRow);
   }
 
   /** One of the portfolio's orders, or null. */
@@ -214,7 +215,19 @@ export class OrdersRepository {
       where: { id, portfolioId },
       select: orderColumns,
     });
-    return order && toRow(order);
+    return order && toOrderRow(order);
+  }
+
+  /** The id of the order placed in the portfolio with this key, or null. */
+  async findIdByKey(
+    portfolioId: string,
+    idempotencyKey: string,
+  ): Promise<string | null> {
+    const order = await this.prisma.order.findUnique({
+      where: { portfolioId_idempotencyKey: { portfolioId, idempotencyKey } },
+      select: { id: true },
+    });
+    return order?.id ?? null;
   }
 
   /** Everything `decide` reads, loaded inside the locked transaction. */
@@ -240,7 +253,7 @@ export class OrdersRepository {
       select: orderColumns,
       orderBy: { placedAt: 'asc' },
     });
-    const orders: OpenOrder[] = open.map(toRow);
+    const orders: OpenOrder[] = open.map(toOrderRow);
 
     // Each open order's symbol from the first session it may fill in.
     const barsFrom = new Map<number, string>();
@@ -280,7 +293,7 @@ export class OrdersRepository {
         : await this.loadActions(tx, [...symbolIds], since);
 
     return {
-      existing: existing && toRow(existing),
+      existing: existing && toOrderRow(existing),
       lastBars,
       maxOrderNotional,
       book: { history, orders, costs, bars, actions },

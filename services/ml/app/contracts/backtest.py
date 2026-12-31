@@ -243,6 +243,27 @@ class BacktestEquityPoint(BaseModel):
     ]
 
 
+class SignalPosition(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    entryPrice: Annotated[
+        str,
+        Field(description="A price per share with 6 decimal places", pattern="^[0-9]+\\.[0-9]{6}$"),
+    ]
+    entryDate: Annotated[
+        str, Field(description="A session date, YYYY-MM-DD", pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    ]
+
+
+class StrategySignal(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    side: OrderSide
+    reason: BacktestSignalReason
+
+
 class BacktestJob(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -305,6 +326,43 @@ class BacktestFill(BaseModel):
     ]
 
 
+class SignalJob(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    runId: Annotated[
+        str, Field(pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+    ]
+    strategy: dict[str, Any]
+    symbolId: Annotated[int, Field(ge=1, le=9007199254740991)]
+    ticker: Annotated[str, Field(pattern="^[A-Z][A-Z0-9.-]{0,15}$")]
+    from_: Annotated[
+        str,
+        Field(
+            alias="from",
+            description="A session date, YYYY-MM-DD",
+            pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+        ),
+    ]
+    startedOn: Annotated[
+        str, Field(description="A session date, YYYY-MM-DD", pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    ]
+    session: Annotated[
+        str, Field(description="A session date, YYYY-MM-DD", pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    ]
+    position: SignalPosition | None
+
+
+class SignalResult(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    session: Annotated[
+        str, Field(description="A session date, YYYY-MM-DD", pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    ]
+    signal: StrategySignal | None
+
+
 class BacktestOrder(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -353,3 +411,5 @@ class BacktestContract(BaseModel):
     )
     job: BacktestJob
     result: BacktestResult
+    signalJob: SignalJob
+    signalResult: SignalResult

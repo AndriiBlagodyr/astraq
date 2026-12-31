@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date
 from decimal import Decimal
 from typing import Annotated, Protocol
 
@@ -186,12 +185,10 @@ def parse_strategy(document: object) -> StrategyDefinition:
 class Position:
     """What the portfolio holds, as the strategy sees it."""
 
-    quantity: Decimal
     # Per share, as filled (with slippage, without commission), in the
     # adjusted prices the strategy reads: comparable with any later close
     # across a split or a dividend (ADR 0013).
     entry_price: Decimal
-    entry_date: date
 
 
 class Strategy:

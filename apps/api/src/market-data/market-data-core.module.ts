@@ -5,6 +5,7 @@ import { MarketDataCacheModule } from './cache/market-data-cache.module';
 import { IngestionService } from './ingestion.service';
 import { MarketCalendarService } from './market-calendar.service';
 import { MarketDataRepository } from './market-data.repository';
+import { OnDemandCandlesService } from './on-demand-candles.service';
 import { ProviderModule } from './provider/provider.module';
 import { DataQualityRepository } from './quality/data-quality.repository';
 import { DataQualityService } from './quality/data-quality.service';
@@ -12,7 +13,8 @@ import { SymbolUniverseService } from './universe/universe.service';
 
 /**
  * Market data without an HTTP surface: the provider, the one write path
- * (`IngestionService`), the exchange calendar, and the data quality checks,
+ * (`IngestionService`), the on-demand load in front of it, the exchange
+ * calendar, and the data quality checks,
  * wired once for everything that runs them. The api server adds its
  * controller on top (`MarketDataModule`); the CLIs (bootstrap, symbols:sync,
  * calendar:sync, jobs) and the worker use it as it is or through
@@ -33,6 +35,7 @@ import { SymbolUniverseService } from './universe/universe.service';
     IngestionService,
     SymbolUniverseService,
     MarketCalendarService,
+    OnDemandCandlesService,
     DataQualityRepository,
     DataQualityService,
   ],
@@ -40,6 +43,7 @@ import { SymbolUniverseService } from './universe/universe.service';
     MarketDataRepository,
     IngestionService,
     MarketCalendarService,
+    OnDemandCandlesService,
     DataQualityService,
     ProviderModule,
     RawArchiveModule,

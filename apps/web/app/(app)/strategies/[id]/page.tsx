@@ -5,10 +5,14 @@ import { StrategyIdParamSchema } from "@astraq/shared";
 import { Card, EmptyState, buttonVariants } from "@astraq/ui";
 import { BacktestRunsTable } from "@/app/components/BacktestRunsTable";
 import { DeleteStrategyButton } from "@/app/components/DeleteStrategyButton";
+import { PaperRunsTable } from "@/app/components/PaperRunsTable";
 import { RunBacktestForm } from "@/app/components/RunBacktestForm";
 import { StrategyRules } from "@/app/components/StrategyRules";
+import { TradeOnPaperForm } from "@/app/components/TradeOnPaperForm";
 import { LISTED_RUNS, runSettings } from "@/lib/backtest-view";
 import { getStrategy, listBacktests } from "@/lib/backtests";
+import { listPaperRuns } from "@/lib/paper-runs";
+import { listPortfolios } from "@/lib/portfolios";
 import { marketDate, type SearchParams } from "@/lib/stock-chart";
 
 type StrategyPageProps = {
@@ -30,13 +34,18 @@ export async function generateMetadata({
 }
 
 // One strategy (docs/ui-plan.md § Strategies): its rules in words, the form
-// that backtests it, and its runs. The form's settings can come in the URL.
+// that backtests it, its runs, and where it trades on paper. The backtest
+// form's settings can come in the URL.
 export default async function StrategyPage({
   params,
   searchParams,
 }: StrategyPageProps) {
   const [strategy, query] = await Promise.all([load(params), searchParams]);
-  const runs = await listBacktests(strategy.id);
+  const [runs, paperRuns, portfolios] = await Promise.all([
+    listBacktests(strategy.id),
+    listPaperRuns({ strategyId: strategy.id }),
+    listPortfolios(),
+  ]);
   const today = marketDate();
   const settings = runSettings(query, today);
 
@@ -109,6 +118,43 @@ export default async function StrategyPage({
           />
         </Card>
       )}
+
+      <Card id="paper" className="grid gap-5 p-7">
+        <div className="grid gap-2">
+          <h2 className="m-0 font-display text-xl font-bold tracking-tight text-foreground">
+            Trade it on paper
+          </h2>
+          <p className="m-0 max-w-2xl text-sm leading-6 text-secondary">
+            After each close the rules are read again, and what they ask for is
+            ordered in the portfolio for the next open, with its costs and
+            limits. The rules are the ones the strategy has when you start it.
+          </p>
+        </div>
+        {portfolios.length > 0 ? (
+          <TradeOnPaperForm
+            strategyId={strategy.id}
+            portfolios={portfolios.map(({ id, name }) => ({ id, name }))}
+            initialTicker={runs[0]?.ticker ?? ""}
+          />
+        ) : (
+          <EmptyState
+            title="No paper portfolio yet"
+            description="A strategy trades with a portfolio's cash. Make one, then come back here."
+            action={
+              <Link href="/portfolios" className={buttonVariants()}>
+                New portfolio
+              </Link>
+            }
+          />
+        )}
+        {paperRuns.length > 0 ? (
+          <PaperRunsTable
+            runs={paperRuns}
+            caption={`Where ${strategy.name} trades on paper`}
+            show="portfolio"
+          />
+        ) : null}
+      </Card>
     </main>
   );
 }

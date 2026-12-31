@@ -258,14 +258,73 @@ export const BacktestResultSchema = z
   .meta({ id: "BacktestResult" });
 export type BacktestResult = z.infer<typeof BacktestResultSchema>;
 
+// --- The signal job: one session of a strategy trading on paper ---------------
+
 /**
- * Both ends of the job in one document, so one JSON Schema file (and one
- * generated Python module) carries them. Nothing sends this shape.
+ * The payload of a `strategy-signal` job (ROADMAP Phase 5 item 7, ADR
+ * 0016): what does this strategy want at the close of `session`? The same
+ * Python engine that backtests a strategy answers it, so the two can't
+ * read a rule differently.
+ */
+export const SignalJobSchema = z
+  .strictObject({
+    /** The `paper_runs` row this job is for. */
+    runId: BacktestJobSchema.shape.runId,
+    strategy: BacktestJobSchema.shape.strategy,
+    symbolId: BacktestJobSchema.shape.symbolId,
+    ticker: BacktestJobSchema.shape.ticker,
+    /** The first bar date to read: far enough back to warm the indicators up. */
+    from: dateString,
+    /**
+     * The first session the paper run decides on. A price level in a rule
+     * is in the shares that traded then (ADR 0013's anchor).
+     */
+    startedOn: dateString,
+    /** The session whose close is decided on; its bar must be stored. */
+    session: dateString,
+    /** What the run bought and still holds; null while flat. */
+    position: z
+      .strictObject({
+        /** Per share, raw, as it filled. */
+        entryPrice: priceString,
+        /** The session it filled in. */
+        entryDate: dateString,
+      })
+      .meta({ id: "SignalPosition" })
+      .nullable(),
+  })
+  .meta({ id: "SignalJob" });
+export type SignalJob = z.infer<typeof SignalJobSchema>;
+
+/** What the strategy wants done at the next open, and which rule said so. */
+export const StrategySignalSchema = z
+  .strictObject({
+    side: OrderSideSchema,
+    reason: BacktestSignalReasonSchema,
+  })
+  .meta({ id: "StrategySignal" });
+export type StrategySignal = z.infer<typeof StrategySignalSchema>;
+
+/** What a `strategy-signal` job returns; a null signal is "do nothing". */
+export const SignalResultSchema = z
+  .strictObject({
+    session: dateString,
+    signal: StrategySignalSchema.nullable(),
+  })
+  .meta({ id: "SignalResult" });
+export type SignalResult = z.infer<typeof SignalResultSchema>;
+
+/**
+ * Both ends of the two jobs Python works, in one document, so one JSON
+ * Schema file (and one generated Python module) carries them. Nothing
+ * sends this shape.
  */
 export const BacktestContractSchema = z
   .strictObject({
     job: BacktestJobSchema,
     result: BacktestResultSchema,
+    signalJob: SignalJobSchema,
+    signalResult: SignalResultSchema,
   })
   .meta({ id: "BacktestContract" });
 

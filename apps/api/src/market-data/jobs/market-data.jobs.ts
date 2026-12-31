@@ -27,6 +27,8 @@ const range = z.object({
  *   replaced with what the provider reports now.
  * - `session-close`: a trading day has closed. Schedules the next one's
  *   and enqueues the day's refreshes (`session-scheduler.ts`).
+ * - `paper-session`: asks every strategy trading on paper what it wants at
+ *   the close of `session` (`paper-runs/paper-trading.service.ts`).
  * - `data-quality-check`: checks the stored bars once the refreshes of
  *   `session` are over (`quality/data-quality.service.ts`).
  */
@@ -36,6 +38,7 @@ export const JOB_SCHEMAS = {
   'eod-refresh': range,
   'corporate-actions-refresh': range,
   'session-close': session,
+  'paper-session': session,
   'data-quality-check': session,
 } as const;
 

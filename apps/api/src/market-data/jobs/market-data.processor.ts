@@ -3,6 +3,7 @@ import { UnrecoverableError } from 'bullmq';
 import { fullHistory } from '../history';
 import { IngestionService } from '../ingestion.service';
 import { MarketDataRepository } from '../market-data.repository';
+import { PaperTradingService } from '../../paper-runs/paper-trading.service';
 import { ProviderError } from '../provider/market-data-provider';
 import { DataQualityService } from '../quality/data-quality.service';
 import { JOB_SCHEMAS, type JobData, type JobName } from './market-data.jobs';
@@ -14,7 +15,7 @@ export type JobResult = Record<string, number | string>;
 /**
  * Runs one market data job: parses its payload and calls what does the
  * work. The three loading jobs touch no Redis, so their work can be tested,
- * and run, without a queue; `session-close` is the one that enqueues.
+ * and run, without a queue; `session-close` and `paper-session` enqueue.
  *
  * Every job may run more than once (a retry, a worker that died after
  * writing but before reporting), and each is safe to: ingestion upserts
@@ -28,6 +29,7 @@ export class MarketDataProcessor {
     private readonly repository: MarketDataRepository,
     private readonly scheduler: SessionScheduler,
     private readonly quality: DataQualityService,
+    private readonly paper: PaperTradingService,
   ) {}
 
   async process(name: string, payload: unknown): Promise<JobResult> {
@@ -61,6 +63,8 @@ export class MarketDataProcessor {
       }
       case 'session-close':
         return this.scheduler.close(read(job, payload).session);
+      case 'paper-session':
+        return this.paper.ask(read(job, payload).session);
       case 'data-quality-check':
         return this.quality.run(read(job, payload).session);
     }

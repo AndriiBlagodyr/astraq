@@ -4,6 +4,7 @@ export * from "./auth";
 export * from "./backtests";
 export * from "./health";
 export * from "./market-data";
+export * from "./paper-runs";
 export * from "./portfolios";
 export * from "./problem";
 export * from "./strategies";

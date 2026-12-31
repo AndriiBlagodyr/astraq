@@ -83,7 +83,8 @@ export class StrategiesController {
   @HttpCode(204)
   @ApiOperation({
     operationId: 'deleteStrategy',
-    summary: 'Delete a strategy; its backtest runs stay',
+    summary:
+      'Delete a strategy; its runs stay. 409 while it is trading on paper',
   })
   delete(@Req() req: AuthenticatedRequest, @Param() { id }: StrategyIdParamDto) {
     return this.strategies.delete(req.user.sub, id);

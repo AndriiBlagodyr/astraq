@@ -1,6 +1,6 @@
 import type { QueueJob, QueueStatus } from '@astraq/shared';
 import type { OnModuleDestroy } from '@nestjs/common';
-import { FlowProducer, type Job, Queue } from 'bullmq';
+import { type FlowJob, FlowProducer, type Job, Queue } from 'bullmq';
 import Redis from 'ioredis';
 import { env } from '../../common/env';
 import { errorMessage } from '../../common/error-message';
@@ -10,6 +10,9 @@ import {
   type JobName,
   MARKET_DATA_QUEUE,
 } from './market-data.jobs';
+
+/** One job of a flow (`addThen`). */
+type FlowStep = { name: JobName; data: JobData };
 
 /** What is kept of a job that was given up on. */
 export type DeadLetter = {
@@ -92,30 +95,31 @@ export class MarketDataQueue implements OnModuleDestroy {
   }
 
   /**
-   * Enqueues `steps` and one job that runs after all of them are over: a
-   * BullMQ flow, where the last job is the parent and waits for its
-   * children. "Over" includes given up on: a step that fails for good is
-   * dead-lettered like any job and stops counting, instead of leaving the
-   * parent waiting forever (`ignoreDependencyOnFailure`). With no steps the
-   * last job runs at once. All of it is added in one Redis transaction.
+   * Enqueues `steps` and the jobs that run after all of them are over, one
+   * after another in the order given: a BullMQ flow, where each later job
+   * is the parent of the one before it and waits for it. "Over" includes
+   * given up on: a job that fails for good is dead-lettered like any other
+   * and stops counting, instead of leaving its parent waiting forever
+   * (`ignoreDependencyOnFailure`). With no steps the first of `then` runs
+   * at once. All of it is added in one Redis transaction.
    */
-  async addThen<Last extends JobName>(
-    steps: Array<{ name: JobName; data: JobData }>,
-    last: { name: Last; data: JobData<Last> },
+  async addThen(
+    steps: FlowStep[],
+    ...then: [FlowStep, ...FlowStep[]]
   ): Promise<number> {
-    await this.flows.add({
-      name: last.name,
+    const node = ({ name, data }: FlowStep, children: FlowJob[]): FlowJob => ({
+      name,
       queueName: this.name,
-      data: last.data,
-      opts: JOB_OPTIONS,
-      children: steps.map((step) => ({
-        name: step.name,
-        queueName: this.name,
-        data: step.data,
-        opts: { ...JOB_OPTIONS, ignoreDependencyOnFailure: true },
-      })),
+      data,
+      opts: { ...JOB_OPTIONS, ignoreDependencyOnFailure: true },
+      children,
     });
-    return steps.length + 1;
+    let waited = steps.map((step) => node(step, []));
+    for (const step of then) waited = [node(step, waited)];
+    const [last] = waited;
+    // Nothing waits for the last job, and only a child may have the option.
+    await this.flows.add({ ...last!, opts: JOB_OPTIONS });
+    return steps.length + then.length;
   }
 
   /**

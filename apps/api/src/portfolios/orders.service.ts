@@ -31,7 +31,7 @@ import { type OrderRow, OrdersRepository } from './orders.repository';
 const sameNumber = (a: string | null, b: string | null) =>
   a === null || b === null ? a === b : compare(decimal(a), decimal(b)) === 0;
 
-function toOrder(row: OrderRow): Order {
+export function toOrder(row: OrderRow): Order {
   return {
     id: row.id,
     ticker: row.ticker,
@@ -57,11 +57,11 @@ function toOrder(row: OrderRow): Order {
  * `trading/settlement.ts` and `trading/risk.ts`; this turns requests into
  * them and their outcomes into responses.
  *
- * Nothing runs on a schedule yet, so a portfolio is settled whenever it is
- * read or written: resting orders meet the bars that have arrived since,
- * and splits and dividends are booked. Settling is deterministic and
- * repeatable, so when it happens doesn't change the result. The end-of-day
- * job (Phase 4) will call `settle` after it stores the day's bars.
+ * A portfolio is settled whenever it is read or written, and after each
+ * close when a strategy trades in it (`paper-runs/paper-trading.service.ts`):
+ * resting orders meet the bars that have arrived since, and splits and
+ * dividends are booked. Settling is deterministic and repeatable, so when
+ * it happens doesn't change the result.
  */
 @Injectable()
 export class OrdersService {

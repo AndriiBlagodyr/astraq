@@ -119,11 +119,11 @@ describe('MarketDataWorker (Redis)', () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 
-  it('runs the last job of a flow after its steps, a dead-lettered one included', async () => {
+  it('runs the last jobs of a flow after its steps and in order, dead-lettered ones included', async () => {
     const order: string[] = [];
     const run = vi.fn<Process>(async (name) => {
       order.push(name);
-      if (name === 'corporate-actions-refresh') {
+      if (name === 'corporate-actions-refresh' || name === 'paper-session') {
         throw new ProviderError('alpaca', 'rejected', 'alpaca says 403');
       }
       return {};
@@ -136,14 +136,16 @@ describe('MarketDataWorker (Redis)', () => {
           { name: 'eod-refresh', data: payload },
           { name: 'corporate-actions-refresh', data: payload },
         ],
+        { name: 'paper-session', data: { session: '2026-11-20' } },
         { name: 'data-quality-check', data: { session: '2026-11-20' } },
       ),
-    ).toBe(3);
+    ).toBe(4);
 
     await until(async () => (await queue.counts()).completed === 2);
-    expect(order).toHaveLength(3);
-    expect(order.at(-1)).toBe('data-quality-check');
-    expect(await queue.counts()).toMatchObject({ failed: 1, dead: 1 });
+    expect(order).toHaveLength(4);
+    // One after the other, and a step given up on holds neither back.
+    expect(order.slice(2)).toEqual(['paper-session', 'data-quality-check']);
+    expect(await queue.counts()).toMatchObject({ failed: 2, dead: 2 });
   });
 
   it('shows what runs next and when, and what was given up on', async () => {

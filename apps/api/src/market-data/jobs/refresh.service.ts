@@ -55,8 +55,9 @@ export class RefreshService {
 
   /**
    * Everything a closed session needs, as one flow: the bars and the
-   * corporate actions of the tracked symbols up to `session`, and a data
-   * quality check that runs once those are over. Returns how many jobs.
+   * corporate actions of the tracked symbols up to `session`; once those
+   * are over, the strategies trading on paper, which have until the next
+   * open; and a data quality check last. Returns how many jobs.
    */
   async enqueueSessionRefresh(session: string): Promise<number> {
     const tracked = await this.repository.findTrackedSymbols();
@@ -64,6 +65,7 @@ export class RefreshService {
       this.plan(name, session, tracked).map((data) => ({ name, data }));
     return this.queue.addThen(
       [...batches('eod-refresh'), ...batches('corporate-actions-refresh')],
+      { name: 'paper-session', data: { session } },
       { name: 'data-quality-check', data: { session } },
     );
   }
