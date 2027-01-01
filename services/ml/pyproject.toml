@@ -29,6 +29,10 @@ build-backend = "setuptools.build_meta"
 testpaths = ["tests"]
 # So a test can import the helpers in tests/ (`from tests.fixtures import ...`).
 pythonpath = ["."]
+# Tests that need the api's migrated database are asked for by name:
+# `uv run pytest -m integration` (`pnpm test:integration:ml` at the root).
+addopts = "--strict-markers -m 'not integration'"
+markers = ["integration: needs Postgres with the api's migrations applied"]
 
 [tool.ruff]
 target-version = "py312"

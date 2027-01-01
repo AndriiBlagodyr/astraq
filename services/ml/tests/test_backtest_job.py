@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -11,6 +12,7 @@ from app.backtest.job import JobError, run_job
 from app.contracts.backtest import BacktestResult
 from app.market_data import History
 from tests.fixtures import strategy
+from tests.stored_run import GOLDEN, history, produce
 from tests.test_backtest_engine import _wave
 
 # The job's two ends (ROADMAP Phase 5 item 4): a payload as the api
@@ -96,3 +98,16 @@ def test_a_loader_that_fails_is_left_to_the_retry() -> None:
 
     with pytest.raises(ConnectionError):
         run_job(_payload(), away)
+
+
+def test_a_job_gives_its_golden_file() -> None:
+    """The whole document: metrics, benchmark, splits, and dividends too.
+    `UPDATE_GOLDEN=1 uv run pytest` rewrites it; `test_stored_bars.py` then
+    has to get the same bytes from Postgres."""
+    produced = produce(lambda _symbol, _start, _end: history())
+    if os.environ.get("UPDATE_GOLDEN"):
+        GOLDEN.write_bytes(produced.encode())
+    assert produced.encode() == GOLDEN.read_bytes()
+    # What the run is there to exercise, so a rewrite can't quietly lose it.
+    assert '"rejection": "split"' in produced
+    assert '"cagr": null' not in produced
