@@ -1,0 +1,2709 @@
+{
+ "bars": 300,
+ "firstBar": "2024-08-01",
+ "lastBar": "2025-09-24",
+ "finalEquity": "32839.63",
+ "metrics": {
+  "strategy": {
+   "totalReturn": "0.313585",
+   "cagr": "0.268418",
+   "volatility": "0.060045",
+   "sharpe": "3.847370",
+   "sortino": "7.344384",
+   "maxDrawdown": "0.037635",
+   "maxDrawdownDays": 47,
+   "closedTrades": 6,
+   "winRate": "1.000000",
+   "exposure": "0.416667",
+   "turnover": "4.798794"
+  },
+  "benchmark": {
+   "totalReturn": "0.053460",
+   "cagr": "0.046445",
+   "volatility": "0.114091",
+   "sharpe": "0.439780",
+   "sortino": "0.736569",
+   "maxDrawdown": "0.106180",
+   "maxDrawdownDays": 54,
+   "closedTrades": 0,
+   "winRate": null,
+   "exposure": "1.000000",
+   "turnover": "0.396725"
+  }
+ },
+ "orders": [
+  {
+   "id": 1,
+   "placedOn": "2024-09-06",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "240.264483",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2024-09-09",
+   "fill": {
+    "rule": "market_open",
+    "price": "98.879415",
+    "notional": "23757.21",
+    "commission": "2.20"
+   }
+  },
+  {
+   "id": 2,
+   "placedOn": "2024-10-07",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "240.264483",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2024-10-08",
+   "fill": {
+    "rule": "market_open",
+    "price": "103.288330",
+    "notional": "24816.52",
+    "commission": "2.20"
+   }
+  },
+  {
+   "id": 3,
+   "placedOn": "2024-11-01",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "247.918529",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2024-11-04",
+   "fill": {
+    "rule": "market_open",
+    "price": "99.929940",
+    "notional": "24774.48",
+    "commission": "2.24"
+   }
+  },
+  {
+   "id": 4,
+   "placedOn": "2024-12-02",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "991.674116",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2024-12-03",
+   "fill": {
+    "rule": "market_open",
+    "price": "26.084451",
+    "notional": "25867.27",
+    "commission": "5.96"
+   }
+  },
+  {
+   "id": 5,
+   "placedOn": "2024-12-27",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "1030.469067",
+   "status": "cancelled",
+   "rejection": "split",
+   "filledOn": null,
+   "fill": null
+  },
+  {
+   "id": 6,
+   "placedOn": "2025-02-21",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "507.579055",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-02-24",
+   "fill": {
+    "rule": "market_open",
+    "price": "51.125550",
+    "notional": "25950.26",
+    "commission": "3.54"
+   }
+  },
+  {
+   "id": 7,
+   "placedOn": "2025-03-24",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "507.579055",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-03-25",
+   "fill": {
+    "rule": "market_open",
+    "price": "53.483245",
+    "notional": "27146.97",
+    "commission": "3.54"
+   }
+  },
+  {
+   "id": 8,
+   "placedOn": "2025-04-18",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "528.318854",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-04-21",
+   "fill": {
+    "rule": "market_open",
+    "price": "51.650813",
+    "notional": "27288.10",
+    "commission": "3.64"
+   }
+  },
+  {
+   "id": 9,
+   "placedOn": "2025-05-19",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "528.318854",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-05-20",
+   "fill": {
+    "rule": "market_open",
+    "price": "54.272850",
+    "notional": "28673.37",
+    "commission": "3.64"
+   }
+  },
+  {
+   "id": 10,
+   "placedOn": "2025-06-13",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "545.624711",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-06-16",
+   "fill": {
+    "rule": "market_open",
+    "price": "52.441208",
+    "notional": "28613.22",
+    "commission": "3.73"
+   }
+  },
+  {
+   "id": 11,
+   "placedOn": "2025-07-14",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "545.624711",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-07-15",
+   "fill": {
+    "rule": "market_open",
+    "price": "54.642665",
+    "notional": "29814.39",
+    "commission": "3.73"
+   }
+  },
+  {
+   "id": 12,
+   "placedOn": "2025-08-08",
+   "side": "buy",
+   "reason": "entry",
+   "quantity": "561.945681",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-08-11",
+   "fill": {
+    "rule": "market_open",
+    "price": "52.966470",
+    "notional": "29764.28",
+    "commission": "3.81"
+   }
+  },
+  {
+   "id": 13,
+   "placedOn": "2025-09-05",
+   "side": "sell",
+   "reason": "exit",
+   "quantity": "561.945681",
+   "status": "filled",
+   "rejection": null,
+   "filledOn": "2025-09-08",
+   "fill": {
+    "rule": "market_open",
+    "price": "55.707132",
+    "notional": "31304.38",
+    "commission": "3.81"
+   }
+  }
+ ],
+ "trades": [
+  {
+   "quantity": "240.264483",
+   "entryDate": "2024-09-09",
+   "entryPrice": "98.879415",
+   "cost": "23759.41",
+   "dividends": "0.00",
+   "exitDate": "2024-10-08",
+   "exitPrice": "103.288330",
+   "exitReason": "exit",
+   "pnl": "1054.91"
+  },
+  {
+   "quantity": "247.918529",
+   "entryDate": "2024-11-04",
+   "entryPrice": "99.929940",
+   "cost": "24776.72",
+   "dividends": "203.29",
+   "exitDate": "2024-12-03",
+   "exitPrice": "26.084451",
+   "exitReason": "exit",
+   "pnl": "1287.88"
+  },
+  {
+   "quantity": "507.579055",
+   "entryDate": "2025-02-24",
+   "entryPrice": "51.125550",
+   "cost": "25953.80",
+   "dividends": "203.03",
+   "exitDate": "2025-03-25",
+   "exitPrice": "53.483245",
+   "exitReason": "exit",
+   "pnl": "1392.66"
+  },
+  {
+   "quantity": "528.318854",
+   "entryDate": "2025-04-21",
+   "entryPrice": "51.650813",
+   "cost": "27291.74",
+   "dividends": "0.00",
+   "exitDate": "2025-05-20",
+   "exitPrice": "54.272850",
+   "exitReason": "exit",
+   "pnl": "1377.99"
+  },
+  {
+   "quantity": "545.624711",
+   "entryDate": "2025-06-16",
+   "entryPrice": "52.441208",
+   "cost": "28616.95",
+   "dividends": "0.00",
+   "exitDate": "2025-07-15",
+   "exitPrice": "54.642665",
+   "exitReason": "exit",
+   "pnl": "1193.71"
+  },
+  {
+   "quantity": "561.945681",
+   "entryDate": "2025-08-11",
+   "entryPrice": "52.966470",
+   "cost": "29768.09",
+   "dividends": "0.00",
+   "exitDate": "2025-09-08",
+   "exitPrice": "55.707132",
+   "exitReason": "exit",
+   "pnl": "1532.48"
+  }
+ ],
+ "equityCurve": [
+  {
+   "date": "2024-08-01",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "26524.16"
+  },
+  {
+   "date": "2024-08-02",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "26436.58"
+  },
+  {
+   "date": "2024-08-05",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "26349.00"
+  },
+  {
+   "date": "2024-08-06",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "26128.80"
+  },
+  {
+   "date": "2024-08-07",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "26041.22"
+  },
+  {
+   "date": "2024-08-08",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25821.02"
+  },
+  {
+   "date": "2024-08-09",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25733.44"
+  },
+  {
+   "date": "2024-08-12",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25645.86"
+  },
+  {
+   "date": "2024-08-13",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25425.66"
+  },
+  {
+   "date": "2024-08-14",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25338.08"
+  },
+  {
+   "date": "2024-08-15",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25117.88"
+  },
+  {
+   "date": "2024-08-16",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "25030.30"
+  },
+  {
+   "date": "2024-08-19",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24942.72"
+  },
+  {
+   "date": "2024-08-20",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24722.52"
+  },
+  {
+   "date": "2024-08-21",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24634.94"
+  },
+  {
+   "date": "2024-08-22",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24414.74"
+  },
+  {
+   "date": "2024-08-23",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24327.16"
+  },
+  {
+   "date": "2024-08-26",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24106.96"
+  },
+  {
+   "date": "2024-08-27",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24019.38"
+  },
+  {
+   "date": "2024-08-28",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "23931.80"
+  },
+  {
+   "date": "2024-08-29",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "23711.60"
+  },
+  {
+   "date": "2024-08-30",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "23924.29"
+  },
+  {
+   "date": "2024-09-02",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24004.36"
+  },
+  {
+   "date": "2024-09-03",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24217.06"
+  },
+  {
+   "date": "2024-09-04",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24429.75"
+  },
+  {
+   "date": "2024-09-05",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24509.82"
+  },
+  {
+   "date": "2024-09-06",
+   "cash": "25000.00",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "25000.00",
+   "benchmarkEquity": "24722.52"
+  },
+  {
+   "date": "2024-09-09",
+   "cash": "1240.59",
+   "positionValue": "23815.02",
+   "dividendsReceivable": "0.00",
+   "equity": "25055.61",
+   "benchmarkEquity": "24802.59"
+  },
+  {
+   "date": "2024-09-10",
+   "cash": "1240.59",
+   "positionValue": "24019.24",
+   "dividendsReceivable": "0.00",
+   "equity": "25259.83",
+   "benchmarkEquity": "25015.28"
+  },
+  {
+   "date": "2024-09-11",
+   "cash": "1240.59",
+   "positionValue": "24096.13",
+   "dividendsReceivable": "0.00",
+   "equity": "25336.72",
+   "benchmarkEquity": "25095.36"
+  },
+  {
+   "date": "2024-09-12",
+   "cash": "1240.59",
+   "positionValue": "24300.35",
+   "dividendsReceivable": "0.00",
+   "equity": "25540.94",
+   "benchmarkEquity": "25308.05"
+  },
+  {
+   "date": "2024-09-13",
+   "cash": "1240.59",
+   "positionValue": "24504.57",
+   "dividendsReceivable": "0.00",
+   "equity": "25745.16",
+   "benchmarkEquity": "25520.74"
+  },
+  {
+   "date": "2024-09-16",
+   "cash": "1240.59",
+   "positionValue": "24581.46",
+   "dividendsReceivable": "0.00",
+   "equity": "25822.05",
+   "benchmarkEquity": "25600.82"
+  },
+  {
+   "date": "2024-09-17",
+   "cash": "1240.59",
+   "positionValue": "24785.68",
+   "dividendsReceivable": "0.00",
+   "equity": "26026.27",
+   "benchmarkEquity": "25813.51"
+  },
+  {
+   "date": "2024-09-18",
+   "cash": "1240.59",
+   "positionValue": "24862.57",
+   "dividendsReceivable": "0.00",
+   "equity": "26103.16",
+   "benchmarkEquity": "25893.58"
+  },
+  {
+   "date": "2024-09-19",
+   "cash": "1240.59",
+   "positionValue": "25066.79",
+   "dividendsReceivable": "0.00",
+   "equity": "26307.38",
+   "benchmarkEquity": "26106.28"
+  },
+  {
+   "date": "2024-09-20",
+   "cash": "1240.59",
+   "positionValue": "25271.02",
+   "dividendsReceivable": "0.00",
+   "equity": "26511.61",
+   "benchmarkEquity": "26318.97"
+  },
+  {
+   "date": "2024-09-23",
+   "cash": "1240.59",
+   "positionValue": "25347.90",
+   "dividendsReceivable": "0.00",
+   "equity": "26588.49",
+   "benchmarkEquity": "26399.04"
+  },
+  {
+   "date": "2024-09-24",
+   "cash": "1240.59",
+   "positionValue": "25552.13",
+   "dividendsReceivable": "0.00",
+   "equity": "26792.72",
+   "benchmarkEquity": "26611.74"
+  },
+  {
+   "date": "2024-09-25",
+   "cash": "1240.59",
+   "positionValue": "25629.01",
+   "dividendsReceivable": "0.00",
+   "equity": "26869.60",
+   "benchmarkEquity": "26691.81"
+  },
+  {
+   "date": "2024-09-26",
+   "cash": "1240.59",
+   "positionValue": "25833.24",
+   "dividendsReceivable": "0.00",
+   "equity": "27073.83",
+   "benchmarkEquity": "26904.50"
+  },
+  {
+   "date": "2024-09-27",
+   "cash": "1240.59",
+   "positionValue": "25621.80",
+   "dividendsReceivable": "0.00",
+   "equity": "26862.39",
+   "benchmarkEquity": "26684.30"
+  },
+  {
+   "date": "2024-09-30",
+   "cash": "1240.59",
+   "positionValue": "25537.71",
+   "dividendsReceivable": "0.00",
+   "equity": "26778.30",
+   "benchmarkEquity": "26596.72"
+  },
+  {
+   "date": "2024-10-01",
+   "cash": "1240.59",
+   "positionValue": "25453.62",
+   "dividendsReceivable": "0.00",
+   "equity": "26694.21",
+   "benchmarkEquity": "26509.14"
+  },
+  {
+   "date": "2024-10-02",
+   "cash": "1240.59",
+   "positionValue": "25242.19",
+   "dividendsReceivable": "0.00",
+   "equity": "26482.78",
+   "benchmarkEquity": "26288.94"
+  },
+  {
+   "date": "2024-10-03",
+   "cash": "1240.59",
+   "positionValue": "25158.09",
+   "dividendsReceivable": "0.00",
+   "equity": "26398.68",
+   "benchmarkEquity": "26201.36"
+  },
+  {
+   "date": "2024-10-04",
+   "cash": "1240.59",
+   "positionValue": "24946.66",
+   "dividendsReceivable": "0.00",
+   "equity": "26187.25",
+   "benchmarkEquity": "25981.16"
+  },
+  {
+   "date": "2024-10-07",
+   "cash": "1240.59",
+   "positionValue": "24862.57",
+   "dividendsReceivable": "0.00",
+   "equity": "26103.16",
+   "benchmarkEquity": "25893.58"
+  },
+  {
+   "date": "2024-10-08",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "25806.00"
+  },
+  {
+   "date": "2024-10-09",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "25585.80"
+  },
+  {
+   "date": "2024-10-10",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "25498.22"
+  },
+  {
+   "date": "2024-10-11",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "25278.02"
+  },
+  {
+   "date": "2024-10-14",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "25190.44"
+  },
+  {
+   "date": "2024-10-15",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24970.24"
+  },
+  {
+   "date": "2024-10-16",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24882.66"
+  },
+  {
+   "date": "2024-10-17",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24795.08"
+  },
+  {
+   "date": "2024-10-18",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24574.88"
+  },
+  {
+   "date": "2024-10-21",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24487.30"
+  },
+  {
+   "date": "2024-10-22",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24267.10"
+  },
+  {
+   "date": "2024-10-23",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24179.52"
+  },
+  {
+   "date": "2024-10-24",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24091.94"
+  },
+  {
+   "date": "2024-10-25",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24172.02"
+  },
+  {
+   "date": "2024-10-28",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24384.71"
+  },
+  {
+   "date": "2024-10-29",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24464.78"
+  },
+  {
+   "date": "2024-10-30",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24677.48"
+  },
+  {
+   "date": "2024-10-31",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24890.17"
+  },
+  {
+   "date": "2024-11-01",
+   "cash": "26054.91",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "26054.91",
+   "benchmarkEquity": "24970.24"
+  },
+  {
+   "date": "2024-11-04",
+   "cash": "1278.19",
+   "positionValue": "24950.52",
+   "dividendsReceivable": "0.00",
+   "equity": "26228.71",
+   "benchmarkEquity": "25182.94"
+  },
+  {
+   "date": "2024-11-05",
+   "cash": "1278.19",
+   "positionValue": "25029.85",
+   "dividendsReceivable": "0.00",
+   "equity": "26308.04",
+   "benchmarkEquity": "25263.01"
+  },
+  {
+   "date": "2024-11-06",
+   "cash": "1278.19",
+   "positionValue": "25240.59",
+   "dividendsReceivable": "0.00",
+   "equity": "26518.78",
+   "benchmarkEquity": "25475.70"
+  },
+  {
+   "date": "2024-11-07",
+   "cash": "1278.19",
+   "positionValue": "25319.92",
+   "dividendsReceivable": "0.00",
+   "equity": "26598.11",
+   "benchmarkEquity": "25555.78"
+  },
+  {
+   "date": "2024-11-08",
+   "cash": "1278.19",
+   "positionValue": "25530.65",
+   "dividendsReceivable": "0.00",
+   "equity": "26808.84",
+   "benchmarkEquity": "25768.47"
+  },
+  {
+   "date": "2024-11-11",
+   "cash": "1278.19",
+   "positionValue": "25741.38",
+   "dividendsReceivable": "0.00",
+   "equity": "27019.57",
+   "benchmarkEquity": "25981.16"
+  },
+  {
+   "date": "2024-11-12",
+   "cash": "1278.19",
+   "positionValue": "25820.71",
+   "dividendsReceivable": "0.00",
+   "equity": "27098.90",
+   "benchmarkEquity": "26061.24"
+  },
+  {
+   "date": "2024-11-13",
+   "cash": "1278.19",
+   "positionValue": "26031.45",
+   "dividendsReceivable": "0.00",
+   "equity": "27309.64",
+   "benchmarkEquity": "26273.93"
+  },
+  {
+   "date": "2024-11-14",
+   "cash": "1278.19",
+   "positionValue": "26110.78",
+   "dividendsReceivable": "0.00",
+   "equity": "27388.97",
+   "benchmarkEquity": "26354.00"
+  },
+  {
+   "date": "2024-11-15",
+   "cash": "1278.19",
+   "positionValue": "26321.51",
+   "dividendsReceivable": "0.00",
+   "equity": "27599.70",
+   "benchmarkEquity": "26566.70"
+  },
+  {
+   "date": "2024-11-18",
+   "cash": "1278.19",
+   "positionValue": "26532.24",
+   "dividendsReceivable": "0.00",
+   "equity": "27810.43",
+   "benchmarkEquity": "26779.39"
+  },
+  {
+   "date": "2024-11-19",
+   "cash": "1278.19",
+   "positionValue": "26611.57",
+   "dividendsReceivable": "0.00",
+   "equity": "27889.76",
+   "benchmarkEquity": "26859.46"
+  },
+  {
+   "date": "2024-11-20",
+   "cash": "1278.19",
+   "positionValue": "26822.31",
+   "dividendsReceivable": "203.29",
+   "equity": "28303.79",
+   "benchmarkEquity": "27277.35"
+  },
+  {
+   "date": "2024-11-21",
+   "cash": "1278.19",
+   "positionValue": "26901.64",
+   "dividendsReceivable": "203.29",
+   "equity": "28383.12",
+   "benchmarkEquity": "27357.42"
+  },
+  {
+   "date": "2024-11-22",
+   "cash": "1278.19",
+   "positionValue": "26814.87",
+   "dividendsReceivable": "203.29",
+   "equity": "28296.35",
+   "benchmarkEquity": "27269.84"
+  },
+  {
+   "date": "2024-11-25",
+   "cash": "1278.19",
+   "positionValue": "26596.70",
+   "dividendsReceivable": "203.29",
+   "equity": "28078.18",
+   "benchmarkEquity": "27049.64"
+  },
+  {
+   "date": "2024-11-26",
+   "cash": "1278.19",
+   "positionValue": "26509.93",
+   "dividendsReceivable": "203.29",
+   "equity": "27991.41",
+   "benchmarkEquity": "26962.06"
+  },
+  {
+   "date": "2024-11-27",
+   "cash": "1278.19",
+   "positionValue": "26423.16",
+   "dividendsReceivable": "203.29",
+   "equity": "27904.64",
+   "benchmarkEquity": "26874.48"
+  },
+  {
+   "date": "2024-11-28",
+   "cash": "1278.19",
+   "positionValue": "26204.99",
+   "dividendsReceivable": "203.29",
+   "equity": "27686.47",
+   "benchmarkEquity": "26654.28"
+  },
+  {
+   "date": "2024-11-29",
+   "cash": "1278.19",
+   "positionValue": "26118.22",
+   "dividendsReceivable": "203.29",
+   "equity": "27599.70",
+   "benchmarkEquity": "26566.70"
+  },
+  {
+   "date": "2024-12-02",
+   "cash": "1278.19",
+   "positionValue": "25900.05",
+   "dividendsReceivable": "203.29",
+   "equity": "27381.53",
+   "benchmarkEquity": "26346.50"
+  },
+  {
+   "date": "2024-12-03",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "26258.92"
+  },
+  {
+   "date": "2024-12-04",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "26171.34"
+  },
+  {
+   "date": "2024-12-05",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "25951.14"
+  },
+  {
+   "date": "2024-12-06",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "25863.56"
+  },
+  {
+   "date": "2024-12-09",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "25643.36"
+  },
+  {
+   "date": "2024-12-10",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "25555.78"
+  },
+  {
+   "date": "2024-12-11",
+   "cash": "27139.50",
+   "positionValue": "0.00",
+   "dividendsReceivable": "203.29",
+   "equity": "27342.79",
+   "benchmarkEquity": "25335.58"
+  },
+  {
+   "date": "2024-12-12",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25248.00"
+  },
+  {
+   "date": "2024-12-13",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25160.42"
+  },
+  {
+   "date": "2024-12-16",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24940.22"
+  },
+  {
+   "date": "2024-12-17",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24852.64"
+  },
+  {
+   "date": "2024-12-18",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24632.44"
+  },
+  {
+   "date": "2024-12-19",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24544.86"
+  },
+  {
+   "date": "2024-12-20",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24757.55"
+  },
+  {
+   "date": "2024-12-23",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24837.62"
+  },
+  {
+   "date": "2024-12-24",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25050.32"
+  },
+  {
+   "date": "2024-12-25",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25130.39"
+  },
+  {
+   "date": "2024-12-26",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25343.09"
+  },
+  {
+   "date": "2024-12-27",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25423.16"
+  },
+  {
+   "date": "2024-12-30",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25635.85"
+  },
+  {
+   "date": "2024-12-31",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25848.55"
+  },
+  {
+   "date": "2025-01-01",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25928.62"
+  },
+  {
+   "date": "2025-01-02",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26141.31"
+  },
+  {
+   "date": "2025-01-03",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26221.39"
+  },
+  {
+   "date": "2025-01-06",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26434.08"
+  },
+  {
+   "date": "2025-01-07",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26646.77"
+  },
+  {
+   "date": "2025-01-08",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26726.85"
+  },
+  {
+   "date": "2025-01-09",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26939.54"
+  },
+  {
+   "date": "2025-01-10",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27019.61"
+  },
+  {
+   "date": "2025-01-13",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27232.31"
+  },
+  {
+   "date": "2025-01-14",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27445.00"
+  },
+  {
+   "date": "2025-01-15",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27525.07"
+  },
+  {
+   "date": "2025-01-16",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27737.77"
+  },
+  {
+   "date": "2025-01-17",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27517.57"
+  },
+  {
+   "date": "2025-01-20",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27429.99"
+  },
+  {
+   "date": "2025-01-21",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27209.79"
+  },
+  {
+   "date": "2025-01-22",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27122.21"
+  },
+  {
+   "date": "2025-01-23",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "27034.63"
+  },
+  {
+   "date": "2025-01-24",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26814.43"
+  },
+  {
+   "date": "2025-01-27",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26726.85"
+  },
+  {
+   "date": "2025-01-28",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26506.64"
+  },
+  {
+   "date": "2025-01-29",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26419.07"
+  },
+  {
+   "date": "2025-01-30",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26331.49"
+  },
+  {
+   "date": "2025-01-31",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26111.28"
+  },
+  {
+   "date": "2025-02-03",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "26023.71"
+  },
+  {
+   "date": "2025-02-04",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25803.50"
+  },
+  {
+   "date": "2025-02-05",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25715.92"
+  },
+  {
+   "date": "2025-02-06",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25495.72"
+  },
+  {
+   "date": "2025-02-07",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25408.14"
+  },
+  {
+   "date": "2025-02-10",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25320.56"
+  },
+  {
+   "date": "2025-02-11",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25100.36"
+  },
+  {
+   "date": "2025-02-12",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25012.78"
+  },
+  {
+   "date": "2025-02-13",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "24792.58"
+  },
+  {
+   "date": "2025-02-14",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25005.28"
+  },
+  {
+   "date": "2025-02-17",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25217.97"
+  },
+  {
+   "date": "2025-02-18",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25298.04"
+  },
+  {
+   "date": "2025-02-19",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25510.74"
+  },
+  {
+   "date": "2025-02-20",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25590.81"
+  },
+  {
+   "date": "2025-02-21",
+   "cash": "27342.79",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "27342.79",
+   "benchmarkEquity": "25803.50"
+  },
+  {
+   "date": "2025-02-24",
+   "cash": "1388.99",
+   "positionValue": "26043.88",
+   "dividendsReceivable": "0.00",
+   "equity": "27432.87",
+   "benchmarkEquity": "25883.58"
+  },
+  {
+   "date": "2025-02-25",
+   "cash": "1388.99",
+   "positionValue": "26259.60",
+   "dividendsReceivable": "0.00",
+   "equity": "27648.59",
+   "benchmarkEquity": "26096.27"
+  },
+  {
+   "date": "2025-02-26",
+   "cash": "1388.99",
+   "positionValue": "26475.32",
+   "dividendsReceivable": "0.00",
+   "equity": "27864.31",
+   "benchmarkEquity": "26308.96"
+  },
+  {
+   "date": "2025-02-27",
+   "cash": "1388.99",
+   "positionValue": "26556.54",
+   "dividendsReceivable": "0.00",
+   "equity": "27945.53",
+   "benchmarkEquity": "26389.04"
+  },
+  {
+   "date": "2025-02-28",
+   "cash": "1388.99",
+   "positionValue": "26772.26",
+   "dividendsReceivable": "0.00",
+   "equity": "28161.25",
+   "benchmarkEquity": "26601.73"
+  },
+  {
+   "date": "2025-03-03",
+   "cash": "1388.99",
+   "positionValue": "26853.47",
+   "dividendsReceivable": "0.00",
+   "equity": "28242.46",
+   "benchmarkEquity": "26681.80"
+  },
+  {
+   "date": "2025-03-04",
+   "cash": "1592.02",
+   "positionValue": "27069.19",
+   "dividendsReceivable": "0.00",
+   "equity": "28661.21",
+   "benchmarkEquity": "27094.68"
+  },
+  {
+   "date": "2025-03-05",
+   "cash": "1592.02",
+   "positionValue": "27284.91",
+   "dividendsReceivable": "0.00",
+   "equity": "28876.93",
+   "benchmarkEquity": "27307.37"
+  },
+  {
+   "date": "2025-03-06",
+   "cash": "1592.02",
+   "positionValue": "27366.12",
+   "dividendsReceivable": "0.00",
+   "equity": "28958.14",
+   "benchmarkEquity": "27387.44"
+  },
+  {
+   "date": "2025-03-07",
+   "cash": "1592.02",
+   "positionValue": "27581.85",
+   "dividendsReceivable": "0.00",
+   "equity": "29173.87",
+   "benchmarkEquity": "27600.14"
+  },
+  {
+   "date": "2025-03-10",
+   "cash": "1592.02",
+   "positionValue": "27663.06",
+   "dividendsReceivable": "0.00",
+   "equity": "29255.08",
+   "benchmarkEquity": "27680.21"
+  },
+  {
+   "date": "2025-03-11",
+   "cash": "1592.02",
+   "positionValue": "27878.78",
+   "dividendsReceivable": "0.00",
+   "equity": "29470.80",
+   "benchmarkEquity": "27892.91"
+  },
+  {
+   "date": "2025-03-12",
+   "cash": "1592.02",
+   "positionValue": "27959.99",
+   "dividendsReceivable": "0.00",
+   "equity": "29552.01",
+   "benchmarkEquity": "27972.98"
+  },
+  {
+   "date": "2025-03-13",
+   "cash": "1592.02",
+   "positionValue": "28175.71",
+   "dividendsReceivable": "0.00",
+   "equity": "29767.73",
+   "benchmarkEquity": "28185.67"
+  },
+  {
+   "date": "2025-03-14",
+   "cash": "1592.02",
+   "positionValue": "28086.89",
+   "dividendsReceivable": "0.00",
+   "equity": "29678.91",
+   "benchmarkEquity": "28098.09"
+  },
+  {
+   "date": "2025-03-17",
+   "cash": "1592.02",
+   "positionValue": "27863.55",
+   "dividendsReceivable": "0.00",
+   "equity": "29455.57",
+   "benchmarkEquity": "27877.89"
+  },
+  {
+   "date": "2025-03-18",
+   "cash": "1592.02",
+   "positionValue": "27774.73",
+   "dividendsReceivable": "0.00",
+   "equity": "29366.75",
+   "benchmarkEquity": "27790.31"
+  },
+  {
+   "date": "2025-03-19",
+   "cash": "1592.02",
+   "positionValue": "27551.39",
+   "dividendsReceivable": "0.00",
+   "equity": "29143.41",
+   "benchmarkEquity": "27570.11"
+  },
+  {
+   "date": "2025-03-20",
+   "cash": "1592.02",
+   "positionValue": "27462.56",
+   "dividendsReceivable": "0.00",
+   "equity": "29054.58",
+   "benchmarkEquity": "27482.53"
+  },
+  {
+   "date": "2025-03-21",
+   "cash": "1592.02",
+   "positionValue": "27373.74",
+   "dividendsReceivable": "0.00",
+   "equity": "28965.76",
+   "benchmarkEquity": "27394.95"
+  },
+  {
+   "date": "2025-03-24",
+   "cash": "1592.02",
+   "positionValue": "27150.40",
+   "dividendsReceivable": "0.00",
+   "equity": "28742.42",
+   "benchmarkEquity": "27174.75"
+  },
+  {
+   "date": "2025-03-25",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "27087.17"
+  },
+  {
+   "date": "2025-03-26",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26866.97"
+  },
+  {
+   "date": "2025-03-27",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26779.39"
+  },
+  {
+   "date": "2025-03-28",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26691.81"
+  },
+  {
+   "date": "2025-03-31",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26471.61"
+  },
+  {
+   "date": "2025-04-01",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26384.03"
+  },
+  {
+   "date": "2025-04-02",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26163.83"
+  },
+  {
+   "date": "2025-04-03",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26076.25"
+  },
+  {
+   "date": "2025-04-04",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25856.05"
+  },
+  {
+   "date": "2025-04-07",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25768.47"
+  },
+  {
+   "date": "2025-04-08",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25680.89"
+  },
+  {
+   "date": "2025-04-09",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25460.69"
+  },
+  {
+   "date": "2025-04-10",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25373.11"
+  },
+  {
+   "date": "2025-04-11",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25453.18"
+  },
+  {
+   "date": "2025-04-14",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25665.88"
+  },
+  {
+   "date": "2025-04-15",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25878.57"
+  },
+  {
+   "date": "2025-04-16",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "25958.64"
+  },
+  {
+   "date": "2025-04-17",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26171.34"
+  },
+  {
+   "date": "2025-04-18",
+   "cash": "28735.45",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "28735.45",
+   "benchmarkEquity": "26251.41"
+  },
+  {
+   "date": "2025-04-21",
+   "cash": "1443.71",
+   "positionValue": "27509.56",
+   "dividendsReceivable": "0.00",
+   "equity": "28953.27",
+   "benchmarkEquity": "26464.10"
+  },
+  {
+   "date": "2025-04-22",
+   "cash": "1443.71",
+   "positionValue": "27594.09",
+   "dividendsReceivable": "0.00",
+   "equity": "29037.80",
+   "benchmarkEquity": "26544.18"
+  },
+  {
+   "date": "2025-04-23",
+   "cash": "1443.71",
+   "positionValue": "27818.63",
+   "dividendsReceivable": "0.00",
+   "equity": "29262.34",
+   "benchmarkEquity": "26756.87"
+  },
+  {
+   "date": "2025-04-24",
+   "cash": "1443.71",
+   "positionValue": "28043.16",
+   "dividendsReceivable": "0.00",
+   "equity": "29486.87",
+   "benchmarkEquity": "26969.56"
+  },
+  {
+   "date": "2025-04-25",
+   "cash": "1443.71",
+   "positionValue": "28127.70",
+   "dividendsReceivable": "0.00",
+   "equity": "29571.41",
+   "benchmarkEquity": "27049.64"
+  },
+  {
+   "date": "2025-04-28",
+   "cash": "1443.71",
+   "positionValue": "28352.23",
+   "dividendsReceivable": "0.00",
+   "equity": "29795.94",
+   "benchmarkEquity": "27262.33"
+  },
+  {
+   "date": "2025-04-29",
+   "cash": "1443.71",
+   "positionValue": "28436.76",
+   "dividendsReceivable": "0.00",
+   "equity": "29880.47",
+   "benchmarkEquity": "27342.40"
+  },
+  {
+   "date": "2025-04-30",
+   "cash": "1443.71",
+   "positionValue": "28661.30",
+   "dividendsReceivable": "0.00",
+   "equity": "30105.01",
+   "benchmarkEquity": "27555.10"
+  },
+  {
+   "date": "2025-05-01",
+   "cash": "1443.71",
+   "positionValue": "28885.83",
+   "dividendsReceivable": "0.00",
+   "equity": "30329.54",
+   "benchmarkEquity": "27767.79"
+  },
+  {
+   "date": "2025-05-02",
+   "cash": "1443.71",
+   "positionValue": "28970.36",
+   "dividendsReceivable": "0.00",
+   "equity": "30414.07",
+   "benchmarkEquity": "27847.86"
+  },
+  {
+   "date": "2025-05-05",
+   "cash": "1443.71",
+   "positionValue": "29194.90",
+   "dividendsReceivable": "0.00",
+   "equity": "30638.61",
+   "benchmarkEquity": "28060.56"
+  },
+  {
+   "date": "2025-05-06",
+   "cash": "1443.71",
+   "positionValue": "29279.43",
+   "dividendsReceivable": "0.00",
+   "equity": "30723.14",
+   "benchmarkEquity": "28140.63"
+  },
+  {
+   "date": "2025-05-07",
+   "cash": "1443.71",
+   "positionValue": "29503.97",
+   "dividendsReceivable": "0.00",
+   "equity": "30947.68",
+   "benchmarkEquity": "28353.32"
+  },
+  {
+   "date": "2025-05-08",
+   "cash": "1443.71",
+   "positionValue": "29588.50",
+   "dividendsReceivable": "0.00",
+   "equity": "31032.21",
+   "benchmarkEquity": "28433.40"
+  },
+  {
+   "date": "2025-05-09",
+   "cash": "1443.71",
+   "positionValue": "29496.04",
+   "dividendsReceivable": "0.00",
+   "equity": "30939.75",
+   "benchmarkEquity": "28345.82"
+  },
+  {
+   "date": "2025-05-12",
+   "cash": "1443.71",
+   "positionValue": "29403.59",
+   "dividendsReceivable": "0.00",
+   "equity": "30847.30",
+   "benchmarkEquity": "28258.24"
+  },
+  {
+   "date": "2025-05-13",
+   "cash": "1443.71",
+   "positionValue": "29171.13",
+   "dividendsReceivable": "0.00",
+   "equity": "30614.84",
+   "benchmarkEquity": "28038.04"
+  },
+  {
+   "date": "2025-05-14",
+   "cash": "1443.71",
+   "positionValue": "29078.67",
+   "dividendsReceivable": "0.00",
+   "equity": "30522.38",
+   "benchmarkEquity": "27950.46"
+  },
+  {
+   "date": "2025-05-15",
+   "cash": "1443.71",
+   "positionValue": "28846.21",
+   "dividendsReceivable": "0.00",
+   "equity": "30289.92",
+   "benchmarkEquity": "27730.26"
+  },
+  {
+   "date": "2025-05-16",
+   "cash": "1443.71",
+   "positionValue": "28753.75",
+   "dividendsReceivable": "0.00",
+   "equity": "30197.46",
+   "benchmarkEquity": "27642.68"
+  },
+  {
+   "date": "2025-05-19",
+   "cash": "1443.71",
+   "positionValue": "28661.30",
+   "dividendsReceivable": "0.00",
+   "equity": "30105.01",
+   "benchmarkEquity": "27555.10"
+  },
+  {
+   "date": "2025-05-20",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "27334.90"
+  },
+  {
+   "date": "2025-05-21",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "27247.32"
+  },
+  {
+   "date": "2025-05-22",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "27027.12"
+  },
+  {
+   "date": "2025-05-23",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26939.54"
+  },
+  {
+   "date": "2025-05-26",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26719.34"
+  },
+  {
+   "date": "2025-05-27",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26631.76"
+  },
+  {
+   "date": "2025-05-28",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26544.18"
+  },
+  {
+   "date": "2025-05-29",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26323.98"
+  },
+  {
+   "date": "2025-05-30",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26236.40"
+  },
+  {
+   "date": "2025-06-02",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26016.20"
+  },
+  {
+   "date": "2025-06-03",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "25928.62"
+  },
+  {
+   "date": "2025-06-04",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "25841.04"
+  },
+  {
+   "date": "2025-06-05",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "25620.84"
+  },
+  {
+   "date": "2025-06-06",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "25833.53"
+  },
+  {
+   "date": "2025-06-09",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "25913.60"
+  },
+  {
+   "date": "2025-06-10",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26126.30"
+  },
+  {
+   "date": "2025-06-11",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26338.99"
+  },
+  {
+   "date": "2025-06-12",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26419.06"
+  },
+  {
+   "date": "2025-06-13",
+   "cash": "30113.44",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "30113.44",
+   "benchmarkEquity": "26631.76"
+  },
+  {
+   "date": "2025-06-16",
+   "cash": "1496.49",
+   "positionValue": "28680.76",
+   "dividendsReceivable": "0.00",
+   "equity": "30177.25",
+   "benchmarkEquity": "26711.83"
+  },
+  {
+   "date": "2025-06-17",
+   "cash": "1496.49",
+   "positionValue": "28912.65",
+   "dividendsReceivable": "0.00",
+   "equity": "30409.14",
+   "benchmarkEquity": "26924.52"
+  },
+  {
+   "date": "2025-06-18",
+   "cash": "1496.49",
+   "positionValue": "28999.95",
+   "dividendsReceivable": "0.00",
+   "equity": "30496.44",
+   "benchmarkEquity": "27004.60"
+  },
+  {
+   "date": "2025-06-19",
+   "cash": "1496.49",
+   "positionValue": "29231.84",
+   "dividendsReceivable": "0.00",
+   "equity": "30728.33",
+   "benchmarkEquity": "27217.29"
+  },
+  {
+   "date": "2025-06-20",
+   "cash": "1496.49",
+   "positionValue": "29463.73",
+   "dividendsReceivable": "0.00",
+   "equity": "30960.22",
+   "benchmarkEquity": "27429.98"
+  },
+  {
+   "date": "2025-06-23",
+   "cash": "1496.49",
+   "positionValue": "29551.03",
+   "dividendsReceivable": "0.00",
+   "equity": "31047.52",
+   "benchmarkEquity": "27510.06"
+  },
+  {
+   "date": "2025-06-24",
+   "cash": "1496.49",
+   "positionValue": "29782.92",
+   "dividendsReceivable": "0.00",
+   "equity": "31279.41",
+   "benchmarkEquity": "27722.75"
+  },
+  {
+   "date": "2025-06-25",
+   "cash": "1496.49",
+   "positionValue": "29870.22",
+   "dividendsReceivable": "0.00",
+   "equity": "31366.71",
+   "benchmarkEquity": "27802.82"
+  },
+  {
+   "date": "2025-06-26",
+   "cash": "1496.49",
+   "positionValue": "30102.12",
+   "dividendsReceivable": "0.00",
+   "equity": "31598.61",
+   "benchmarkEquity": "28015.52"
+  },
+  {
+   "date": "2025-06-27",
+   "cash": "1496.49",
+   "positionValue": "30334.01",
+   "dividendsReceivable": "0.00",
+   "equity": "31830.50",
+   "benchmarkEquity": "28228.21"
+  },
+  {
+   "date": "2025-06-30",
+   "cash": "1496.49",
+   "positionValue": "30421.31",
+   "dividendsReceivable": "0.00",
+   "equity": "31917.80",
+   "benchmarkEquity": "28308.28"
+  },
+  {
+   "date": "2025-07-01",
+   "cash": "1496.49",
+   "positionValue": "30653.20",
+   "dividendsReceivable": "0.00",
+   "equity": "32149.69",
+   "benchmarkEquity": "28520.98"
+  },
+  {
+   "date": "2025-07-02",
+   "cash": "1496.49",
+   "positionValue": "30740.50",
+   "dividendsReceivable": "0.00",
+   "equity": "32236.99",
+   "benchmarkEquity": "28601.05"
+  },
+  {
+   "date": "2025-07-03",
+   "cash": "1496.49",
+   "positionValue": "30972.39",
+   "dividendsReceivable": "0.00",
+   "equity": "32468.88",
+   "benchmarkEquity": "28813.74"
+  },
+  {
+   "date": "2025-07-04",
+   "cash": "1496.49",
+   "positionValue": "30732.31",
+   "dividendsReceivable": "0.00",
+   "equity": "32228.80",
+   "benchmarkEquity": "28593.54"
+  },
+  {
+   "date": "2025-07-07",
+   "cash": "1496.49",
+   "positionValue": "30636.83",
+   "dividendsReceivable": "0.00",
+   "equity": "32133.32",
+   "benchmarkEquity": "28505.96"
+  },
+  {
+   "date": "2025-07-08",
+   "cash": "1496.49",
+   "positionValue": "30541.34",
+   "dividendsReceivable": "0.00",
+   "equity": "32037.83",
+   "benchmarkEquity": "28418.38"
+  },
+  {
+   "date": "2025-07-09",
+   "cash": "1496.49",
+   "positionValue": "30301.27",
+   "dividendsReceivable": "0.00",
+   "equity": "31797.76",
+   "benchmarkEquity": "28198.18"
+  },
+  {
+   "date": "2025-07-10",
+   "cash": "1496.49",
+   "positionValue": "30205.78",
+   "dividendsReceivable": "0.00",
+   "equity": "31702.27",
+   "benchmarkEquity": "28110.60"
+  },
+  {
+   "date": "2025-07-11",
+   "cash": "1496.49",
+   "positionValue": "29965.71",
+   "dividendsReceivable": "0.00",
+   "equity": "31462.20",
+   "benchmarkEquity": "27890.40"
+  },
+  {
+   "date": "2025-07-14",
+   "cash": "1496.49",
+   "positionValue": "29870.22",
+   "dividendsReceivable": "0.00",
+   "equity": "31366.71",
+   "benchmarkEquity": "27802.82"
+  },
+  {
+   "date": "2025-07-15",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "27715.24"
+  },
+  {
+   "date": "2025-07-16",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "27495.04"
+  },
+  {
+   "date": "2025-07-17",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "27407.46"
+  },
+  {
+   "date": "2025-07-18",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "27187.26"
+  },
+  {
+   "date": "2025-07-21",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "27099.68"
+  },
+  {
+   "date": "2025-07-22",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26879.48"
+  },
+  {
+   "date": "2025-07-23",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26791.90"
+  },
+  {
+   "date": "2025-07-24",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26704.32"
+  },
+  {
+   "date": "2025-07-25",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26484.12"
+  },
+  {
+   "date": "2025-07-28",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26396.54"
+  },
+  {
+   "date": "2025-07-29",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26176.34"
+  },
+  {
+   "date": "2025-07-30",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26088.76"
+  },
+  {
+   "date": "2025-07-31",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26001.18"
+  },
+  {
+   "date": "2025-08-01",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26081.26"
+  },
+  {
+   "date": "2025-08-04",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26293.95"
+  },
+  {
+   "date": "2025-08-05",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26374.02"
+  },
+  {
+   "date": "2025-08-06",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26586.72"
+  },
+  {
+   "date": "2025-08-07",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26666.79"
+  },
+  {
+   "date": "2025-08-08",
+   "cash": "31307.15",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "31307.15",
+   "benchmarkEquity": "26879.48"
+  },
+  {
+   "date": "2025-08-11",
+   "cash": "1539.06",
+   "positionValue": "29965.75",
+   "dividendsReceivable": "0.00",
+   "equity": "31504.81",
+   "benchmarkEquity": "27092.18"
+  },
+  {
+   "date": "2025-08-12",
+   "cash": "1539.06",
+   "positionValue": "30055.66",
+   "dividendsReceivable": "0.00",
+   "equity": "31594.72",
+   "benchmarkEquity": "27172.25"
+  },
+  {
+   "date": "2025-08-13",
+   "cash": "1539.06",
+   "positionValue": "30294.49",
+   "dividendsReceivable": "0.00",
+   "equity": "31833.55",
+   "benchmarkEquity": "27384.94"
+  },
+  {
+   "date": "2025-08-14",
+   "cash": "1539.06",
+   "positionValue": "30384.40",
+   "dividendsReceivable": "0.00",
+   "equity": "31923.46",
+   "benchmarkEquity": "27465.02"
+  },
+  {
+   "date": "2025-08-15",
+   "cash": "1539.06",
+   "positionValue": "30623.23",
+   "dividendsReceivable": "0.00",
+   "equity": "32162.29",
+   "benchmarkEquity": "27677.71"
+  },
+  {
+   "date": "2025-08-18",
+   "cash": "1539.06",
+   "positionValue": "30862.06",
+   "dividendsReceivable": "0.00",
+   "equity": "32401.12",
+   "benchmarkEquity": "27890.40"
+  },
+  {
+   "date": "2025-08-19",
+   "cash": "1539.06",
+   "positionValue": "30951.97",
+   "dividendsReceivable": "0.00",
+   "equity": "32491.03",
+   "benchmarkEquity": "27970.48"
+  },
+  {
+   "date": "2025-08-20",
+   "cash": "1539.06",
+   "positionValue": "31190.80",
+   "dividendsReceivable": "0.00",
+   "equity": "32729.86",
+   "benchmarkEquity": "28183.17"
+  },
+  {
+   "date": "2025-08-21",
+   "cash": "1539.06",
+   "positionValue": "31280.71",
+   "dividendsReceivable": "0.00",
+   "equity": "32819.77",
+   "benchmarkEquity": "28263.24"
+  },
+  {
+   "date": "2025-08-22",
+   "cash": "1539.06",
+   "positionValue": "31519.53",
+   "dividendsReceivable": "0.00",
+   "equity": "33058.59",
+   "benchmarkEquity": "28475.94"
+  },
+  {
+   "date": "2025-08-25",
+   "cash": "1539.06",
+   "positionValue": "31758.36",
+   "dividendsReceivable": "0.00",
+   "equity": "33297.42",
+   "benchmarkEquity": "28688.63"
+  },
+  {
+   "date": "2025-08-26",
+   "cash": "1539.06",
+   "positionValue": "31848.27",
+   "dividendsReceivable": "0.00",
+   "equity": "33387.33",
+   "benchmarkEquity": "28768.70"
+  },
+  {
+   "date": "2025-08-27",
+   "cash": "1539.06",
+   "positionValue": "32087.10",
+   "dividendsReceivable": "0.00",
+   "equity": "33626.16",
+   "benchmarkEquity": "28981.40"
+  },
+  {
+   "date": "2025-08-28",
+   "cash": "1539.06",
+   "positionValue": "32177.01",
+   "dividendsReceivable": "0.00",
+   "equity": "33716.07",
+   "benchmarkEquity": "29061.47"
+  },
+  {
+   "date": "2025-08-29",
+   "cash": "1539.06",
+   "positionValue": "32078.67",
+   "dividendsReceivable": "0.00",
+   "equity": "33617.73",
+   "benchmarkEquity": "28973.89"
+  },
+  {
+   "date": "2025-09-01",
+   "cash": "1539.06",
+   "positionValue": "31831.41",
+   "dividendsReceivable": "0.00",
+   "equity": "33370.47",
+   "benchmarkEquity": "28753.69"
+  },
+  {
+   "date": "2025-09-02",
+   "cash": "1539.06",
+   "positionValue": "31733.07",
+   "dividendsReceivable": "0.00",
+   "equity": "33272.13",
+   "benchmarkEquity": "28666.11"
+  },
+  {
+   "date": "2025-09-03",
+   "cash": "1539.06",
+   "positionValue": "31634.73",
+   "dividendsReceivable": "0.00",
+   "equity": "33173.79",
+   "benchmarkEquity": "28578.53"
+  },
+  {
+   "date": "2025-09-04",
+   "cash": "1539.06",
+   "positionValue": "31387.48",
+   "dividendsReceivable": "0.00",
+   "equity": "32926.54",
+   "benchmarkEquity": "28358.33"
+  },
+  {
+   "date": "2025-09-05",
+   "cash": "1539.06",
+   "positionValue": "31289.14",
+   "dividendsReceivable": "0.00",
+   "equity": "32828.20",
+   "benchmarkEquity": "28270.75"
+  },
+  {
+   "date": "2025-09-08",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "28050.55"
+  },
+  {
+   "date": "2025-09-09",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27962.97"
+  },
+  {
+   "date": "2025-09-10",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27875.39"
+  },
+  {
+   "date": "2025-09-11",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27655.19"
+  },
+  {
+   "date": "2025-09-12",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27567.61"
+  },
+  {
+   "date": "2025-09-15",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27347.41"
+  },
+  {
+   "date": "2025-09-16",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27259.83"
+  },
+  {
+   "date": "2025-09-17",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "27039.63"
+  },
+  {
+   "date": "2025-09-18",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "26952.05"
+  },
+  {
+   "date": "2025-09-19",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "26864.47"
+  },
+  {
+   "date": "2025-09-22",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "26644.27"
+  },
+  {
+   "date": "2025-09-23",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "26556.69"
+  },
+  {
+   "date": "2025-09-24",
+   "cash": "32839.63",
+   "positionValue": "0.00",
+   "dividendsReceivable": "0.00",
+   "equity": "32839.63",
+   "benchmarkEquity": "26336.49"
+  }
+ ]
+}

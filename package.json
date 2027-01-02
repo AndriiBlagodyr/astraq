@@ -26,6 +26,7 @@
     "test:unit:web": "pnpm --filter \"web^...\" build && pnpm --filter web test:unit",
     "test:unit:api": "pnpm --filter \"@astraq/api^...\" build && pnpm --filter @astraq/api test:unit",
     "test:unit:ml": "uv run --directory services/ml pytest",
+    "test:integration:ml": "uv run --directory services/ml pytest -m integration",
     "test:e2e": "pnpm test:e2e:web",
     "test:e2e:web": "pnpm --filter web test:e2e",
     "storybook:build": "pnpm --filter @astraq/ui build-storybook",

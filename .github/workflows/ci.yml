@@ -54,7 +54,7 @@ jobs:
       - run: pnpm turbo run lint typecheck test:unit
 
   api-integration:
-    name: API — integration tests (TimescaleDB, Redis, MongoDB)
+    name: API and ML — integration tests (TimescaleDB, Redis, MongoDB)
     runs-on: ubuntu-latest
     services:
       # Same image as infra/docker/compose.yml.
@@ -113,6 +113,19 @@ jobs:
       - run: pnpm --filter @astraq/api db:deploy
 
       - run: pnpm --filter @astraq/api test:integration
+
+      # The Python side reads the tables those migrations made, so its
+      # database tests run here and not in the `ml` job.
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: services/ml/uv.lock
+
+      - run: uv sync --locked
+        working-directory: services/ml
+
+      - run: uv run --frozen pytest -m integration
+        working-directory: services/ml
 
   ml:
     name: ML — ruff, mypy, pytest

@@ -253,7 +253,7 @@ pnpm contract:ml   # regenerates services/ml/app/contracts/ from that (needs uv)
 
 and commit what they rewrote. CI runs both and fails on a diff. Add a case to `packages/shared/fixtures/strategies.json` for a new rule: both languages run that file.
 
-The backtest engine lives in `services/ml/app/backtest/`. Its golden-file test compares one run byte for byte; after a change that is meant to move the numbers, rewrite the file with `UPDATE_GOLDEN=1 uv run pytest` (PowerShell: `$env:UPDATE_GOLDEN=1; uv run pytest`) and read its diff.
+The backtest engine lives in `services/ml/app/backtest/`. Its golden-file tests compare whole runs byte for byte; after a change that is meant to move the numbers, rewrite the file with `UPDATE_GOLDEN=1 uv run pytest` (PowerShell: `$env:UPDATE_GOLDEN=1; uv run pytest`) and read its diff.
 
 ## Testing
 
@@ -271,6 +271,13 @@ pnpm test:unit:web
 pnpm test:unit:api
 pnpm test:e2e:web
 pnpm test:unit:ml
+```
+
+Integration tests need `pnpm infra:up` and `pnpm db:deploy` first:
+
+```bash
+pnpm --filter @astraq/api test:integration
+pnpm test:integration:ml   # the backtester on bars stored in Postgres
 ```
 
 `pnpm test:unit:ml` runs `uv run --directory services/ml pytest`.

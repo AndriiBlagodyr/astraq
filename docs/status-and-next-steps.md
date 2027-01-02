@@ -1,6 +1,6 @@
 # Veracand: where we stand and what is left
 
-As of 2026-12-30, on branch `phase-5-paper-strategies` (Phase 5 item 7, not yet merged).
+As of 2027-01-01, on branch `phase-5-golden-stored-bars` (Phase 5's golden file on stored bars, not yet merged).
 
 [ROADMAP.md](../ROADMAP.md) is the source of truth for what runs and what each phase contains. This document is the short version of one question: **what has to be closed, and what has to be built, to finish what is started.**
 
@@ -15,7 +15,7 @@ As of 2026-12-30, on branch `phase-5-paper-strategies` (Phase 5 item 7, not yet 
 | 2 — Accounts, watchlists | code-complete | two checks on the deployed app |
 | 3 — Paper trading | items 1 to 7 of 8 | backups (item 8), two checks on the deployed app |
 | 4 — Market data pipeline | code-complete | two weeks of the deployed worker, the Alpaca replay, product check |
-| 5 — Strategy DSL and backtesting | code-complete | the golden file on stored bars, product check |
+| 5 — Strategy DSL and backtesting | code-complete | product check |
 | Side track — Review access | items 1 and 2 of 4 | items 3 and 4, browser click-through |
 | 6 to 10 | not started | — |
 
@@ -60,9 +60,8 @@ Each was checked through the served HTML or the api, not clicked.
 - [ ] The header on a phone: every page is about 100px wider than a 375px screen.
 - [ ] An order's trace in Jaeger (`order.submit`, service `veracand-web`).
 
-### 4. Left open by this branch
+### 4. Left open by `phase-5-paper-strategies`
 
-- [ ] The raw archive's integration test was not run here (it needs MongoDB); the other ten files were, against an empty database. CI runs all of them.
 - [ ] `docs/deploy.md` needs the Python worker as a service.
 
 ## To implement: what is not built yet
@@ -71,7 +70,6 @@ In roadmap order.
 
 ### Phase 5 exit criteria still open
 
-- [ ] The golden-file test repeated on stored bars. Done by hand on this branch (the same request twice gave identical rows); not automated.
 - [ ] Product check: a strategy you care about running on a paper portfolio for two weeks. Needs the deploy, or both workers running locally.
 
 ### Side track — Review access, items 3 and 4
